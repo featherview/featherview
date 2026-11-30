@@ -63,7 +63,7 @@ import Testing
                                       index: 2, count: 120, page: 0, pageCount: 1, modified: date).fields
         #expect(tip == "a.jpg\n" + details.joined(separator: "  ·  "))
         #expect(tip.contains("3 / 120"))
-        #expect(tip.contains("4,032 × 3,024") || tip.contains("4032 × 3024"))
+        #expect(tip.contains("\(4_032.formatted()) × \(3_024.formatted())"))
     }
 
     @Test func tooltipWithoutInfo() {

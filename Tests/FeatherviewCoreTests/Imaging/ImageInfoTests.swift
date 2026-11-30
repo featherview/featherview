@@ -42,7 +42,7 @@ import UniformTypeIdentifiers
 
     @Test func chips() {
         func e(_ values: [CFString: Any]) -> ImageInfo.Exposure { pure([kCGImagePropertyExifDictionary: values]).exposure }
-        #expect(e([kCGImagePropertyExifExposureBiasValue: -0.7]).bias == "−0.7 EV")
+        #expect(e([kCGImagePropertyExifExposureBiasValue: -0.7]).bias == "−\(0.7.formatted()) EV")
         #expect(e([kCGImagePropertyExifFlash: 16]).flash == "No flash")
         #expect(e([kCGImagePropertyExifFlash: 1]).flash == "Flash")
         #expect(e([kCGImagePropertyExifWhiteBalance: 0]).whiteBalance == "Auto")
@@ -54,12 +54,14 @@ import UniformTypeIdentifiers
     // ByteCountFormatter's file style counts 1,000 bytes to the KB, as Finder does: 487,424 bytes is 487 KB.
     @Test func formatLine() {
         let props: [CFString: Any] = [kCGImagePropertyPixelWidth: 3000, kCGImagePropertyPixelHeight: 2000]
-        #expect(pure(props, fileSize: 487_424).formatLine == "JPEG · 3,000 × 2,000 · 487 KB")
+        let (w, h, kb) = (3_000.formatted(), 2_000.formatted(), ByteCountFormatter.string(fromByteCount: 487_424, countStyle: .file))
+        #expect(kb.hasPrefix("487"))
+        #expect(pure(props, fileSize: 487_424).formatLine == "JPEG · \(w) × \(h) · \(kb)")
         var turned = props
         turned[kCGImagePropertyOrientation] = 6
-        #expect(pure(turned, fileSize: 487_424).formatLine == "JPEG · 2,000 × 3,000 · 487 KB")
-        #expect(pure(props).picture.dimensions == "3,000 × 2,000 · 6.0 MP")
-        #expect(pure(props).picture.size == "3,000 × 2,000")
+        #expect(pure(turned, fileSize: 487_424).formatLine == "JPEG · \(h) × \(w) · \(kb)")
+        #expect(pure(props).picture.dimensions == "\(w) × \(h) · \(6.0.formatted(.number.precision(.fractionLength(1)))) MP")
+        #expect(pure(props).picture.size == "\(w) × \(h)")
     }
 
     @Test func formatLineFollowsSymlinks() throws {
@@ -254,7 +256,7 @@ import UniformTypeIdentifiers
         #expect(e([kCGImagePropertyExifFocalLength: 4.25]).focal == "4")
         #expect(e([kCGImagePropertyExifFocalLength: 800.0]).focal == "800")
         for iso in [0, -100, 10_000_001, 4_294_967_295] { #expect(e([kCGImagePropertyExifISOSpeedRatings: [iso]]).iso == nil, "\(iso)") }
-        #expect(e([kCGImagePropertyExifISOSpeedRatings: [6_400]]).iso == "6,400")
+        #expect(e([kCGImagePropertyExifISOSpeedRatings: [6_400]]).iso == 6_400.formatted())
         for b in [20.5, -21, 2_147_483_647, -2_147_483_647, Double.nan] {
             #expect(e([kCGImagePropertyExifExposureBiasValue: b]).bias == nil, "\(b)")
         }
@@ -280,11 +282,12 @@ import UniformTypeIdentifiers
     }
 
     @Test func coordinateText() {
-        #expect(InfoText.latitude(-33.8688) == "33.8688° S")
-        #expect(InfoText.latitude(46.6356) == "46.6356° N")
-        #expect(InfoText.longitude(-160) == "160.0000° W")
-        #expect(InfoText.longitude(8.5939) == "8.5939° E")
-        #expect(InfoText.altitude(1447) == "1,447 m")
+        func four(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(4))) }
+        #expect(InfoText.latitude(-33.8688) == "\(four(33.8688))° S")
+        #expect(InfoText.latitude(46.6356) == "\(four(46.6356))° N")
+        #expect(InfoText.longitude(-160) == "\(four(160))° W")
+        #expect(InfoText.longitude(8.5939) == "\(four(8.5939))° E")
+        #expect(InfoText.altitude(1446.6) == Measurement(value: 1447, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .asProvided)))
     }
 
     @Test func stars() {
@@ -321,7 +324,7 @@ import UniformTypeIdentifiers
         }
         #expect(shutter(0.004) == "1/250")
         #expect(shutter(1.0 / 3) == "1/3")
-        #expect(shutter(0.8) == "0.8")
+        #expect(shutter(0.8) == 0.8.formatted())
         #expect(shutter(2) == "2")
     }
 
