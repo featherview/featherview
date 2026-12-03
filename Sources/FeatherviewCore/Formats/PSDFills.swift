@@ -315,7 +315,7 @@ public enum PSDFills {
     // Smoothness (Intr, of 4096) eases each stretch between stops half way toward a smoothstep at most, as Photoshop's composites show.
     private static func gradient(_ settings: PSDDescriptor, box: PSDRect, sx: Double, sy: Double, rgb: CGColorSpace?) throws -> (Int, Int) -> (UInt8, UInt8, UInt8, UInt8) {
         guard case .object(let grad)? = settings["Grad"] else { throw OwnDecodeError.corrupt }
-        // The linear method mixes colours in linear light; classic (and perceptual, for now) in the stored values.
+        // The linear method mixes colours in linear light; classic and perceptual in the stored values.
         // shortcut: the perceptual method (Perc) mixes like classic, give it its own space if a file shows it.
         // shortcut: colours mix in the file's RGB; Photoshop's composites of a file in another profile than its working
         // space (which the file doesn't record) show the mix in that space, up to ~13 levels off; mix there if Adobe
