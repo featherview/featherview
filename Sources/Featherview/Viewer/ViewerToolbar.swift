@@ -104,7 +104,7 @@ struct ViewerToolbar: CustomizableToolbarContent {
             }
             .defaultCustomization(.hidden)
             ToolbarItem(id: "keepZoom", placement: .primaryAction) {
-                KeepZoomToggle(model: model)
+                KeepZoomToggle()
             }
             .defaultCustomization(.hidden)
             ToolbarItem(id: "info", placement: .primaryAction) {
@@ -172,7 +172,6 @@ private struct InfoToggle: View {
 
 /// Keep Zoom: on while a new image keeps the zoom and scroll position of the one before.
 private struct KeepZoomToggle: View {
-    let model: ViewerModel
     @AppStorage(AppSettings.keepZoom.key) private var keepZoom = AppSettings.keepZoom.defaultValue
 
     var body: some View {
