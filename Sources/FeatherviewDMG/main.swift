@@ -1,9 +1,10 @@
 // Writes the disk image background for one language. Used by scripts/dmg.sh.
-// Usage: featherview-dmg --app <Featherview.app> --lang <code> --out <dir>
 import FeatherviewCore
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
+
+let usage = "Usage: featherview-dmg --app <Featherview.app> --lang <code> --out <dir>"
 
 func fail(_ message: String) -> Never {
     FileHandle.standardError.write(Data((message + "\n").utf8))
@@ -14,12 +15,12 @@ var options: [String: String] = [:]
 var args = CommandLine.arguments.dropFirst().makeIterator()
 while let flag = args.next() {
     guard ["--app", "--lang", "--out"].contains(flag), let value = args.next() else {
-        fail("Usage: featherview-dmg --app <Featherview.app> --lang <code> --out <dir>")
+        fail(usage)
     }
     options[String(flag.dropFirst(2))] = value
 }
 guard let app = options["app"], let lang = options["lang"], let out = options["out"] else {
-    fail("Usage: featherview-dmg --app <Featherview.app> --lang <code> --out <dir>")
+    fail(usage)
 }
 
 // A missing or unreadable table means English.
