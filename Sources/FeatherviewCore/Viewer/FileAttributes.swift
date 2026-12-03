@@ -8,7 +8,9 @@ extension URL {
 
     /// The file's content modification date, nil when it can't be read.
     public var modificationDate: Date? {
-        fileStatus.map { Date($0.st_mtimespec) }
+        fileStatus.map {
+            Date(timeIntervalSince1970: TimeInterval($0.st_mtimespec.tv_sec) + TimeInterval($0.st_mtimespec.tv_nsec) / 1e9)
+        }
     }
 
     private var fileStatus: stat? {
@@ -61,14 +63,9 @@ enum FolderAttributes {
                 let time = field.loadUnaligned(as: timespec.self)
                 field += MemoryLayout<timespec>.size
                 let bytes = field.loadUnaligned(as: off_t.self)
-                entries[name] = Entry(size: Int(bytes), modified: Date(time))
+                entries[name] = Entry(size: Int(bytes),
+                                      modified: Date(timeIntervalSince1970: TimeInterval(time.tv_sec) + TimeInterval(time.tv_nsec) / 1e9))
             }
         }
-    }
-}
-
-private extension Date {
-    init(_ time: timespec) {
-        self.init(timeIntervalSince1970: TimeInterval(time.tv_sec) + TimeInterval(time.tv_nsec) / 1e9)
     }
 }
