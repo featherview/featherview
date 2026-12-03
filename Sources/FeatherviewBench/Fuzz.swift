@@ -19,13 +19,7 @@ private let decoding = OSAllocatedUnfairLock<(start: ContinuousClock.Instant, fi
     } else {
         seed = UInt64.random(in: 0...UInt64.max)
     }
-    var isFolder: ObjCBool = false
-    FileManager.default.fileExists(atPath: folder.path, isDirectory: &isFolder)
-    let files = isFolder.boolValue
-        ? ((try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? [])
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
-        : [folder]
-    let seeds = files.compactMap { url -> (url: URL, format: OwnFormat, data: Data)? in
+    let seeds = files(at: folder).compactMap { url -> (url: URL, format: OwnFormat, data: Data)? in
         guard let format = OwnDecoders.format(for: url), let data = try? Data(contentsOf: url) else { return nil }
         return (url, format, data)
     }

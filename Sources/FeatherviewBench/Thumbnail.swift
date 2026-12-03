@@ -5,13 +5,8 @@ import UniformTypeIdentifiers
 
 /// `thumbnail`: Finder's thumbnail for each file (or each file in a folder), through the system service.
 func runThumbnail(_ path: URL, out: URL?) async {
-    let isFolder = (try? path.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
-    let files = isFolder
-        ? ((try? FileManager.default.contentsOfDirectory(at: path, includingPropertiesForKeys: nil)) ?? [])
-            .filter { !$0.lastPathComponent.hasPrefix(".") }.sorted { $0.lastPathComponent < $1.lastPathComponent }
-        : [path]
     var missing = 0
-    for file in files {
+    for file in files(at: path) {
         let request = QLThumbnailGenerator.Request(fileAt: file, size: CGSize(width: 256, height: 256), scale: 2,
                                                    representationTypes: .thumbnail)
         let start = ContinuousClock.now
