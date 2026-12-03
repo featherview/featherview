@@ -34,7 +34,7 @@ enum Corpus {
             let landscape = i % 2 == 1
             files.append(File(name: String(format: "browse/%04d.jpg", i), width: landscape ? 4032 : 3024,
                               height: landscape ? 3024 : 4032, type: .jpeg, seed: UInt32(i)))
-            // Slow decodes, for the Task 6 gate: HEIC (the iPhone's default) and 50 MP JPEG.
+            // Slow decodes: HEIC (the iPhone's default) and, below, 50 MP JPEG.
             files.append(File(name: String(format: "browse-heic/%04d.heic", i), width: landscape ? 4032 : 3024,
                               height: landscape ? 3024 : 4032, type: .heic, quality: 0.8, seed: UInt32(i)))
             // The grid's first screen when HEICs carry ImageIO's embedded thumbnail (320 × 240).

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds build/places/places.fvpl, the info panel's place data, from GeoNames and Natural Earth
-# (featherview-bench places), downloading the sources at most once a week (younger cached copies are used). Offline, the bench uses its cached downloads; with none, the last built
-# file stays, with a warning. Usage: scripts/places.sh
+# (featherview-bench places), downloading the sources at most once a week. Offline, the bench uses its
+# cached downloads; with none, the last built file stays, with a warning. Usage: scripts/places.sh
 set -eu
 cd "$(dirname "$0")/.."
 OUT=build/places/places.fvpl
