@@ -180,11 +180,11 @@ public enum ImageEncoder {
     /// matches the upright pixels. `dateTaken` replaces the EXIF and TIFF dates, as for ImageIO formats.
     /// Nil when there is nothing to write.
     static func metadataXMP(of input: URL?, dateTaken: String? = nil) -> Data? {
-        let kept: Set<String> = [
+        let kept = Set([
             kCGImageMetadataNamespaceTIFF, kCGImageMetadataNamespaceExif, kCGImageMetadataNamespaceExifEX,
             kCGImageMetadataNamespaceExifAux, kCGImageMetadataNamespaceDublinCore, kCGImageMetadataNamespacePhotoshop,
             kCGImageMetadataNamespaceIPTCCore, kCGImageMetadataNamespaceIPTCExtension,
-        ].map { $0 as String }.reduce(into: []) { $0.insert($1) }
+        ].map { $0 as String })
         let dropped: Set<String> = ["tiff:Orientation", "exif:PixelXDimension", "exif:PixelYDimension"]
         let metadata = CGImageMetadataCreateMutable()
         var any = false

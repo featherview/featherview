@@ -20,6 +20,8 @@ import UniformTypeIdentifiers
         ImageInfo.read(properties: props, metadata: metadata, url: URL(fileURLWithPath: "/tmp/a.jpg"), fileSize: fileSize)
     }
 
+    private func e(_ values: [CFString: Any]) -> ImageInfo.Exposure { pure([kCGImagePropertyExifDictionary: values]).exposure }
+
     @Test func exposureTilesAreBareNumbers() throws {
         let e = try exif([
             kCGImagePropertyExifExposureTime: 1.0 / 250,
@@ -41,7 +43,6 @@ import UniformTypeIdentifiers
     }
 
     @Test func chips() {
-        func e(_ values: [CFString: Any]) -> ImageInfo.Exposure { pure([kCGImagePropertyExifDictionary: values]).exposure }
         #expect(e([kCGImagePropertyExifExposureBiasValue: -0.7]).bias == "−\(0.7.formatted()) EV")
         #expect(e([kCGImagePropertyExifFlash: 16]).flash == "No flash")
         #expect(e([kCGImagePropertyExifFlash: 1]).flash == "Flash")
@@ -239,7 +240,6 @@ import UniformTypeIdentifiers
 
     // EXIF numbers are file data, and ImageIO copies XMP values in unchecked: absurd ones must not trap.
     @Test func absurdExposureNumbersAreDropped() {
-        func e(_ values: [CFString: Any]) -> ImageInfo.Exposure { pure([kCGImagePropertyExifDictionary: values]).exposure }
         #expect(e([kCGImagePropertyExifFocalLength: 9.223372036854776e18]).focal == nil)
         #expect(e([kCGImagePropertyExifFocalLength: Double.nan]).focal == nil)
         #expect(e([kCGImagePropertyExifExposureTime: 1.084202172485504e-19]).shutter == nil)
@@ -248,7 +248,6 @@ import UniformTypeIdentifiers
 
     // EXIF writes 0 for "unknown"; a corrupt rational reads as 4,294,967,295 or ±2,147,483,647.
     @Test func unknownAndImplausibleExposureValuesAreLeftOut() {
-        func e(_ values: [CFString: Any]) -> ImageInfo.Exposure { pure([kCGImagePropertyExifDictionary: values]).exposure }
         for f in [0.0, -2, 0.4, 129, 4_294_967_295] { #expect(e([kCGImagePropertyExifFNumber: f]).aperture == nil, "\(f)") }
         #expect(e([kCGImagePropertyExifFNumber: 0.95]).aperture == "1")
         #expect(e([kCGImagePropertyExifFNumber: 128.0]).aperture == "128")
@@ -319,9 +318,7 @@ import UniformTypeIdentifiers
         #expect(MetadataReader.exposure(0.6) == decimal(0.6))
         #expect(MetadataReader.exposure(1) == decimal(1))
         #expect(MetadataReader.exposure(2.5) == decimal(2.5))
-        func shutter(_ s: Double) -> String? {
-            pure([kCGImagePropertyExifDictionary: [kCGImagePropertyExifExposureTime: s] as [CFString: Any]]).exposure.shutter
-        }
+        func shutter(_ s: Double) -> String? { e([kCGImagePropertyExifExposureTime: s]).shutter }
         #expect(shutter(0.004) == "1/250")
         #expect(shutter(1.0 / 3) == "1/3")
         #expect(shutter(0.8) == 0.8.formatted())
