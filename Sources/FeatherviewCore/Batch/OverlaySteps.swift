@@ -28,10 +28,7 @@ public enum TextStep {
             case "name": return match.2 == nil ? v.name : String(match.0)
             case "folder": return match.2 == nil ? v.folder : String(match.0)
             case "date": return match.2 == nil ? v.date : String(match.0)
-            default:
-                let digits = String(v.index)
-                let width = min(match.2.flatMap { Int($0) } ?? 0, 10)  // same cap as RenamePattern
-                return String(repeating: "0", count: max(0, width - digits.count)) + digits
+            default: return RenamePattern.counter(v.index, width: match.2)
             }
         }
     }
