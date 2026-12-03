@@ -90,19 +90,14 @@ public enum Arrivals {
                                timeout: Duration = .seconds(30)) async -> Bool {
         let clock = ContinuousClock()
         let deadline = clock.now + timeout
-        guard var previous = size(of: url) else { return false }
+        guard var previous = url.fileSize else { return false }
         while true {
             do { try await Task.sleep(for: interval) } catch { return false }
-            guard let current = size(of: url) else { return false }
+            guard let current = url.fileSize else { return false }
             if current > 0, current == previous { return true }
             // Checked after the read, so a sleep that overran the deadline still gets its answer.
             if clock.now + interval > deadline { return false }
             previous = current
         }
-    }
-
-    private static func size(of url: URL) -> Int64? {
-        var info = stat()
-        return stat(url.path, &info) == 0 ? Int64(info.st_size) : nil
     }
 }

@@ -28,10 +28,7 @@ public enum TextStep {
             case "name": return match.2 == nil ? v.name : String(match.0)
             case "folder": return match.2 == nil ? v.folder : String(match.0)
             case "date": return match.2 == nil ? v.date : String(match.0)
-            default:
-                let digits = String(v.index)
-                let width = min(match.2.flatMap { Int($0) } ?? 0, 10)  // same cap as RenamePattern
-                return String(repeating: "0", count: max(0, width - digits.count)) + digits
+            default: return RenamePattern.counter(v.index, width: match.2)
             }
         }
     }
@@ -75,10 +72,10 @@ public enum TextStep {
     /// The text (with its box and shadow) on a transparent bitmap, padded by `pad` on every side, wrapped to `limit`.
     private static func textBlock(_ string: String, _ s: TextSettings, size: Double, pad: Double, fit limit: CGSize) -> CIImage? {
         let font = CTFontCreateWithName(s.fontName as CFString, size, nil)  // unknown names fall back to the system font
-        var alignment: CTTextAlignment = switch s.position {
-        case .topLeft, .left, .bottomLeft: .left
-        case .top, .center, .bottom: .center
-        case .topRight, .right, .bottomRight: .right
+        var alignment: CTTextAlignment = switch s.position.horizontal {
+        case .near: .left
+        case .middle: .center
+        case .far: .right
         }
         let paragraph = withUnsafeBytes(of: &alignment) { bytes in
             var setting = CTParagraphStyleSetting(spec: .alignment, valueSize: bytes.count, value: bytes.baseAddress!)
@@ -122,13 +119,13 @@ public enum WatermarkError: Error, Equatable {
 
 /// The batch "Watermark" step: an image file composited over each output.
 public enum WatermarkStep {
-    /// Loads the watermark once per batch (Task 8 caches it); throws when the file can't be read.
+    /// Loads the watermark (the batch loads it once); throws when the file can't be read.
     public static func load(_ path: String) throws -> CIImage {
         let url = URL(fileURLWithPath: path)
         guard !path.isEmpty, let image = CIImage(contentsOf: url, options: [.applyOrientationProperty: true]),
               !image.extent.isEmpty, !image.extent.isInfinite
         else { throw WatermarkError.unreadable(path.isEmpty ? "" : url.lastPathComponent) }
-        return image.transformed(by: .init(translationX: -image.extent.minX, y: -image.extent.minY))
+        return atOrigin(image)
     }
 
     public static func apply(_ image: CIImage, watermark: CIImage, _ s: WatermarkSettings) -> CIImage {
@@ -149,15 +146,15 @@ public enum WatermarkStep {
 /// Core Image origin (bottom-left) of a `size` box at `anchor` in a `canvas`, `margin` from the edges,
 /// on whole pixels so edges stay sharp.
 private func place(_ size: CGSize, in canvas: CGSize, at anchor: ImageAnchor, margin: Double) -> CGPoint {
-    let x: Double = switch anchor {
-    case .topLeft, .left, .bottomLeft: margin
-    case .top, .center, .bottom: (canvas.width - size.width) / 2
-    case .topRight, .right, .bottomRight: canvas.width - margin - size.width
+    let x: Double = switch anchor.horizontal {
+    case .near: margin
+    case .middle: (canvas.width - size.width) / 2
+    case .far: canvas.width - margin - size.width
     }
-    let fromTop: Double = switch anchor {
-    case .topLeft, .top, .topRight: margin
-    case .left, .center, .right: (canvas.height - size.height) / 2
-    case .bottomLeft, .bottom, .bottomRight: canvas.height - margin - size.height
+    let fromTop: Double = switch anchor.vertical {
+    case .near: margin
+    case .middle: (canvas.height - size.height) / 2
+    case .far: canvas.height - margin - size.height
     }
     return CGPoint(x: x.rounded(), y: (canvas.height - fromTop - size.height).rounded())
 }

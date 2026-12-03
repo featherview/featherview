@@ -47,7 +47,7 @@ public enum DropItem: Equatable, Sendable {
             }
         }
         do {
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try fm.createDirectory(at: folder, withIntermediateDirectories: true)
             return folder
         } catch {
             return nil

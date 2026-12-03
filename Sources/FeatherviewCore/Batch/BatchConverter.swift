@@ -10,7 +10,7 @@ public enum BatchConverter {
         var data: Data?
         /// An input with several outputs: each already written to a hidden temp file in its output folder,
         /// with its `{part}` label, so only one part is in memory at a time.
-        var parts: [(file: URL, label: String)]
+        var parts: [(file: URL, label: String)] = []
         /// For `{date}` in the rename pattern.
         var date: Date?
         /// The Date Taken step's new date ("yyyy:MM:dd HH:mm:ss") and the input's EXIF offset: the outputs' file dates.
@@ -20,13 +20,7 @@ public enum BatchConverter {
         var note: String?
         var error: String?
         /// Trashed with the input; found here, in parallel, so the serial commit never lists a folder.
-        var sidecars: [URL]
-
-        init(data: Data? = nil, parts: [(file: URL, label: String)] = [], date: Date? = nil, dateTaken: String? = nil,
-             offset: String? = nil, note: String? = nil, error: String? = nil, sidecars: [URL] = []) {
-            self.data = data; self.parts = parts; self.date = date; self.dateTaken = dateTaken; self.offset = offset
-            self.note = note; self.error = error; self.sidecars = sidecars
-        }
+        var sidecars: [URL] = []
     }
 
     /// All cores but one (spec "Running").
