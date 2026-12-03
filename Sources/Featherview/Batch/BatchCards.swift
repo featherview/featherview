@@ -9,7 +9,7 @@ struct BatchCards: View {
 
     var body: some View {
         Form {
-            ForEach(BatchCard.core + BatchCard.extras.filter { $0.isAdded(in: model.settings) }) { card in
+            ForEach(BatchCard.shown(in: model.settings)) { card in
                 Section { BatchCardRows(card: card, model: model) }
             }
             Section {

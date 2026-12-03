@@ -5,6 +5,11 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 extension BatchCard {
+    /// Format, Size and Name, then the added steps in the Add Step menu's order.
+    static func shown(in settings: BatchSettings) -> [BatchCard] {
+        core + extras.filter { $0.isAdded(in: settings) }
+    }
+
     var title: LocalizedStringKey {
         switch self {
         case .format: "Format"

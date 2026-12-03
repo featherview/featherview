@@ -8,7 +8,7 @@ struct BatchRunView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.panelGap) {
-            Text((BatchCard.core + BatchCard.extras.filter { $0.isAdded(in: model.settings) })
+            Text(BatchCard.shown(in: model.settings)
                 .map { $0.summary(in: model.settings) }
                 .joined(separator: " · "))
                 .foregroundStyle(Theme.labelSecondary)
