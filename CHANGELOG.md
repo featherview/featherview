@@ -66,7 +66,7 @@
 - Rename the image from the window title with `F2`, and refresh the folder with `F5`. Follow New Files shows images as they arrive.
 - Flip with `H` and `V`, zoom to width or height with `2` and `3`, and sort the folder by name, date or size.
 - Save As and batch can write JPEG XL. Batch can also split images into tiles, write every frame or page, and set the date taken.
-- Security: a damaged or crafted JPEG XR file can no longer crash Featherview or read memory it shouldn't (CVE-2026-129857, CVE-2026-129858, CVE-2026-129859, CVE-2026-129860).
+- Security: a damaged or crafted JPEG XR file can no longer crash Featherview or read memory it shouldn't (CVE-2024-58407, CVE-2024-58408, CVE-2026-129857, CVE-2026-129858, CVE-2026-129859, CVE-2026-129860).
 - Plus smaller fixes, among them HDR photos keeping their gain map when saved as HEIC or AVIF, and rotating HEIC photos losslessly.
 
 ## 0.9.0 – 2026-10-21
