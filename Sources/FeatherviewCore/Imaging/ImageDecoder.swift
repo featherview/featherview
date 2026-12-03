@@ -262,10 +262,10 @@ public enum ImageDecoder {
 
     /// A layered 8-bit RGB PSD/PSB whose stored composite isn't the picture (version info says so), drawn from its
     /// layers (`PSDCompositor.photoshop`) with its longest side `longest(full size)`, in the file's ICC profile or
-    /// sRGB. Nil for any other file, and when drawing fails (then ImageIO decodes it, and keeps it until it changes when the
-    /// file is damaged). A `display` decode of a canvas too large to hold draws at the largest size it may (`maxPixels`, and
-    /// `budgetPixels` for what the render holds at once); any other
-    /// decode (batch, Save As) draws at the size asked, or throws when that is over 4 × `PSDCompositor.maxPixels`.
+    /// sRGB. Nil for any other file, and when drawing fails (then ImageIO decodes it, and keeps it until it changes
+    /// when the file is damaged). A `display` decode of a canvas too large to hold draws at the largest size it may
+    /// (`maxPixels`, and `budgetPixels` for what the render holds at once); any other decode (batch, Save As) draws
+    /// at the size asked, or throws when that is over 4 × `PSDCompositor.maxPixels`.
     private static func layerComposite(_ url: URL, display: Bool, longest: (CGSize) -> Int) throws -> CGImage? {
         guard ["psd", "psb"].contains(url.pathExtension.lowercased()), PSDComposite(url: url) == nil,
               // Version info's "has real merged data" byte, read before the layers: most files have the picture stored.
@@ -490,10 +490,7 @@ public enum ImageDecoder {
     static func scaled(_ image: CGImage, longestSide: Int) -> CGImage? {
         let longest = max(image.width, image.height)
         guard longestSide > 0, longest > longestSide else { return nil }
-        let scale = Double(longestSide) / Double(longest)
-        return redrawn(image, width: max(1, Int((Double(image.width) * scale).rounded())),
-                       height: max(1, Int((Double(image.height) * scale).rounded())),
-                       in: CGColorSpace(name: CGColorSpace.sRGB)!)
+        return redrawn(image, longestSide: longestSide, in: CGColorSpace(name: CGColorSpace.sRGB)!)
     }
 
     /// `image` grown so its longest side is `side`, in its own colour space; itself if it's already that large.
@@ -501,10 +498,14 @@ public enum ImageDecoder {
     public static func enlarged(_ image: CGImage, toLongestSide side: Int) -> CGImage {
         let longest = max(image.width, image.height)
         guard longest < side else { return image }
-        let scale = Double(side) / Double(longest)
+        return redrawn(image, longestSide: side, in: image.colorSpace ?? CGColorSpace(name: CGColorSpace.sRGB)!) ?? image
+    }
+
+    /// `image` drawn so its longest side is `longestSide`, the other in proportion and at least 1.
+    private static func redrawn(_ image: CGImage, longestSide: Int, in space: CGColorSpace) -> CGImage? {
+        let scale = Double(longestSide) / Double(max(image.width, image.height))
         return redrawn(image, width: max(1, Int((Double(image.width) * scale).rounded())),
-                       height: max(1, Int((Double(image.height) * scale).rounded())),
-                       in: image.colorSpace ?? CGColorSpace(name: CGColorSpace.sRGB)!) ?? image
+                       height: max(1, Int((Double(image.height) * scale).rounded())), in: space)
     }
 
     /// `image` drawn into an RGB(A) bitmap of the given size and color space: 8-bit, or 16-bit half float.
