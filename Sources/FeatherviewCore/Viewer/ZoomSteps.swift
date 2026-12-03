@@ -74,7 +74,7 @@ public enum ZoomSteps {
         return sameShape ? full : decoded
     }
 
-    /// Points to draw `decoded` at. Fit: shrink to `view`, never enlarge (as today, from `decoded`).
+    /// Points to draw `decoded` at. Fit: from `decoded`, shrunk to `view`, never enlarged.
     /// Factor: from `full` (the file's displayed pixel size) when known, so a smaller decode shown
     /// while the full one loads already has its final size; from `decoded` when `full` is nil.
     public static func drawSize(decoded: CGSize, full: CGSize?, factor: Double?, view: CGSize,
