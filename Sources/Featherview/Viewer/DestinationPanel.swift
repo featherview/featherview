@@ -25,15 +25,9 @@ struct DestinationPanel: View {
             HStack(spacing: Theme.footerGap) {
                 Text("Press a key to pick a folder")
                 FooterSeparator()
-                HStack(spacing: Theme.keyCapGap) {
-                    KeyCap(key: "↩", size: .footer)
-                    Text("uses the highlighted one")
-                }
+                FooterHint(key: "↩", verb: "uses the highlighted one")
                 FooterSeparator()
-                HStack(spacing: Theme.keyCapGap) {
-                    KeyCap(key: "esc", size: .footer)
-                    Text("cancels")
-                }
+                FooterHint(key: "esc", verb: "cancels")
             }
             .font(Theme.hint)
             .foregroundStyle(Theme.labelTertiary)
