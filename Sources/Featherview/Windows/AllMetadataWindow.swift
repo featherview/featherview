@@ -112,6 +112,7 @@ private struct AllMetadataView: View {
                                     .foregroundStyle(Theme.labelSecondary)
                                     .monospacedDigit()
                             }
+                            .id(HeaderID(section: section.id))
                         }
                     }
                 }
@@ -119,8 +120,8 @@ private struct AllMetadataView: View {
                 .tint(Theme.accent)
                 .focused($focus, equals: .list)
                 .onCopyCommand { MetadataCatalog.copyText(selectedEntries).map { [NSItemProvider(object: $0 as NSString)] } ?? [] }
-                .onKeyPress(.leftArrow) { setGroupOfSelection(open: false) }
-                .onKeyPress(.rightArrow) { setGroupOfSelection(open: true) }
+                .onKeyPress(.leftArrow) { setGroupOfSelection(open: false, proxy) }
+                .onKeyPress(.rightArrow) { setGroupOfSelection(open: true, proxy) }
                 .onKeyPress(.home) { select(visibleEntries.first, proxy) }
                 .onKeyPress(.end) { select(visibleEntries.last, proxy) }
                 .overlay {
@@ -174,10 +175,13 @@ private struct AllMetadataView: View {
                 set: { if $0 { collapsed.remove(id) } else { collapsed.insert(id) } })
     }
 
-    /// ← / →: closes or opens the group of the selected row.
-    private func setGroupOfSelection(open: Bool) -> KeyPress.Result {
+    /// ← / →: closes or opens the group of the selected row. A closed group's header stays in view: the rows
+    /// above it may have been scrolled off.
+    private func setGroupOfSelection(open: Bool, _ proxy: ScrollViewProxy) -> KeyPress.Result {
         guard let section = shown.first(where: { $0.entries.contains { selection.contains($0.id) } }) else { return .ignored }
         expanded(section.id).wrappedValue = open
+        // After the List has dropped the closed rows; scrolling in the same update finds the old layout.
+        if !open { Task { @MainActor in proxy.scrollTo(HeaderID(section: section.id)) } }
         return .handled
     }
 
@@ -215,4 +219,9 @@ private struct MetadataRow: View {
         }
         .accessibilityElement(children: .combine)
     }
+}
+
+/// A group header's scroll target, apart from the rows' ids.
+private struct HeaderID: Hashable {
+    let section: MetadataSection.ID
 }
