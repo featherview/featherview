@@ -24,7 +24,7 @@ Next:
 ## Planned
 
 - **1.0: polish and hardening.** No new features until 1.0: fixing what early users report, a
-  simplify pass over the older code, checks for stability, memory and speed on more real-world
+  simplify pass over the older code (done), checks for stability, memory and speed on more real-world
   files, translations reviewed by native speakers, and a
   notarized download once sponsors cover Apple's fee.
 - **After 1.0: your requests.** Missing something? Ask in
