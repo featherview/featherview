@@ -18,7 +18,7 @@ struct ViewerView: View {
     /// Compare's pane 2; arrow keys pan the leading pane's.
     @State private var secondPan = PanController()
     /// The trailing toolbar buttons are built only after the first image (or message) is on screen: building them takes
-    /// ~130 ms of the main thread, and in the same update they'd hold back that frame at launch (budget 350 ms).
+    /// ~130 ms of the main thread, and in the same update they'd hold back that frame at launch (launch budget).
     @State private var toolbarReady = false
     /// An image or message shows, or none will come. An open that ended with a file current still has its
     /// image on the way (a big folder's first image decodes after the open), and building first delays it.
