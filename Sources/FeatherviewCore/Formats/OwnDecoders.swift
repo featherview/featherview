@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import ImageIO
 import os
 
 /// A format macOS can't read, so Featherview decodes it itself (spec "Formats").
@@ -79,4 +80,12 @@ public enum OwnDecoders {
         guard !ext.isEmpty else { return nil }
         return formats.withLock { $0.first { $0.extensions.contains(ext) } }
     }
+}
+
+/// The stored pixel size of image `index` in `source` (orientation not applied); nil if ImageIO doesn't say.
+func storedSize(_ source: CGImageSource, _ index: Int) -> CGSize? {
+    guard let props = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any],
+          let width = props[kCGImagePropertyPixelWidth] as? Int,
+          let height = props[kCGImagePropertyPixelHeight] as? Int else { return nil }
+    return CGSize(width: width, height: height)
 }

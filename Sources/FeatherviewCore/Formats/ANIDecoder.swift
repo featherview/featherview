@@ -8,11 +8,7 @@ import ImageIO
 enum ANIDecoder {
     static let format = OwnFormat(name: "ANI", extensions: ["ani"],
                                   size: { data, step in
-                                      guard let (source, index) = try? frame(data, step: step),
-                                            let props = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any],
-                                            let width = props[kCGImagePropertyPixelWidth] as? Int,
-                                            let height = props[kCGImagePropertyPixelHeight] as? Int else { return nil }
-                                      return CGSize(width: width, height: height)
+                                      (try? frame(data, step: step)).flatMap { storedSize($0.0, $0.1) }
                                   },
                                   decode: { data, step, _ in
                                       let (source, index) = try frame(data, step: step)
@@ -76,11 +72,8 @@ enum ANIDecoder {
         guard let source = CGImageSourceCreateWithData(Data(file.frames[file.steps[step]]) as CFData, nil),
               CGImageSourceGetCount(source) > 0
         else { throw OwnDecodeError.corrupt }
-        let largest = (0..<CGImageSourceGetCount(source)).max { a, b in
-            func width(_ i: Int) -> Int {
-                (CGImageSourceCopyPropertiesAtIndex(source, i, nil) as? [CFString: Any])?[kCGImagePropertyPixelWidth] as? Int ?? 0
-            }
-            return width(a) < width(b)
+        let largest = (0..<CGImageSourceGetCount(source)).max {
+            storedSize(source, $0)?.width ?? 0 < storedSize(source, $1)?.width ?? 0
         } ?? 0
         return (source, largest)
     }
