@@ -3,16 +3,27 @@ import CoreImage
 import Foundation
 
 /// Moves the image's extent back to origin (0, 0), which every step relies on.
-private func atOrigin(_ image: CIImage) -> CIImage {
+func atOrigin(_ image: CIImage) -> CIImage {
     let e = image.extent
     return e.origin == .zero ? image : image.transformed(by: CGAffineTransform(translationX: -e.minX, y: -e.minY))
 }
 
 /// Where along one axis an anchor sits: the near edge (left/top), the middle, or the far edge.
-private enum Side { case near, middle, far }
+enum AnchorSide {
+    case near, middle, far
 
-private extension ImageAnchor {
-    var horizontal: Side {
+    /// How far along the axis: 0 at the near edge, 1 at the far one.
+    var fraction: Double {
+        switch self {
+        case .near: 0
+        case .middle: 0.5
+        case .far: 1
+        }
+    }
+}
+
+extension ImageAnchor {
+    var horizontal: AnchorSide {
         switch self {
         case .topLeft, .left, .bottomLeft: .near
         case .top, .center, .bottom: .middle
@@ -20,7 +31,7 @@ private extension ImageAnchor {
         }
     }
 
-    var vertical: Side {
+    var vertical: AnchorSide {
         switch self {
         case .topLeft, .top, .topRight: .near
         case .left, .center, .right: .middle
@@ -41,7 +52,7 @@ public enum CropStep {
         let length = { (v: Int) in v > 0 ? max(1, px(v)) : 0 }
 
         /// Start and length along one axis, measured from the near edge (left, or top).
-        func place(_ side: Side, offset: Int, length: Int, total: Int) -> (start: Int, length: Int) {
+        func place(_ side: AnchorSide, offset: Int, length: Int, total: Int) -> (start: Int, length: Int) {
             let length = length > 0 ? length : (side == .middle ? total : total - offset)
             return switch side {
             case .near: (offset, length)

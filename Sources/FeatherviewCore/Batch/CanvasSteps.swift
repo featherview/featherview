@@ -42,17 +42,15 @@ public enum AutoCropStep {
             return total
         }
         // Each render is ordered from its edge inward: strips from the far edges are flipped by index.
-        func flippedRows(_ s: RGBAImage?) -> RGBAImage? { s.map { flip($0, rows: true) } }
-        func flippedColumns(_ s: RGBAImage?) -> RGBAImage? { s.map { flip($0, rows: false) } }
         guard let top = borderLines(height, rows: true, topLeft, { strip(0, $0, width, $1) }) else { return image }
         if top == height { return image }  // uniform
         guard let bottom = borderLines(height - top, rows: true, bottomRight,
-                                       { flippedRows(strip(0, height - $0 - $1, width, $1)) }) else { return image }
+                                       { strip(0, height - $0 - $1, width, $1).map { flip($0, rows: true) } }) else { return image }
         let y0 = top, y1 = height - bottom
         guard y1 > y0 else { return image }
         guard let left = borderLines(width, rows: false, topLeft, { strip($0, y0, $1, y1 - y0) }) else { return image }
         guard let right = borderLines(width - left, rows: false, bottomRight,
-                                      { flippedColumns(strip(width - $0 - $1, y0, $1, y1 - y0)) }) else { return image }
+                                      { strip(width - $0 - $1, y0, $1, y1 - y0).map { flip($0, rows: false) } }) else { return image }
         let x0 = left, x1 = width - right
         guard x1 > x0 else { return image }
         // Core Image's origin is the bottom-left corner.
@@ -115,23 +113,8 @@ public enum BorderStep {
 /// pixels a side, and the live preview sizes the output after every keystroke.
 func clampedPixels(_ v: Double) -> Int { Int(min(max(v, -0x1p30), 0x1p30).rounded()) }
 
-private func atOrigin(_ image: CIImage) -> CIImage {
-    image.transformed(by: .init(translationX: -image.extent.minX, y: -image.extent.minY))
-}
-
 private func place(_ image: CIImage, width: Int, height: Int, anchor: ImageAnchor, colour: RGBAColor) throws -> CIImage {
-    let fx: Double, fy: Double  // from the left and from the top
-    switch anchor {
-    case .topLeft: (fx, fy) = (0, 0)
-    case .top: (fx, fy) = (0.5, 0)
-    case .topRight: (fx, fy) = (1, 0)
-    case .left: (fx, fy) = (0, 0.5)
-    case .center: (fx, fy) = (0.5, 0.5)
-    case .right: (fx, fy) = (1, 0.5)
-    case .bottomLeft: (fx, fy) = (0, 1)
-    case .bottom: (fx, fy) = (0.5, 1)
-    case .bottomRight: (fx, fy) = (1, 1)
-    }
+    let fx = anchor.horizontal.fraction, fy = anchor.vertical.fraction  // from the left and from the top
     let w = Double(image.extent.width.rounded()), h = Double(image.extent.height.rounded())
     return try place(image, width: width, height: height, left: Int(((Double(width) - w) * fx).rounded()),
                      top: Int(((Double(height) - h) * fy).rounded()), colour: colour)
