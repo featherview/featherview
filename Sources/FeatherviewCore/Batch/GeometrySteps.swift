@@ -125,9 +125,9 @@ public enum ResizeStep {
     }
 
     /// The largest pixel size a decode may be limited to before the pipeline runs, or nil when
-    /// the full image is needed (crop on, or a mode that isn't a plain downscale). Used by Task 8
-    /// to keep the old fast path (decode at the target size) for the common "longest side" case;
-    /// pass `originalSize` to `apply` then, so the output keeps the exact size.
+    /// the full image is needed (crop on, or a mode that isn't a plain downscale). The common "longest side"
+    /// case then decodes at the target size, which is faster; pass `originalSize` to `apply` then, so the
+    /// output keeps the exact size.
     public static func decodeLimit(_ settings: BatchSettings, originalSize: CGSize) -> Int? {
         let s = settings.resize
         guard s.isOn, !settings.crop.isOn, s.mode == .longestSide else { return nil }

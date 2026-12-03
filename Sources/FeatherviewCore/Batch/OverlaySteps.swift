@@ -122,7 +122,7 @@ public enum WatermarkError: Error, Equatable {
 
 /// The batch "Watermark" step: an image file composited over each output.
 public enum WatermarkStep {
-    /// Loads the watermark once per batch (Task 8 caches it); throws when the file can't be read.
+    /// Loads the watermark (the batch loads it once); throws when the file can't be read.
     public static func load(_ path: String) throws -> CIImage {
         let url = URL(fileURLWithPath: path)
         guard !path.isEmpty, let image = CIImage(contentsOf: url, options: [.applyOrientationProperty: true]),

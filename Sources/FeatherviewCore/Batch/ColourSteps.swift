@@ -77,7 +77,7 @@ private func autoAdjustAnalysed(_ image: CIImage) -> CIImage? {
     let extent = image.extent
     let straight = image.unpremultiplyingAlpha().settingAlphaOne(in: extent)
     // shortcut: finds transparency on a copy at most 512 px per side, so a few transparent pixels can be missed
-    // in a large image (they then count as black, as before); measure at full size if that ever shows.
+    // in a large image (they then count as black); measure at full size if that ever shows.
     let shrink = min(1, 512 / max(extent.width, extent.height))
     let small = image.samplingNearest().transformed(by: CGAffineTransform(scaleX: shrink, y: shrink))
     guard let cg = try? PipelineRender.cgImage(small), let pixels = RGBAImage(cg) else { return nil }
