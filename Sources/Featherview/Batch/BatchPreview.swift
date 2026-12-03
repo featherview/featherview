@@ -57,8 +57,6 @@ struct BatchPreview: View {
         .onChange(of: namesKey, initial: true) { preview.updateNames(namesKey) }
     }
 
-    private var names: [String] { preview.names }
-
     private func caption(_ text: Text?) -> some View {
         (text ?? Text(verbatim: " "))
             .foregroundStyle(.secondary)
@@ -96,12 +94,12 @@ struct BatchPreview: View {
 
     private var namesList: some View {
         VStack(alignment: .leading, spacing: 2) {
-            ForEach(Array(names.enumerated()), id: \.offset) { _, name in
+            ForEach(Array(preview.names.enumerated()), id: \.offset) { _, name in
                 Text(name)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
-            if !names.isEmpty {
+            if !preview.names.isEmpty {
                 Group {
                     if preview.more > 0 {
                         Text("… \(preview.more) more · into \(preview.folder)")

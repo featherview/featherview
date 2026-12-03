@@ -21,10 +21,10 @@ struct AboutView: View {
     static let build = info["CFBundleVersion"] as? String ?? "?"
     static let licenseURL = Bundle.main.url(forResource: "LICENSE", withExtension: nil)
     static let acknowledgementsURL = Bundle.main.url(forResource: "Acknowledgements", withExtension: "txt")
-    /// The bug report form with this Mac's details filled in (About and Help › Report a Bug…).
-    static var bugReportURL: URL {
+    /// The bug report form with this Mac's details filled in (About, Help › Report a Bug… and the crash offer).
+    static func bugReportURL(crash: String? = nil) -> URL {
         AboutInfo.bugReportURL(version: version, build: build, macOS: ProcessInfo.processInfo.operatingSystemVersionString,
-                               model: AboutInfo.modelIdentifier())
+                               model: AboutInfo.modelIdentifier(), crash: crash)
     }
     static let macOSVersion: String = {
         let v = ProcessInfo.processInfo.operatingSystemVersion
@@ -82,7 +82,7 @@ struct AboutView: View {
                     link("Source Code") { openURL(AboutInfo.repository) }
                 }
                 HStack(spacing: Theme.aboutLinkGap) {
-                    link("Report a Problem") { openURL(Self.bugReportURL) }
+                    link("Report a Problem") { openURL(Self.bugReportURL()) }
                     LinkSeparator()
                     link("Supported Formats") { sheet.text = Self.formatsText }
                 }

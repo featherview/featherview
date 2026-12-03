@@ -75,24 +75,17 @@ struct FolderChooserView: View {
     private var footer: some View {
         let rtl = layoutDirection == .rightToLeft
         return HStack(spacing: Theme.footerGap) {
-            hint(rtl ? "←" : "→", "open folder")
+            FooterHint(key: rtl ? "←" : "→", verb: "open folder")
             FooterSeparator()
-            hint(rtl ? "→" : "←", "up")
+            FooterHint(key: rtl ? "→" : "←", verb: "up")
             FooterSeparator()
-            hint("↩", "show images")
+            FooterHint(key: "↩", verb: "show images")
             FooterSeparator()
-            hint("esc", "cancel")
+            FooterHint(key: "esc", verb: "cancel")
         }
         .font(Theme.hint)
         .foregroundStyle(Theme.labelTertiary)
         .lineLimit(1)
-    }
-
-    private func hint(_ key: String, _ verb: LocalizedStringKey) -> some View {
-        HStack(spacing: Theme.keyCapGap) {
-            KeyCap(key: key, size: .footer)
-            Text(verb)
-        }
     }
 
     private func label(_ entry: FolderChooser.Entry) -> String {
@@ -108,6 +101,19 @@ struct FolderChooserView: View {
         case .again: "arrow.counterclockwise"
         case .parent: "arrow.up"
         case .subfolder: "folder"
+        }
+    }
+}
+
+/// A sheet footer's key cap and what the key does.
+struct FooterHint: View {
+    let key: String
+    let verb: LocalizedStringKey
+
+    var body: some View {
+        HStack(spacing: Theme.keyCapGap) {
+            KeyCap(key: key, size: .footer)
+            Text(verb)
         }
     }
 }

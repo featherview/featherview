@@ -18,7 +18,7 @@ struct ViewerView: View {
     /// Compare's pane 2; arrow keys pan the leading pane's.
     @State private var secondPan = PanController()
     /// The trailing toolbar buttons are built only after the first image (or message) is on screen: building them takes
-    /// ~130 ms of the main thread, and in the same update they'd hold back that frame at launch (budget 350 ms).
+    /// ~130 ms of the main thread, and in the same update they'd hold back that frame at launch (launch budget).
     @State private var toolbarReady = false
     /// An image or message shows, or none will come. An open that ended with a file current still has its
     /// image on the way (a big folder's first image decodes after the open), and building first delays it.
@@ -663,9 +663,7 @@ struct ViewerView: View {
         case .zoomIn: model.zoomIn()
         case .zoomOut: model.zoomOut()
         case .open: model.showOpenPanel()
-        case .batch:
-            model.batchSelection()
-            openWindow(id: "batch")
+        case .batch: openBatch()
         case .minimize: model.window?.miniaturize(nil)
         case .settings: SettingsWindow.show()
         case .about: openWindow(id: "about")
@@ -702,14 +700,17 @@ struct ViewerView: View {
         case .move: model.showDestinations(.move)
         case .copy: model.showDestinations(.copy)
         case .refresh: model.refresh()
-        case .batch:
-            guard !model.gridSelection.isEmpty else { return true }
-            model.batchSelection()
-            openWindow(id: "batch")
+        case .batch: if !model.gridSelection.isEmpty { openBatch() }
         // The collection view's own (ThumbnailGrid): Quick Look needs it as first responder.
         case .quickLook, .first, .last: return false
         }
         return true
+    }
+
+    /// The grid's selection, or a library album's picture, joins the batch's list.
+    private func openBatch() {
+        model.batchSelection()
+        openWindow(id: "batch")
     }
 
     /// While the folder chooser shows, keys drive it and nothing else.
@@ -966,7 +967,7 @@ struct ViewerCommands: Commands {
                 Button("Acknowledgements") { showInAbout(try? String(contentsOf: url, encoding: .utf8)) }
             }
             Divider()
-            Button("Report a Bug…") { NSWorkspace.shared.open(AboutView.bugReportURL) }
+            Button("Report a Bug…") { NSWorkspace.shared.open(AboutView.bugReportURL()) }
         }
         CommandGroup(replacing: .appSettings) {
             Button("Settings…") { SettingsWindow.show() }.keyboardShortcut(",")
