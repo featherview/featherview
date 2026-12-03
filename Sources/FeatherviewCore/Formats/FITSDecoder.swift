@@ -23,7 +23,6 @@ enum FITSDecoder {
     static func decode(_ data: Data) throws -> RGBAImage {
         let h = try firstImage(data)
         let bytes = abs(h.bitpix) / 8, pixels = h.width * h.height, planes = h.planes == 3 ? 3 : 1
-        guard data.count - h.dataOffset >= pixels * planes * bytes else { throw OwnDecodeError.truncated }  // before allocating
         var reader = ByteReader(data)
         reader.offset = h.dataOffset
         let raw = try reader.take(pixels * planes * bytes)

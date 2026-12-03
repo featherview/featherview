@@ -41,7 +41,7 @@ enum ANIDecoder {
         }
         while !reader.isAtEnd {
             let id = String(decoding: try reader.take(4), as: UTF8.self), length = try reader.u32le()
-            var body = ByteReader(Data(try reader.take(length)))
+            var body = ByteReader(try reader.take(length))
             if length % 2 == 1, !reader.isAtEnd { try reader.skip(1) }
             switch id {
             case "anih":

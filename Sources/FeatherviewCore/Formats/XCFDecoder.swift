@@ -65,16 +65,10 @@ enum XCFDecoder {
     static func size(_ data: Data) throws -> (width: Int, height: Int) {
         var reader = ByteReader(data)
         let h = try header(&reader)
-        let (width, height) = try checkedSize(h.width, h.height)
-        return (width, height)
+        return try checkedSize(h.width, h.height)
     }
 
-    private static func skip(_ reader: inout ByteReader, _ count: Int) throws {
-        guard count >= 0, count <= reader.remaining else { throw OwnDecodeError.truncated }
-        reader.offset += count
-    }
-
-    private static func skipString(_ reader: inout ByteReader) throws { try skip(&reader, try reader.u32be()) }
+    private static func skipString(_ reader: inout ByteReader) throws { try reader.skip(try reader.u32be()) }
 
     /// Reads a property list up to `PROP_END`; `body` gets each property's type and a reader over its payload.
     private static func properties(_ reader: inout ByteReader, version: Int,
@@ -88,7 +82,7 @@ enum XCFDecoder {
             case 1:  // PROP_COLORMAP: some GIMP versions wrote n + 4 as the length, the payload is always 3n + 4
                 end = reader.offset + 4 + 3 * (try fields.u32be())
             case 24:  // PROP_USER_UNIT: GIMP wrote a wrong length for decades, so read it by its fields
-                try skip(&fields, 8)
+                try fields.skip(8)
                 for _ in 0..<(version >= 21 ? 3 : 5) { try skipString(&fields) }
                 end = fields.offset
             default: break

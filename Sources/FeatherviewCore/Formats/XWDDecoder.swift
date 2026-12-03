@@ -27,8 +27,7 @@ enum XWDDecoder {
     static func size(_ data: Data) throws -> (width: Int, height: Int) {
         var reader = ByteReader(data)
         let h = try header(&reader)
-        let (width, height) = try checkedSize(h.width, h.height)
-        return (width, height)
+        return try checkedSize(h.width, h.height)
     }
 
     static func decode(_ data: Data) throws -> RGBAImage {
@@ -48,7 +47,6 @@ enum XWDDecoder {
         }
         // StaticGray, GrayScale, StaticColor, PseudoColor use the colormap; TrueColor, DirectColor the masks.
         let colormapped = h.visualClass < 4 || h.masks.allSatisfy { $0 == 0 }
-        guard reader.remaining >= h.bytesPerLine * height else { throw OwnDecodeError.truncated }  // before allocating
         let rows = try reader.take(h.bytesPerLine * height)
 
         let channels = h.masks.map { mask -> (shift: Int, max: Int) in

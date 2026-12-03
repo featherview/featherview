@@ -19,7 +19,7 @@ struct ZipArchive {
         guard let end = stride(from: bytes.count - 22, through: 0, by: -1).first(where: {
             bytes[$0] == 0x50 && bytes[$0 + 1] == 0x4B && bytes[$0 + 2] == 5 && bytes[$0 + 3] == 6
         }) else { throw OwnDecodeError.notThisFormat }
-        var reader = ByteReader(Array(bytes[end...]))
+        var reader = ByteReader(bytes[end...])
         try reader.skip(10)
         let count = try reader.u16le()
         _ = try reader.u32le()  // central directory size
