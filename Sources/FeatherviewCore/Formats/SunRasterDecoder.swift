@@ -21,8 +21,7 @@ enum SunRasterDecoder {
     static func size(_ data: Data) throws -> (width: Int, height: Int) {
         var reader = ByteReader(data)
         let h = try header(&reader)
-        let (width, height) = try checkedSize(h.width, h.height)
-        return (width, height)
+        return try checkedSize(h.width, h.height)
     }
 
     static func decode(_ data: Data) throws -> RGBAImage {

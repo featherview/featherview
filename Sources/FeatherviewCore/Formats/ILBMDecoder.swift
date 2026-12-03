@@ -37,7 +37,7 @@ enum ILBMDecoder {
             switch id {
             case "BMHD":
                 guard length >= 20 else { throw OwnDecodeError.corrupt }
-                var r = ByteReader(Array(chunk))
+                var r = ByteReader(chunk)
                 let width = try r.u16be(), height = try r.u16be()
                 try r.skip(4)  // x, y
                 let planes = Int(try r.u8()), masking = Int(try r.u8()), compression = Int(try r.u8())
@@ -46,7 +46,7 @@ enum ILBMDecoder {
                                      compression: compression, transparentColor: try r.u16be())
                 if headerOnly { return file }
             case "CMAP": file.cmap = chunk
-            case "CAMG" where length >= 4: var r = ByteReader(Array(chunk)); file.camg = try r.u32be()
+            case "CAMG" where length >= 4: var r = ByteReader(chunk); file.camg = try r.u32be()
             case "BODY": file.body = chunk
             default: break
             }
@@ -56,8 +56,7 @@ enum ILBMDecoder {
 
     static func size(_ data: Data) throws -> (width: Int, height: Int) {
         guard let h = try parse(data, headerOnly: true).header else { throw OwnDecodeError.corrupt }
-        let (width, height) = try checkedSize(h.width, h.height)
-        return (width, height)
+        return try checkedSize(h.width, h.height)
     }
 
     static func decode(_ data: Data) throws -> RGBAImage {
@@ -74,7 +73,7 @@ enum ILBMDecoder {
         let planeRowBytes = file.isPBM ? (width + 1) / 2 * 2 : (width + 15) / 16 * 2
         let rowBytes = file.isPBM ? planeRowBytes : planeRowBytes * (h.planes + (hasMask ? 1 : 0))
 
-        var reader = ByteReader(Array(bodyBytes))
+        var reader = ByteReader(bodyBytes)
         let body = h.compression == 1 ? try unpackByteRun1(&reader, count: rowBytes * height)
                                       : Array(try reader.take(rowBytes * height))
 

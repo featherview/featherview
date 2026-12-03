@@ -12,7 +12,6 @@ import Testing
     static let colours: [(UInt8, UInt8, UInt8)] = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255), (0, 0, 0), (255, 255, 0)]
 
     static func minimalPSB() -> [UInt8] {
-        func be(_ value: Int, _ count: Int) -> [UInt8] { (0..<count).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) } }
         var bytes = Array("8BPS".utf8) + be(2, 2) + [UInt8](repeating: 0, count: 6)
         bytes += be(3, 2) + be(2, 4) + be(3, 4) + be(8, 2) + be(3, 2)  // channels, height, width, depth, RGB
         bytes += be(0, 4) + be(0, 4) + be(0, 8)  // colour mode data, image resources, layer and mask info (8 bytes in PSB)

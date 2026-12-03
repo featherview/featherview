@@ -263,8 +263,8 @@ import Testing
         }
     }
 
-    /// These closures run once per pixel, so they must not allocate or chase nested arrays: 12 MP took ~0.5 s
-    /// (levels, curves) to ~1.8 s (selective colour) on one core in a release build, now ~0.1–0.3 s. Unoptimized
+    /// These closures run once per pixel, so they must not allocate or chase nested arrays: that costs 12 MP
+    /// ~0.5 s (levels, curves) to ~1.8 s (selective colour) on one core in a release build, against ~0.1–0.3 s. Unoptimized
     /// timings say little about that and swing twofold with the parallel suites, so only release builds run it.
     @Test(.enabled(if: !_isDebugAssertConfiguration())) func perPixelAdjustmentsAreFast() throws {
         let count = 12_000_000

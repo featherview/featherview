@@ -141,9 +141,7 @@ enum PDNDecoder {
               let end = xml[start...].firstIndex(of: "\""),
               let png = Data(base64Encoded: String(xml[start..<end])),
               let source = CGImageSourceCreateWithData(png as CFData, nil),
-              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-              properties[kCGImagePropertyPixelWidth] as? Int == size.width,
-              properties[kCGImagePropertyPixelHeight] as? Int == size.height,
+              storedSize(source, 0) == CGSize(width: size.width, height: size.height),
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil),
               image.width == size.width, image.height == size.height else { return nil }
         return RGBAImage(image)

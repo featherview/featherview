@@ -85,7 +85,7 @@ struct ByteReader {
     let data: Data
     var offset = 0
 
-    init(_ bytes: [UInt8]) { self.data = Data(bytes) }
+    init(_ bytes: some Sequence<UInt8>) { self.data = Data(bytes) }
     init(_ data: Data) { self.data = data }
 
     var remaining: Int { data.count - offset }
@@ -109,7 +109,10 @@ struct ByteReader {
         return ArraySlice(data[start..<start + count])
     }
 
-    mutating func skip(_ count: Int) throws { _ = try take(count) }
+    mutating func skip(_ count: Int) throws {
+        guard count >= 0, count <= remaining else { throw OwnDecodeError.truncated }
+        offset += count
+    }
 }
 
 /// Pixel counts our decoders accept: 256 MP (the plan's limit), so one decode holds at most 1 GiB of RGBA.

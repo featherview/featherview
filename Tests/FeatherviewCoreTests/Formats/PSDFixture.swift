@@ -1,6 +1,9 @@
 import Compression
 import Foundation
 
+/// `value` big-endian in `count` bytes.
+func be(_ value: Int, _ count: Int) -> [UInt8] { (0..<count).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) } }
+
 /// Builds PSD (version 1) and PSB (version 2) files in code: header, an optional ICC profile resource, an
 /// optional version info resource (1057) with its "has real merged data" flag, an empty layer and mask section,
 /// then the stored composite, raw or PackBits RLE. `makeLayered` writes a layer and mask section too.
@@ -45,7 +48,6 @@ enum PSDFixture {
     /// A white stored composite under a layer and mask section; `realComposite` nil leaves out resource 1057.
     static func makeLayered(width: Int, height: Int, layers: [FixtureLayer], realComposite: Bool? = false,
                             version: Int = 1, channels: Int = 3) -> Data {
-        func be(_ value: Int, _ count: Int) -> [UInt8] { (0..<count).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) } }
         let long = version == 1 ? 4 : 8
         var bytes = Array("8BPS".utf8) + be(version, 2) + [UInt8](repeating: 0, count: 6)
         bytes += be(channels, 2) + be(height, 4) + be(width, 4) + be(8, 2) + be(3, 2)
@@ -143,7 +145,6 @@ enum PSDFixture {
 
     static func make(width: Int, height: Int, pixels: [(UInt8, UInt8, UInt8)], version: Int = 1, compression: Int = 0,
                      icc: Data? = nil, realMerged: Bool? = nil, channels: Int = 3, depth: Int = 8, mode: Int = 3) -> Data {
-        func be(_ value: Int, _ count: Int) -> [UInt8] { (0..<count).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) } }
         var bytes = Array("8BPS".utf8) + be(version, 2) + [UInt8](repeating: 0, count: 6)
         bytes += be(channels, 2) + be(height, 4) + be(width, 4) + be(depth, 2) + be(mode, 2)
         bytes += be(0, 4)  // colour mode data

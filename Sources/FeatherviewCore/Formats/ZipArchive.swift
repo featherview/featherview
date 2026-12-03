@@ -19,7 +19,7 @@ struct ZipArchive {
         guard let end = stride(from: bytes.count - 22, through: 0, by: -1).first(where: {
             bytes[$0] == 0x50 && bytes[$0 + 1] == 0x4B && bytes[$0 + 2] == 5 && bytes[$0 + 3] == 6
         }) else { throw OwnDecodeError.notThisFormat }
-        var reader = ByteReader(Array(bytes[end...]))
+        var reader = ByteReader(bytes[end...])
         try reader.skip(10)
         let count = try reader.u16le()
         _ = try reader.u32le()  // central directory size
@@ -71,13 +71,7 @@ enum ZippedImage {
 
     static func format(name: String, extensions: [String], entry: String) -> OwnFormat {
         OwnFormat(name: name, extensions: extensions,
-                  size: { data, _ in
-                      guard let source = try? source(data, entry),
-                            let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-                            let width = props[kCGImagePropertyPixelWidth] as? Int,
-                            let height = props[kCGImagePropertyPixelHeight] as? Int else { return nil }
-                      return CGSize(width: width, height: height)
-                  },
+                  size: { data, _ in (try? source(data, entry)).flatMap { storedSize($0, 0) } },
                   decode: { data, _, maxPixelSize in
                       let source = try source(data, entry)
                       let options: [CFString: Any] = maxPixelSize.map {

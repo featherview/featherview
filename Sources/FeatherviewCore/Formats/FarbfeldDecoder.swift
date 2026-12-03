@@ -13,9 +13,8 @@ enum FarbfeldDecoder {
     static func decode(_ data: Data) throws -> RGBAImage {
         var reader = ByteReader(data)
         let (width, height) = try header(&reader)
-        guard reader.remaining >= width * height * 8 else { throw OwnDecodeError.truncated }  // before allocating
+        let src = try reader.take(width * height * 8)  // before allocating
         var image = RGBAImage(width: width, height: height)
-        let src = try reader.take(width * height * 8)
         image.pixels.withUnsafeMutableBufferPointer { out in
             for i in 0..<width * height * 4 {
                 let v = Int(src[src.startIndex + i * 2]) << 8 | Int(src[src.startIndex + i * 2 + 1])
