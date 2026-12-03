@@ -86,7 +86,7 @@ func fitDecode(_ url: URL, screens: [Screen]) throws -> CGImage {
                             hdr: ImageDecoder.supportsHDR, colorSpace: displayP3)
 }
 
-/// Full size: the zoom path before zoom decoded per step, and still the one for 100 % and above.
+/// Full size, as the viewer decodes for 100 % zoom and above.
 func fullDecode(_ url: URL) throws -> CGImage {
     try ImageDecoder.decode(url, maxPixelSize: nil, halvingSteps: true, hdr: ImageDecoder.supportsHDR, colorSpace: displayP3)
 }
@@ -146,6 +146,14 @@ func percentile(_ sorted: [Double], _ p: Double) -> Double {
 }
 
 func f(_ value: Double) -> String { String(format: "%.1f", value) }
+
+/// `path` itself, or the visible files of the folder at `path` by name.
+func files(at path: URL) -> [URL] {
+    var isFolder: ObjCBool = false
+    guard FileManager.default.fileExists(atPath: path.path, isDirectory: &isFolder), isFolder.boolValue else { return [path] }
+    return ((try? FileManager.default.contentsOfDirectory(at: path, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? [])
+        .sorted { $0.lastPathComponent < $1.lastPathComponent }
+}
 
 func imageFiles(in dir: URL) -> [URL] {
     let urls = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.isRegularFileKey],
@@ -421,13 +429,13 @@ struct Step: Sendable {
           + "p95 \(String(format: "%.3f", percentile(times, 0.95))) ms, max \(String(format: "%.3f", times.last ?? 0)) ms")
 }
 
-/// Downloads a source into the cache, or keeps the cached copy when that fails; nil when neither exists.
 /// A cached place source younger than a week is used without downloading: the sources are about 225 MB.
 func placeCacheIsCurrent(modified: Date?, now: Date = .now) -> Bool {
     guard let modified else { return false }
     return now.timeIntervalSince(modified) < 7 * 86_400
 }
 
+/// Downloads a source into the cache, or keeps the cached copy when that fails; nil when neither exists.
 func placeSource(_ remote: URL, cache: URL) async -> (url: URL, fresh: Bool)? {
     let local = cache.appendingPathComponent(remote.lastPathComponent)
     let modified = try? local.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
