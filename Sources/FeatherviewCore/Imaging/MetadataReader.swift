@@ -42,8 +42,8 @@ public enum MetadataReader {
 
     /// 1/N for fast shutters and exact unit fractions (1/2, 1/3); decimal seconds otherwise (0.8 s, 2 s).
     static func exposure(_ seconds: Double) -> String {
-        if let n = unitFraction(seconds) {
-            return String(localized: "1/\(Int(n)) s", comment: "exposure time, a fraction of a second")
+        if let n = unitFraction(seconds).flatMap({ Int(exactly: $0) }) {
+            return String(localized: "1/\(n) s", comment: "exposure time, a fraction of a second")
         }
         return Measurement(value: seconds, unit: UnitDuration.seconds).formatted(.measurement(
             width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...1))))

@@ -318,6 +318,8 @@ import UniformTypeIdentifiers
         #expect(MetadataReader.exposure(0.6) == decimal(0.6))
         #expect(MetadataReader.exposure(1) == decimal(1))
         #expect(MetadataReader.exposure(2.5) == decimal(2.5))
+        // A damaged ExposureTime: 1/N past Int's range shows as seconds instead of trapping.
+        #expect(!MetadataReader.exposure(1e-20).hasPrefix("1/"))
         func shutter(_ s: Double) -> String? { e([kCGImagePropertyExifExposureTime: s]).shutter }
         #expect(shutter(0.004) == "1/250")
         #expect(shutter(1.0 / 3) == "1/3")
