@@ -57,16 +57,8 @@ public struct Histogram: Equatable, Sendable {
     private static func unpacked(_ image: CGImage, hdr: Bool) -> CGImage? {
         guard image.pixelFormatInfo != .packed else { return image }
         let scale = min(1, (Double(2560 * 1600) / Double(max(1, image.width * image.height))).squareRoot())
-        let width = max(1, Int((Double(image.width) * scale).rounded())), height = max(1, Int((Double(image.height) * scale).rounded()))
-        let space = hdr ? CGColorSpace(name: CGColorSpace.extendedLinearSRGB)!
-            : image.colorSpace.flatMap { $0.model == .rgb ? $0 : nil } ?? CGColorSpace(name: CGColorSpace.sRGB)!
-        let info = CGImageAlphaInfo.premultipliedLast.rawValue
-            | (hdr ? CGBitmapInfo.floatComponents.rawValue | CGBitmapInfo.byteOrder16Little.rawValue : 0)
-        guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: hdr ? 16 : 8,
-                                      bytesPerRow: 0, space: space, bitmapInfo: info) else { return nil }
-        context.interpolationQuality = .medium
-        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
-        return context.makeImage()
+        return drawn(image, width: max(1, Int((Double(image.width) * scale).rounded())),
+                     height: max(1, Int((Double(image.height) * scale).rounded())), hdr: hdr)
     }
 
     /// `image` scaled down to the size that fits `screens` when it is larger, so a count copies no more pixels than a
@@ -78,7 +70,12 @@ public struct Histogram: Equatable, Sendable {
         guard target < longest else { return image }
         let width = max(1, (image.width * target + longest / 2) / longest)
         let height = max(1, (image.height * target + longest / 2) / longest)
-        let hdr = ImageDecoder.isHDR(image.colorSpace)
+        return drawn(image, width: width, height: height, hdr: ImageDecoder.isHDR(image.colorSpace))
+    }
+
+    /// `image` drawn at `width` × `height`: HDR as half floats in extended linear sRGB, SDR at 8 bits in its own
+    /// RGB space (sRGB for other spaces). nil if no context can be made.
+    private static func drawn(_ image: CGImage, width: Int, height: Int, hdr: Bool) -> CGImage? {
         let space = hdr ? CGColorSpace(name: CGColorSpace.extendedLinearSRGB)!
             : image.colorSpace.flatMap { $0.model == .rgb ? $0 : nil } ?? CGColorSpace(name: CGColorSpace.sRGB)!
         let info = CGImageAlphaInfo.premultipliedLast.rawValue
