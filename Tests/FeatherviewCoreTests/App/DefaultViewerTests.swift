@@ -4,7 +4,6 @@ import UniformTypeIdentifiers
 @testable import FeatherviewCore
 
 @Suite struct DefaultViewerTests {
-    private let ownID = "net.mynetx.featherview"
     private let home = URL(fileURLWithPath: "/Users/someone")
     private let psd = UTType("com.adobe.photoshop-image")!
 
