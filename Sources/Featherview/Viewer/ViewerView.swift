@@ -663,9 +663,7 @@ struct ViewerView: View {
         case .zoomIn: model.zoomIn()
         case .zoomOut: model.zoomOut()
         case .open: model.showOpenPanel()
-        case .batch:
-            model.batchSelection()
-            openWindow(id: "batch")
+        case .batch: openBatch()
         case .minimize: model.window?.miniaturize(nil)
         case .settings: SettingsWindow.show()
         case .about: openWindow(id: "about")
@@ -702,14 +700,17 @@ struct ViewerView: View {
         case .move: model.showDestinations(.move)
         case .copy: model.showDestinations(.copy)
         case .refresh: model.refresh()
-        case .batch:
-            guard !model.gridSelection.isEmpty else { return true }
-            model.batchSelection()
-            openWindow(id: "batch")
+        case .batch: if !model.gridSelection.isEmpty { openBatch() }
         // The collection view's own (ThumbnailGrid): Quick Look needs it as first responder.
         case .quickLook, .first, .last: return false
         }
         return true
+    }
+
+    /// The grid's selection, or a library album's picture, joins the batch's list.
+    private func openBatch() {
+        model.batchSelection()
+        openWindow(id: "batch")
     }
 
     /// While the folder chooser shows, keys drive it and nothing else.

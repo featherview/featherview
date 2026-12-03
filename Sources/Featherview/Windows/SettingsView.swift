@@ -30,6 +30,7 @@ enum SettingsWindow {
 /// The window takes the selected tab's height, animated with the top edge fixed. The tabs report their
 /// height themselves: AppKit's own sizing (from preferredContentSize) jumps.
 private final class SettingsTabs: NSTabViewController {
+    private static let width: CGFloat = 560
     private var heights: [Int: CGFloat] = [:]
 
     func add(_ label: String, _ symbol: String, _ view: some View) {
@@ -38,15 +39,15 @@ private final class SettingsTabs: NSTabViewController {
             .formStyle(.grouped)  // wraps long labels instead of clipping them at this width
             .toggleStyle(.switch)
             .scrollDisabled(true)
-            .frame(width: 560)
+            .frame(width: Self.width)
             .fixedSize(horizontal: false, vertical: true)
         // Measured up front: a tab reports its height only once shown, so its first switch would jump.
-        heights[index] = NSHostingController(rootView: content).sizeThatFits(in: NSSize(width: 560, height: 10_000)).height
+        heights[index] = NSHostingController(rootView: content).sizeThatFits(in: NSSize(width: Self.width, height: 10_000)).height
         let host = NSHostingController(rootView: content
             .onGeometryChange(for: CGFloat.self, of: \.size.height) { [weak self] in self?.tab(index, height: $0) }
             .frame(minHeight: 0, maxHeight: .infinity, alignment: .top))  // top stays put while the window's height animates
         host.sizingOptions = []
-        host.view.frame = NSRect(x: 0, y: 0, width: 560, height: heights[index] ?? 0)
+        host.view.frame = NSRect(x: 0, y: 0, width: Self.width, height: heights[index] ?? 0)
         host.title = label
         let item = NSTabViewItem(viewController: host)
         item.label = label
@@ -67,7 +68,7 @@ private final class SettingsTabs: NSTabViewController {
 
     func fit() {
         guard let window = view.window, let height = heights[selectedTabViewItemIndex] else { return }
-        var frame = window.frameRect(forContentRect: NSRect(x: 0, y: 0, width: 560, height: height))
+        var frame = window.frameRect(forContentRect: NSRect(x: 0, y: 0, width: Self.width, height: height))
         frame.origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frame.height)
         guard frame != window.frame else { return }
         window.setFrame(frame, display: true, animate: window.isVisible)
