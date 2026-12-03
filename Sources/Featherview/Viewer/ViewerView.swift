@@ -966,7 +966,7 @@ struct ViewerCommands: Commands {
                 Button("Acknowledgements") { showInAbout(try? String(contentsOf: url, encoding: .utf8)) }
             }
             Divider()
-            Button("Report a Bug…") { NSWorkspace.shared.open(AboutView.bugReportURL) }
+            Button("Report a Bug…") { NSWorkspace.shared.open(AboutView.bugReportURL()) }
         }
         CommandGroup(replacing: .appSettings) {
             Button("Settings…") { SettingsWindow.show() }.keyboardShortcut(",")

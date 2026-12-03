@@ -239,9 +239,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             alert.addButton(withTitle: String(localized: "Report…"))
             alert.addButton(withTitle: String(localized: "Not Now")).keyEquivalent = "\u{1b}"
             guard alert.runModal() == .alertFirstButtonReturn else { return }
-            NSWorkspace.shared.open(AboutInfo.bugReportURL(
-                version: AboutView.version, build: AboutView.build, macOS: ProcessInfo.processInfo.operatingSystemVersionString,
-                model: AboutInfo.modelIdentifier(), crash: found.summary))
+            NSWorkspace.shared.open(AboutView.bugReportURL(crash: found.summary))
         }
     }
 
