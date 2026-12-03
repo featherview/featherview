@@ -20,7 +20,7 @@ import UniformTypeIdentifiers
         let url = try Fixtures.writeImage(to: dir.appendingPathComponent("r.jpg"), width: 60, height: 30)
         let sizeBefore = try Data(contentsOf: url).count
 
-        try OrientationRotator.rotate(url, .clockwise)
+        try OrientationRotator.apply(url, .rotate(.clockwise))
 
         #expect(ImageDecoder.displaySize(of: url) == CGSize(width: 30, height: 60))
         #expect(abs(try Data(contentsOf: url).count - sizeBefore) < 200)  // re-encoding would change it a lot
@@ -36,7 +36,7 @@ import UniformTypeIdentifiers
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: dir.path)
         defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: dir.path) }
 
-        #expect(throws: RotateError.writeFailed) { try OrientationRotator.rotate(url, .clockwise) }
+        #expect(throws: RotateError.writeFailed) { try OrientationRotator.apply(url, .rotate(.clockwise)) }
         #expect(try Data(contentsOf: url) == original)
     }
 
@@ -46,7 +46,7 @@ import UniformTypeIdentifiers
         let link = dir.appendingPathComponent("link.jpg")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: target)
 
-        try OrientationRotator.rotate(link, .clockwise)
+        try OrientationRotator.apply(link, .rotate(.clockwise))
 
         #expect(ImageDecoder.displaySize(of: target) == CGSize(width: 30, height: 60))
         #expect(try FileManager.default.destinationOfSymbolicLink(atPath: link.path) == target.path)
@@ -56,7 +56,7 @@ import UniformTypeIdentifiers
         let dir = try Fixtures.makeTempDir()
         let url = try Fixtures.writeMultiPageTIFF(to: dir.appendingPathComponent("m.tif"), pages: 3)
 
-        try OrientationRotator.rotate(url, .clockwise)
+        try OrientationRotator.apply(url, .rotate(.clockwise))
 
         #expect(ImageDecoder.pageCount(of: url) == 3)
         #expect(ImageDecoder.displaySize(of: url, page: 0) == CGSize(width: 4, height: 8))
@@ -201,7 +201,7 @@ import UniformTypeIdentifiers
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: dir.path)
         defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: dir.path) }
 
-        #expect(throws: RotateError.writeFailed) { try OrientationRotator.rotate(url, .clockwise) }
+        #expect(throws: RotateError.writeFailed) { try OrientationRotator.apply(url, .rotate(.clockwise)) }
         #expect(try Data(contentsOf: url) == original)
     }
 

@@ -49,10 +49,6 @@ public enum OrientationRotator {
         }
     }
 
-    public static func rotate(_ link: URL, _ rotation: Rotation, page: Int = 0) throws {
-        try apply(link, .rotate(rotation), page: page)
-    }
-
     /// Lossless: only the orientation tag changes, pixel data is copied untouched.
     /// Writes a temp file next to the original and swaps it in, so a failure never damages the original.
     /// `page` is a page of a multi-page TIFF. ImageIO can only set the first page's tag without

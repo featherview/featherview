@@ -69,7 +69,7 @@ import UniformTypeIdentifiers
         let type = UTType(filenameExtension: file.pathExtension)
         guard OrientationRotator.supported.contains(where: { type?.conforms(to: $0) == true }) else {
             let original = try Data(contentsOf: file)
-            #expect(throws: RotateError.unsupportedFormat) { try OrientationRotator.rotate(file, .clockwise) }
+            #expect(throws: RotateError.unsupportedFormat) { try OrientationRotator.apply(file, .rotate(.clockwise)) }
             #expect(try Data(contentsOf: file) == original)
             return
         }
@@ -80,7 +80,7 @@ import UniformTypeIdentifiers
             expected.orientation = OrientationRotator.next(expected.orientation, change)
             #expect(try Self.facts(file) == expected, "\(change)")
         }
-        for _ in 0..<4 { try OrientationRotator.rotate(file, .clockwise) }
+        for _ in 0..<4 { try OrientationRotator.apply(file, .rotate(.clockwise)) }
         #expect(try Self.facts(file) == expected)
         let after = try Self.storedPixels(file)
         #expect(after.count == pixels.count && zip(after, pixels).allSatisfy { abs(Int($0) - Int($1)) <= 1 })

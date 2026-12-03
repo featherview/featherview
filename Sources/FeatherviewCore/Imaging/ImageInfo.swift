@@ -162,10 +162,11 @@ public struct ImageInfo: Equatable, Sendable {
             (exif[key] as? Double).flatMap { range.contains($0) ? $0 : nil }
         }
         if let seconds = plausible(kCGImagePropertyExifExposureTime, .leastNonzeroMagnitude...86_399) {
-            let n = (1 / seconds).rounded()
-            e.shutter = n >= 2 && (seconds <= 0.25 || abs(1 / seconds - n) < 0.01)
-                ? Int(exactly: n).map { "1/\($0)" }  // nil past Int.max: a corrupt file, no row
-                : seconds.formatted(oneDecimal)
+            e.shutter = if let n = MetadataReader.unitFraction(seconds) {
+                Int(exactly: n).map { "1/\($0)" }  // nil past Int.max: a corrupt file, no row
+            } else {
+                seconds.formatted(oneDecimal)
+            }
         }
         e.aperture = plausible(kCGImagePropertyExifFNumber, 0.5...128)?.formatted(oneDecimal)
         e.iso = (exif[kCGImagePropertyExifISOSpeedRatings] as? [Int])?.first.flatMap { (1...10_000_000).contains($0) ? $0.formatted() : nil }

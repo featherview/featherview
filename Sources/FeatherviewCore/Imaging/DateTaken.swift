@@ -12,11 +12,11 @@ public enum DateTaken {
     /// Formats whose date ImageIO changes without re-encoding (`public.heics` does not conform to `.heic`).
     static let supported: [UTType] = [.jpeg, .heic, .tiff, UTType("com.adobe.photoshop-image")!]
 
-    static var gmt: Calendar {
+    static let gmt: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         return calendar
-    }
+    }()
 
     /// EXIF `DateTimeOriginal` as stored; nil when missing or a placeholder.
     public static func original(of url: URL) -> String? {
@@ -50,10 +50,9 @@ public enum DateTaken {
 
     /// A wall time held as a `Date` in GMT (what a date picker shows with its time zone set to GMT).
     public static func wallTime(_ exif: String) -> Date? {
-        let n = exif.split(whereSeparator: { $0 == ":" || $0 == " " }).compactMap { Int($0) }
-        guard n.count == 6, n[0] > 0, (1...12).contains(n[1]), (1...31).contains(n[2]),
-              (0...23).contains(n[3]), (0...59).contains(n[4]), (0...60).contains(n[5]) else { return nil }
-        return gmt.date(from: DateComponents(year: n[0], month: n[1], day: n[2], hour: n[3], minute: n[4], second: n[5]))
+        guard let parts = MetadataReader.exifParts(exif), (0...23).contains(parts.hour!), (0...59).contains(parts.minute!),
+              (0...60).contains(parts.second!) else { return nil }
+        return gmt.date(from: parts)
     }
 
     public static func exif(_ wallTime: Date) -> String {
