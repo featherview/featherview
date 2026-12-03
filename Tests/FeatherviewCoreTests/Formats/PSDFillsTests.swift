@@ -8,8 +8,6 @@ import Testing
 
     // MARK: Building blocks
 
-    static func be(_ value: Int, _ count: Int) -> [UInt8] { (0..<count).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) } }
-
     /// Descriptor values as the tests write them.
     indirect enum V {
         case doub(Double), unit(String, Double), long(Int), bool(Bool), text(String), enm(String, String), list([V])
@@ -313,32 +311,32 @@ import Testing
         // A 2 × 2 RGB pattern in the global Patt block, the green channel PackBits, the others raw.
         let colours: [[UInt8]] = [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0]]
         // Built in typed steps: as long chains the CI compiler gives up type-checking them.
-        var vma: [UInt8] = [0, 0, 2, 2, 24].flatMap { Self.be($0, 4) }
+        var vma: [UInt8] = [0, 0, 2, 2, 24].flatMap { be($0, 4) }
         for c in 0..<26 {
-            guard c < 3 else { vma += Self.be(0, 4); continue }
+            guard c < 3 else { vma += be(0, 4); continue }
             let plane: [UInt8] = colours.map { $0[c] }
             var data: [UInt8]
             if c == 1 {
                 let rows: [[UInt8]] = [0, 1].map { PSDFixture.packBits(Array(plane[$0 * 2 ..< $0 * 2 + 2])) }
                 data = [1]
-                for row in rows { data += Self.be(row.count, 2) }
+                for row in rows { data += be(row.count, 2) }
                 for row in rows { data += row }
             } else {
                 data = [0] + plane
             }
-            var channel: [UInt8] = [8, 0, 0, 2, 2].flatMap { Self.be($0, 4) }
-            channel += Self.be(8, 2)
+            var channel: [UInt8] = [8, 0, 0, 2, 2].flatMap { be($0, 4) }
+            channel += be(8, 2)
             channel += data
-            vma += Self.be(1, 4)
-            vma += Self.be(channel.count, 4)
+            vma += be(1, 4)
+            vma += be(channel.count, 4)
             vma += channel
         }
         let id = "pat-1"
-        var pattern = Self.be(1, 4) + Self.be(3, 4) + Self.be(2, 2) + Self.be(2, 2) + Self.unicode("Four") + [UInt8(id.utf8.count)] + Array(id.utf8)
-        pattern += Self.be(3, 4) + Self.be(vma.count, 4) + vma
-        var patt = Self.be(pattern.count, 4) + pattern
+        var pattern = be(1, 4) + be(3, 4) + be(2, 2) + be(2, 2) + Self.unicode("Four") + [UInt8(id.utf8.count)] + Array(id.utf8)
+        pattern += be(3, 4) + be(vma.count, 4) + vma
+        var patt = be(pattern.count, 4) + pattern
         while patt.count % 4 != 0 { patt.append(0) }
-        let global = Array("8BIMPatt".utf8) + Self.be(patt.count, 4) + patt
+        let global = Array("8BIMPatt".utf8) + be(patt.count, 4) + patt
 
         let fill = Self.block([("Ptrn", .obj("Ptrn", [("Nm  ", .text("Four")), ("Idnt", .text(id))]))])
         let (file, layer) = try Self.fillFile(["PtFl": fill], width: 5, height: 3, globalBlocks: global)
@@ -392,17 +390,17 @@ import Testing
     /// A Patt block holding one RGB pattern of the claimed size whose channels are `channels` (red, green,
     /// blue, user mask, sheet mask), the rest unwritten.
     static func claimedPattern(width: Int, height: Int, channels: [[UInt8]], id: String = "x") -> [UInt8] {
-        var vma = Self.be(0, 4) + Self.be(0, 4) + Self.be(height, 4) + Self.be(width, 4) + Self.be(3, 4)
+        var vma = be(0, 4) + be(0, 4) + be(height, 4) + be(width, 4) + be(3, 4)
         for c in 0..<5 {
-            guard c < channels.count else { vma += Self.be(0, 4); continue }
-            let channel = Self.be(8, 4) + Self.be(0, 4) + Self.be(0, 4) + Self.be(height, 4) + Self.be(width, 4) + Self.be(8, 2) + channels[c]
-            vma += Self.be(1, 4) + Self.be(channel.count, 4) + channel
+            guard c < channels.count else { vma += be(0, 4); continue }
+            let channel = be(8, 4) + be(0, 4) + be(0, 4) + be(height, 4) + be(width, 4) + be(8, 2) + channels[c]
+            vma += be(1, 4) + be(channel.count, 4) + channel
         }
-        var pattern = Self.be(1, 4) + Self.be(3, 4) + Self.be(height, 2) + Self.be(width, 2) + Self.unicode("") + [UInt8(id.utf8.count)] + Array(id.utf8)
-        pattern += Self.be(3, 4) + Self.be(vma.count, 4) + vma
-        var patt = Self.be(pattern.count, 4) + pattern
+        var pattern = be(1, 4) + be(3, 4) + be(height, 2) + be(width, 2) + Self.unicode("") + [UInt8(id.utf8.count)] + Array(id.utf8)
+        pattern += be(3, 4) + be(vma.count, 4) + vma
+        var patt = be(pattern.count, 4) + pattern
         while patt.count % 4 != 0 { patt.append(0) }
-        return Array("8BIMPatt".utf8) + Self.be(patt.count, 4) + patt
+        return Array("8BIMPatt".utf8) + be(patt.count, 4) + patt
     }
 
     @Test func patternSizeIsBoundedByItsData() throws {
@@ -469,7 +467,7 @@ import Testing
         // One used but past the size cap is refused, so the file falls back to ImageIO.
         let side = 4097
         let row = PSDFixture.packBits([UInt8](repeating: 0, count: side))
-        let plane: [UInt8] = [1] + (0..<side).flatMap { _ in Self.be(row.count, 2) } + (0..<side).flatMap { _ in row }
+        let plane: [UInt8] = [1] + (0..<side).flatMap { _ in be(row.count, 2) } + (0..<side).flatMap { _ in row }
         let huge = Self.claimedPattern(width: side, height: side, channels: [plane, plane, plane])
         let fill = Self.block([("Ptrn", .obj("Ptrn", [("Nm  ", .text("")), ("Idnt", .text("x"))]))])
         let (used, _) = try Self.fillFile(["PtFl": fill], width: 2, height: 2, globalBlocks: huge)
@@ -491,11 +489,11 @@ import Testing
         let side = 2900
         #expect(side * side <= PSDFills.maxPatternPixels && 2 * side * side > PSDFills.maxPatternPixels)
         let row = PSDFixture.packBits([UInt8](repeating: 0, count: side))
-        let plane: [UInt8] = [1] + (0..<side).flatMap { _ in Self.be(row.count, 2) } + (0..<side).flatMap { _ in row }
+        let plane: [UInt8] = [1] + (0..<side).flatMap { _ in be(row.count, 2) } + (0..<side).flatMap { _ in row }
         func fill(_ id: String) -> Data { Self.block([("Ptrn", .obj("Ptrn", [("Nm  ", .text("")), ("Idnt", .text(id))]))]) }
         // Both in one Patt block: the patterns after each block's 12-byte header.
         let both = ["a", "b"].flatMap { Self.claimedPattern(width: side, height: side, channels: [plane, plane, plane], id: $0).dropFirst(12) }
-        let global = Array("8BIMPatt".utf8) + Self.be(both.count, 4) + both
+        let global = Array("8BIMPatt".utf8) + be(both.count, 4) + both
         let (file, _) = try Self.fillFile(["PtFl": fill("a")], width: 2, height: 2, globalBlocks: global, more: [["PtFl": fill("b")]])
         #expect(throws: OwnDecodeError.unsupported) { _ = try PSDFills.patterns(file) }
     }
