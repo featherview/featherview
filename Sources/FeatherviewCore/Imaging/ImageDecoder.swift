@@ -1,4 +1,5 @@
 import CoreGraphics
+import CoreImage
 import Foundation
 import ImageIO
 import os
@@ -450,6 +451,11 @@ public enum ImageDecoder {
         var options = thumbnailOptions(maxPixelSize: target)
         let wantsHDR = hdr && supportsHDR
         if wantsHDR { options[kCGImageSourceDecodeRequest] = kCGImageSourceDecodeToHDR }
+        let fullSide = Int(max(size.width, size.height))
+        if wantsHDR, decodesAtExactFit(url), target < fullSide, hasGainMap(source, page: page),
+           let image = gainMapScaled(source, page: page, fullSide: fullSide, longest: target) {
+            return image
+        }
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, page, options as CFDictionary)
         else { throw DecodeError.unreadable(url) }
         // Display decodes only: batch and Save As keep every bit the file has.
@@ -463,6 +469,32 @@ public enum ImageDecoder {
         }
         guard let eight = eightBit(image) else { throw DecodeError.unreadable(url) }
         return eight
+    }
+
+    /// Whether the picture carries an HDR gain map: Apple's, as on iPhone photos, or an ISO one.
+    static func hasGainMap(_ source: CGImageSource, page: Int = 0) -> Bool {
+        guard #available(macOS 15, *) else { return false }
+        return [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap].contains {
+            CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, page, $0) != nil
+        }
+    }
+
+    /// A gain-map picture decoded as HDR at full size, then scaled on the GPU so its longest side is `longest`:
+    /// ImageIO applies a gain map slowly while it scales (400–600 ms for a 12 MP iPhone HEIC at fit size,
+    /// ~100 ms this way). Packed 10-bit in the decode's own colour space, as ImageIO's scaled decode gives it.
+    private static func gainMapScaled(_ source: CGImageSource, page: Int, fullSide: Int, longest: Int) -> CGImage? {
+        var options = thumbnailOptions(maxPixelSize: fullSide)
+        options[kCGImageSourceDecodeRequest] = kCGImageSourceDecodeToHDR
+        guard let full = CGImageSourceCreateThumbnailAtIndex(source, page, options as CFDictionary),
+              let space = full.colorSpace else { return nil }
+        let scale = Double(longest) / Double(max(full.width, full.height))
+        let width = max(1, Int((Double(full.width) * scale).rounded()))
+        let height = max(1, Int((Double(full.height) * scale).rounded()))
+        let scaled = CIImage(cgImage: full).transformed(
+            by: CGAffineTransform(scaleX: Double(width) / Double(full.width), y: Double(height) / Double(full.height)),
+            highQualityDownsample: true)
+        return PipelineRender.hdrContext.createCGImage(scaled, from: CGRect(x: 0, y: 0, width: width, height: height),
+                                                       format: .RGB10, colorSpace: space)
     }
 
     /// PQ/HLG (HDR photos, gain maps), or extended range from a format made for HDR. ImageIO gives

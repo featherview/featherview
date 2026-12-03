@@ -1,4 +1,5 @@
 import CoreGraphics
+import ImageIO
 import Foundation
 import Testing
 import UniformTypeIdentifiers
@@ -212,6 +213,38 @@ import UniformTypeIdentifiers
         let hdr = try Fixtures.writeHDRGainMap(to: dir.appendingPathComponent("gm.heic"))
         #expect(try ImageDecoder.decode(hdr, maxPixelSize: 64, halvingSteps: true, hdr: true).bitsPerComponent > 8)
         #expect(try ImageDecoder.decode(hdr, maxPixelSize: 64, halvingSteps: true).bitsPerComponent == 8)
+    }
+
+    @Test func findsGainMaps() throws {
+        guard #available(macOS 15, *) else { return }
+        let dir = try Fixtures.makeTempDir()
+        func source(_ url: URL) -> CGImageSource { CGImageSourceCreateWithURL(url as CFURL, nil)! }
+        #expect(ImageDecoder.hasGainMap(source(try Fixtures.writeHDRGainMap(to: dir.appendingPathComponent("iso.heic")))))
+        #expect(ImageDecoder.hasGainMap(source(try Fixtures.writeAppleGainMap(to: dir.appendingPathComponent("apple.heic"), type: .heic))))
+        #expect(!ImageDecoder.hasGainMap(source(try Fixtures.writeHDRGainMap(to: dir.appendingPathComponent("pq.heic"), pq: true))))
+        #expect(!ImageDecoder.hasGainMap(source(try Fixtures.writeImage(to: dir.appendingPathComponent("a.jpg"), width: 8, height: 8))))
+    }
+
+    /// A gain-map HEIC below full size (decoded full, then scaled): upright, at the size asked, as packed
+    /// 10-bit HDR like ImageIO's own decode, its highlights still brighter than SDR white.
+    @Test func scaledGainMapHEICsKeepTheirHighlights() throws {
+        guard #available(macOS 15, *) else { return }
+        let dir = try Fixtures.makeTempDir()
+        let url = try Fixtures.writeHDRGainMap(to: dir.appendingPathComponent("gm.heic"), orientation: 6)
+        let image = try ImageDecoder.decode(url, maxPixelSize: 32, halvingSteps: true, hdr: true)
+        #expect(image.width == 24 && image.height == 32)  // 64 × 48 turned upright, then halved
+        #expect(image.bitsPerComponent == 10 && image.bitsPerPixel == 32)
+        #expect(ImageDecoder.isHDR(image.colorSpace))
+        // Linear values: turned upright, the blue quadrant sits top left and the white one (4× SDR) bottom left.
+        let space = CGColorSpace(name: CGColorSpace.extendedLinearDisplayP3)!
+        var pixels = [Float16](repeating: 0, count: 24 * 32 * 4)
+        let context = CGContext(data: &pixels, width: 24, height: 32, bitsPerComponent: 16, bytesPerRow: 24 * 8, space: space,
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+                                    | CGBitmapInfo.floatComponents.rawValue | CGBitmapInfo.byteOrder16Little.rawValue)!
+        context.draw(image, in: CGRect(x: 0, y: 0, width: 24, height: 32))
+        func green(_ x: Int, _ y: Int) -> Float { Float(pixels[(y * 24 + x) * 4 + 1]) }  // memory row 0 is the top
+        #expect(green(4, 4) < 0.1)
+        #expect(green(4, 28) > 1.5)
     }
 
     @Test func sdrImagesStayEightBitWithTheHDRRequest() throws {
