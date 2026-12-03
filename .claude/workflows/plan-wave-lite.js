@@ -74,7 +74,7 @@ Touch only the files the task lists (plus the string catalog). ${STRINGS}
 Never run the app or anything that uses the screen. Run \`swift build\` and \`swift test\`; both must pass.
 If a plan test is wrong, fix the test and say why; never change specified behaviour to make a test pass.
 Commit with a conventional commit message. Do not tick checkboxes in the plan.`,
-    { label: `${name} implement`, phase: 'Implement', isolation: 'worktree', schema: DONE })
+    { label: `${name} implement`, phase: 'Implement', isolation: 'worktree', schema: DONE, model: 'opus' })
   if (!done || !done.testsPassed) {
     log(`${name}: not built, skipped review`)
     results.push({ item: name, ok: false, note: 'implementer stopped or tests failed', summary: done && done.summary })
@@ -85,25 +85,26 @@ Commit with a conventional commit message. Do not tick checkboxes in the plan.`,
     `Review ${name} (Task ${item.task} of ${item.plan}). Branch ${done.branch}, worktree ${done.worktree}: cd there; compare with ${base} (git diff ${base}...HEAD). Implementer's note: ${done.summary}
 Check, in one pass: the plan task and docs/spec.md (behaviour, texts, keys, menus); AGENTS.md rules (never lose user data, error wording, layering, Theme tokens, translations); correctness under edge cases (empty and one-item folders, unreadable files, rapid repeated keys, mode switches); Swift 6 concurrency (isolation, races, cancellation, stale async results); performance budgets (no file reads or decoding on the main thread, bounded memory).
 Do not run the app. Return findings only for real problems with a concrete failing scenario. No style opinions, no praise. Empty list if clean.`,
-    { label: `${name} review`, phase: 'Review', schema: FINDINGS })
+    { label: `${name} review`, phase: 'Review', schema: FINDINGS, model: 'opus' })
 
   const verify = f => agent(
     `In worktree ${done.worktree} (${name}, Task ${item.task} of ${item.plan}), check this claimed defect. Default to real=false unless you can confirm it from the code or by running a test (never the app).
 Where: ${f.where}
 Problem: ${f.problem}
 Failing scenario: ${f.scenario}`,
-    { label: `${name} verify ${f.where}`, phase: 'Review', schema: VERDICT })
+    { label: `${name} verify ${f.where}`, phase: 'Review', schema: VERDICT, model: 'sonnet' })
 
   const confirm = async list => (await parallel(list.map(f => () => verify(f).then(v => (v && v.real ? f : null))))).filter(Boolean)
 
   const reviewed = await review()
-  let open = await confirm(((reviewed && reviewed.findings) || []).filter(f => f.severity !== 'nit'))
+  const byWhere = new Map(((reviewed && reviewed.findings) || []).filter(f => f.severity !== 'nit').map(f => [f.where.trim(), f]))
+  let open = await confirm([...byWhere.values()])
 
   if (open.length) {
     await agent(
       `cd ${done.worktree} (branch ${done.branch}). Fix these confirmed findings for ${name} (Task ${item.task} of ${item.plan}). For Core code, first add a failing test that shows it. Never run the app. Run swift build and swift test; commit with "fix:" messages.
 ${open.map((f, i) => `${i + 1}. [${f.severity}] ${f.where}: ${f.problem}. Scenario: ${f.scenario}`).join('\n')}`,
-      { label: `${name} fix`, phase: 'Fix' })
+      { label: `${name} fix`, phase: 'Fix', model: 'opus' })
     // Only the fixed findings are re-checked: no new review round.
     open = await confirm(open.map(f => ({ ...f, problem: `${f.problem} (a fix was just committed: is the defect still there?)` })))
   }
@@ -121,7 +122,7 @@ If .git/MERGE_HEAD exists, another merge is in progress: wait (check every 30 s,
 Resolve conflicts only if trivial and explain each. For a Resources/Localizable.xcstrings conflict, run scripts/merge-strings.py, then git add Resources/Localizable.xcstrings (if it stops because both sides changed a key, that conflict is not trivial). Otherwise abort the merge and report it.
 Stage only the files you resolved (git add <file>); never git add -A or git add ., and leave untracked files alone.
 Then run swift build and swift test on ${base} (a known timing-flaky test may fail under load: rerun that suite alone and report both). Do not push.`,
-    { label: `${name} merge`, phase: 'Integrate', schema: MERGED })
+    { label: `${name} merge`, phase: 'Integrate', schema: MERGED, model: 'sonnet' })
   results.push({ item: name, ok: !!(merge && merge.merged && merge.testsPassed), branch: done.branch, worktree: done.worktree,
                  summary: done.summary, merge, openFindings: [] })
   if (!merge || !merge.merged) log(`${name}: merge failed, later tasks build on ${base} without it`)

@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Implement', detail: 'one agent per task, own worktree, TDD' },
     { title: 'Review', detail: 'spec-guard + adversarial correctness + concurrency/performance, per task' },
-    { title: 'Fix', detail: 'fix confirmed findings, re-review, up to 3 rounds' },
+    { title: 'Fix', detail: 'fix confirmed findings, re-check them plus one review of the fix diff, up to 2 rounds' },
     { title: 'Integrate', detail: 'merge passing branches into base, full build and test' },
   ],
 }
@@ -67,13 +67,13 @@ Touch only the files Task ${n} lists (plus the string catalog). ${STRINGS}
 Never run the app or anything that uses the screen. Run \`swift build\` and \`swift test\`; both must pass.
 If a plan test is wrong, fix the test and say why; never change specified behaviour to make a test pass.
 Commit with a conventional commit message. Do not tick checkboxes in the plan.`,
-  { label: `task ${n}`, phase: 'Implement', isolation: 'worktree', schema: DONE })
+  { label: `task ${n}`, phase: 'Implement', isolation: 'worktree', schema: DONE, model: 'opus' })
 
 const reviewAll = (done, n, round) => parallel(LENSES.map(l => () => agent(
   `Review plan Task ${n} of ${plan} (round ${round}). Branch ${done.branch}, worktree ${done.worktree}: cd there; compare with ${base} (git diff ${base}...HEAD). Implementer's note: ${done.summary}
 ${l.prompt}
 Do not run the app. Return findings only for real problems with a concrete failing scenario. No style opinions, no praise. Empty list if clean.`,
-  { label: `review ${n} ${l.key} r${round}`, phase: 'Review', schema: FINDINGS, ...(l.agentType ? { agentType: l.agentType } : {}) })))
+  { label: `review ${n} ${l.key} r${round}`, phase: 'Review', schema: FINDINGS, model: 'opus', ...(l.agentType ? { agentType: l.agentType } : {}) })))
 
 // Each blocker/should finding must survive an independent skeptic before anyone fixes it.
 const verify = (f, done, n) => agent(
@@ -81,24 +81,35 @@ const verify = (f, done, n) => agent(
 Where: ${f.where}
 Problem: ${f.problem}
 Failing scenario: ${f.scenario}`,
-  { label: `verify ${n} ${f.where}`, phase: 'Review', schema: VERDICT })
+  { label: `verify ${n} ${f.where}`, phase: 'Review', schema: VERDICT, model: 'sonnet' })
 
-async function confirmedFindings(done, n, round) {
-  const reviews = (await reviewAll(done, n, round)).filter(Boolean)
-  const candidates = reviews.flatMap(r => r.findings).filter(f => f.severity !== 'nit')
-  const verdicts = await parallel(candidates.map(f => () => verify(f, done, n).then(v => (v && v.real ? f : null))))
-  return verdicts.filter(Boolean)
+// Lenses often report the same defect: keep one finding per location.
+const dedupe = list => [...new Map(list.map(f => [f.where.trim(), f])).values()]
+
+async function confirm(list, done, n) {
+  return (await parallel(list.map(f => () => verify(f, done, n).then(v => (v && v.real ? f : null))))).filter(Boolean)
 }
+
+// Only the fix commits get a fresh look: one combined reviewer instead of all three lenses again.
+const reviewFix = (done, n, round) => agent(
+  `Review only the latest "fix:" commits for plan Task ${n} of ${plan} (round ${round}). cd ${done.worktree}; see git log --oneline ${base}..HEAD and the diffs of the newest fix: commits.
+Did the fixes break anything: behaviour from docs/spec.md, AGENTS.md rules, edge cases, Swift 6 concurrency, performance budgets? Do not run the app. Findings only with a concrete failing scenario. Empty list if clean.`,
+  { label: `review ${n} fix-diff r${round}`, phase: 'Review', schema: FINDINGS, model: 'opus' })
 
 const results = await pipeline(tasks, implement, async (done, n) => {
   if (!done) return { task: n, ok: false, note: 'implementer failed' }
-  let open = await confirmedFindings(done, n, 1)
-  for (let round = 2; open.length && round <= 4; round++) {
+  const reviews = (await reviewAll(done, n, 1)).filter(Boolean)
+  let open = await confirm(dedupe(reviews.flatMap(r => r.findings).filter(f => f.severity !== 'nit')), done, n)
+  for (let round = 2; open.length && round <= 3; round++) {
     await agent(
       `cd ${done.worktree} (branch ${done.branch}). Fix these confirmed findings for plan Task ${n} of ${plan}. For each, first add a failing test that shows it, then fix. Never run the app. Run swift build and swift test; commit with "fix:" messages.
 ${open.map((f, i) => `${i + 1}. [${f.severity}] ${f.where}: ${f.problem}. Scenario: ${f.scenario}`).join('\n')}`,
-      { label: `fix ${n} r${round - 1}`, phase: 'Fix' })
-    open = await confirmedFindings(done, n, round)
+      { label: `fix ${n} r${round - 1}`, phase: 'Fix', model: 'opus' })
+    const [still, fresh] = await Promise.all([
+      confirm(open.map(f => ({ ...f, problem: `${f.problem} (a fix was just committed: is the defect still there?)` })), done, n),
+      reviewFix(done, n, round).then(r => confirm(((r && r.findings) || []).filter(f => f.severity !== 'nit'), done, n)),
+    ])
+    open = dedupe([...still, ...fresh])
   }
   return { task: n, ok: done.testsPassed && open.length === 0, branch: done.branch, worktree: done.worktree,
            summary: done.summary, openFindings: open }
@@ -106,7 +117,7 @@ ${open.map((f, i) => `${i + 1}. [${f.severity}] ${f.where}: ${f.problem}. Scenar
 
 const passing = results.filter(r => r && r.ok)
 const failing = results.filter(r => !r || !r.ok)
-if (failing.length) log(`${failing.length} task(s) not clean after 3 fix rounds; not merged`)
+if (failing.length) log(`${failing.length} task(s) not clean after 2 fix rounds; not merged`)
 
 phase('Integrate')
 const integration = passing.length ? await agent(
@@ -115,7 +126,7 @@ Other waves may be integrating into the same checkout: if .git/MERGE_HEAD exists
 Resolve conflicts only if trivial and explain each. For a Resources/Localizable.xcstrings conflict, run scripts/merge-strings.py, then git add Resources/Localizable.xcstrings (if it stops because both sides changed a key, that conflict is not trivial). Otherwise abort that merge and report it.
 Stage only the files you resolved (git add <file>); never git add -A or git add ., and leave untracked files alone.
 Then run swift build and swift test on ${base}. Report merged branches, any skipped, and the test summary line.`,
-  { label: 'merge wave', phase: 'Integrate', schema: {
+  { label: 'merge wave', phase: 'Integrate', model: 'sonnet', schema: {
     type: 'object',
     properties: { merged: { type: 'array', items: { type: 'string' } }, skipped: { type: 'array', items: { type: 'string' } },
                   testsPassed: { type: 'boolean' }, testSummary: { type: 'string' } },
