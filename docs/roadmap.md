@@ -56,3 +56,9 @@ Ideas from the maintainer's QA that no spec covers yet; each gets a plan and a s
 - Accessibility pass for the whole app (idea): the info panel has full keyboard focus and VoiceOver
   (M23); the same for toolbar, grid, batch window, sheets and Settings (focus rings, VoiceOver labels,
   Increase Contrast) follows its pattern.
+
+- WMF/EMF (idea, after 1.0, only if users ask in Discussions): Windows metafiles, which macOS can't read.
+  They are recorded GDI drawing calls, not pixels, so an own reader is a small GDI interpreter (lines,
+  polygons, brushes, clipping, raster operations, embedded bitmaps, text in Windows fonts), WMF and EMF/EMF+
+  together, drawn as vectors through Core Graphics at the needed size, with Finder previews. A partial
+  drawing (missing text or fills) is worse than "Can't open …", so it ships only once real clip art draws right.
