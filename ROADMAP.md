@@ -31,6 +31,8 @@ Next:
   [Discussions](https://github.com/featherview/featherview/discussions); the most-wanted ideas go here.
   First candidate: [select and copy text in pictures](https://github.com/featherview/featherview/discussions/7),
   with macOS's own Live Text, like in Preview.
+- **After 1.0: more formats.** Adobe Illustrator files, EPS and CorelDRAW previews, and DPX and Cineon
+  film scans.
 
 ## Not planned
 

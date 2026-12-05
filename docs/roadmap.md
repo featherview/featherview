@@ -57,6 +57,13 @@ Ideas from the maintainer's QA that no spec covers yet; each gets a plan and a s
   (M23); the same for toolbar, grid, batch window, sheets and Settings (focus rings, VoiceOver labels,
   Increase Contrast) follows its pattern.
 
+- More formats (milestone after 1.0; plan and spec section first): Adobe Illustrator (.ai) saved PDF-compatible
+  (Illustrator's default) through the PDF path, with pages, sharp zoom and Finder previews; EPS by its embedded
+  preview (the TIFF in a DOS EPS header; macOS can't convert PostScript since Sonoma); CorelDRAW (.cdr) by its
+  embedded preview only (zip-based files store one, older RIFF files a preview chunk; rendering the drawing would
+  need libcdr, MPL, and the format is huge); DPX and Cineon film scans. Maybe JPEG-LS through CharLS (BSD-3) if
+  asked for. Not planned: DjVu (only GPL decoders), ECW and MrSID (proprietary), CAD (DWG, DXF, HPGL, CGM), FLIF.
+
 - WMF/EMF (idea, after 1.0, only if users ask in Discussions): Windows metafiles, which macOS can't read.
   They are recorded GDI drawing calls, not pixels, so an own reader is a small GDI interpreter (lines,
   polygons, brushes, clipping, raster operations, embedded bitmaps, text in Windows fonts), WMF and EMF/EMF+
