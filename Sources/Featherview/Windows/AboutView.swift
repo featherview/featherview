@@ -41,6 +41,8 @@ struct AboutView: View {
             Text("Fast, keyboard-driven image viewer")
                 .font(Theme.aboutTagline)
                 .foregroundStyle(Theme.labelSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, Theme.aboutTaglineGap)
             HStack(spacing: Theme.keyCapGap) {
                 Text("Version").foregroundStyle(Theme.aboutCaption)
@@ -75,28 +77,7 @@ struct AboutView: View {
                 Theme.aboutHairline.frame(height: 1)
                 Text(verbatim: Self.info["NSHumanReadableCopyright"] as? String ?? "© Joachim Rütter")
                     .foregroundStyle(Theme.aboutCaption)
-                // Two to a row, centred, so none wraps at 320 pt.
-                HStack(spacing: Theme.aboutLinkGap) {
-                    link("Website") { openURL(AboutInfo.website) }
-                    LinkSeparator()
-                    link("Source Code") { openURL(AboutInfo.repository) }
-                }
-                HStack(spacing: Theme.aboutLinkGap) {
-                    link("Report a Problem") { openURL(Self.bugReportURL()) }
-                    LinkSeparator()
-                    link("Supported Formats") { sheet.text = Self.formatsText }
-                }
-                if Self.licenseURL != nil || Self.acknowledgementsURL != nil {
-                    HStack(spacing: Theme.aboutLinkGap) {
-                        if let url = Self.licenseURL {
-                            link("MIT License") { sheet.text = try? String(contentsOf: url, encoding: .utf8) }
-                        }
-                        if Self.licenseURL != nil, Self.acknowledgementsURL != nil { LinkSeparator() }
-                        if let url = Self.acknowledgementsURL {
-                            link("Acknowledgements") { sheet.text = try? String(contentsOf: url, encoding: .utf8) }
-                        }
-                    }
-                }
+                links
                 Text("Featherview is free. If you like it, chip in towards the $99 a year Apple charges for notarization, so macOS stops warning when you open it.")
                     .foregroundStyle(Theme.aboutCaption)
                     .multilineTextAlignment(.center)
@@ -194,6 +175,41 @@ struct AboutView: View {
     /// An accent link.
     private func link(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         AboutLink(title: title, action: action)
+    }
+
+    private var linkItems: [AboutLink] {
+        var items = [AboutLink(title: "Website") { openURL(AboutInfo.website) },
+                     AboutLink(title: "Source Code") { openURL(AboutInfo.repository) },
+                     AboutLink(title: "Report a Problem") { openURL(Self.bugReportURL()) },
+                     AboutLink(title: "Supported Formats") { sheet.text = Self.formatsText }]
+        if let url = Self.licenseURL {
+            items.append(AboutLink(title: "MIT License") { sheet.text = try? String(contentsOf: url, encoding: .utf8) })
+        }
+        if let url = Self.acknowledgementsURL {
+            items.append(AboutLink(title: "Acknowledgements") { sheet.text = try? String(contentsOf: url, encoding: .utf8) })
+        }
+        return items
+    }
+
+    /// Two to a row with the separators in one line; one to a line where two don't fit the width.
+    private var links: some View {
+        let items = linkItems
+        return ViewThatFits(in: .horizontal) {
+            Grid(horizontalSpacing: Theme.aboutLinkGap, verticalSpacing: Theme.aboutFooterGap) {
+                ForEach(Array(stride(from: 0, to: items.count, by: 2)), id: \.self) { i in
+                    GridRow {
+                        if i + 1 < items.count {
+                            items[i].gridColumnAlignment(.trailing)
+                            LinkSeparator()
+                            items[i + 1].gridColumnAlignment(.leading)
+                        } else {
+                            items[i].gridCellColumns(3)
+                        }
+                    }
+                }
+            }
+            VStack(spacing: Theme.aboutFooterGap) { ForEach(items.indices, id: \.self) { items[$0] } }
+        }
     }
 }
 
