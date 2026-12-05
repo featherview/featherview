@@ -25,8 +25,9 @@ Next:
 
 - **1.0: polish and hardening.** No new features until 1.0: fixing what early users report, a
   simplify pass over the older code (done), checks for stability, memory and speed on more real-world
-  files, translations reviewed by native speakers, and a
-  notarized download once sponsors cover Apple's fee.
+  files, and translations checked by a second AI (corrections from native speakers are welcome in
+  [Discussions](https://github.com/featherview/featherview/discussions)). A notarized download follows
+  once sponsors cover Apple's fee; 1.0 doesn't wait for it.
 - **After 1.0: your requests.** Missing something? Ask in
   [Discussions](https://github.com/featherview/featherview/discussions); the most-wanted ideas go here.
   First candidate: [select and copy text in pictures](https://github.com/featherview/featherview/discussions/7),
