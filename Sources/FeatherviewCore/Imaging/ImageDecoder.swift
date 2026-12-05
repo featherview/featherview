@@ -465,6 +465,9 @@ public enum ImageDecoder {
            let image = gainMapScaled(source, page: page, fullSide: fullSide, longest: target) {
             return image
         }
+        if halvingSteps, target < fullSide, rendersRAWThroughCoreImage(source), let image = rawScaled(url, fullSide: fullSide, longest: target, hdr: wantsHDR) {
+            return image
+        }
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, page, options as CFDictionary)
         else { throw DecodeError.unreadable(url) }
         // Display decodes only: batch and Save As keep every bit the file has.
@@ -511,6 +514,32 @@ public enum ImageDecoder {
             highQualityDownsample: true)
         return PipelineRender.hdrContext.createCGImage(scaled, from: CGRect(x: 0, y: 0, width: width, height: height),
                                                        format: .RGB10, colorSpace: space)
+    }
+
+    /// Raw formats ImageIO renders at full size before it scales them (1–2.7 GB at its peak for 20–50 MP),
+    /// where Core Image's scaled render takes a third to half of that and is faster.
+    // shortcut: measured on one or two cameras per maker (raw.pixls.us samples); Canon, Nikon and Pentax are
+    // already lean through ImageIO (100–250 MB), and DNG renders differently in Core Image (Apple ProRAW);
+    // add a type here once a sample of it measures better.
+    private static let rawTypesForCoreImage: Set<String> = [
+        "com.fuji.raw-image", "com.hasselblad.3fr-raw-image", "com.leica.rwl-raw-image", "com.olympus.or-raw-image",
+        "com.panasonic.raw-image", "com.panasonic.rw2-raw-image", "com.sony.arw-raw-image",
+    ]
+
+    static func rendersRAWThroughCoreImage(_ source: CGImageSource) -> Bool {
+        CGImageSourceGetType(source).map { rawTypesForCoreImage.contains($0 as String) } ?? false
+    }
+
+    /// A camera raw rendered by Core Image at the size needed (Fujifilm X-T5, 40 MP: ~0.4 s and 0.9 GB at its
+    /// peak instead of ~1.2 s and 2–3 GB), the same picture as ImageIO's within 1–3 per channel. HDR as ImageIO renders it with the HDR request: PQ, packed 10-bit.
+    private static func rawScaled(_ url: URL, fullSide: Int, longest: Int, hdr: Bool) -> CGImage? {
+        guard let filter = CIRAWFilter(imageURL: url) else { return nil }
+        filter.scaleFactor = Float(longest) / Float(fullSide)
+        if hdr { filter.extendedDynamicRangeAmount = 1 }
+        guard let image = filter.outputImage, !image.extent.isInfinite, !image.extent.isEmpty else { return nil }
+        let space = CGColorSpace(name: hdr ? CGColorSpace.itur_2100_PQ : CGColorSpace.displayP3)!
+        return PipelineRender.hdrContext.createCGImage(image, from: image.extent.integral, format: hdr ? .RGB10 : .RGBA8,
+                                                       colorSpace: space)
     }
 
     /// PQ/HLG (HDR photos, gain maps), or extended range from a format made for HDR. ImageIO gives
