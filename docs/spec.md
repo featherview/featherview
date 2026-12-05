@@ -1018,6 +1018,10 @@ the About window.
     percentile; the first row is the bottom one; tile-compressed FITS can't be opened. ANI plays its
     frames at their largest size ("Animation"). PAM goes through ImageIO, which reads it
     with the rest of the Netpbm family (PFM too).
+  - TIFF with old-style JPEG (compression 6, from old scanners and office scanning software), which ImageIO
+    reads as empty: the whole JPEG stream such files carry (JPEGInterchangeFormat) is shown, with its size in
+    the info panel. Known limits: a file without that stream (only per-strip data with tables in tags) can't be
+    opened; Finder thumbnails stay macOS's, which shows none.
   - JPEG XR (.jxr, also HD Photo .wdp/.hdp) through jxrlib (BSD-2-Clause, built from source, per
     `AGENTS.md`). Every pixel format is brought to 8-bit sRGB: HDR and wide-gamut files are clipped,
     an embedded colour profile is ignored, premultiplied alpha (Office's HD Photo files) is undone.

@@ -73,7 +73,7 @@ public struct ImageInfo: Equatable, Sendable {
             } ?? [:]
             return read(properties: props, metadata: nil, url: url, fileSize: fileSize)
         }
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else {
+        guard let source = ImageDecoder.imageSource(url) else {
             return read(properties: [:], metadata: nil, url: url, fileSize: fileSize)
         }
         let type = CGImageSourceGetType(source).flatMap { UTType($0 as String) }

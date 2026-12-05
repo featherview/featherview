@@ -84,7 +84,16 @@ public enum ImageDecoder {
             // Mapped, so only the header's pages are read from disk.
             return (try? Data(contentsOf: url, options: .mappedIfSafe)).flatMap { own.size($0, page) }
         }
-        return (source ?? CGImageSourceCreateWithURL(url as CFURL, nil)).flatMap { displaySize(of: $0, page: page) }
+        return (source ?? imageSource(url)).flatMap { displaySize(of: $0, page: page) }
+    }
+
+    /// ImageIO's source for `url`; for an old-style JPEG TIFF, which ImageIO reads as empty, one for its JPEG stream.
+    static func imageSource(_ url: URL, _ options: [CFString: Any]? = nil) -> CGImageSource? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, options as CFDictionary?) else { return nil }
+        guard ["tif", "tiff"].contains(url.pathExtension.lowercased()), CGImageSourceGetCount(source) == 0,
+              let data = try? Data(contentsOf: url, options: .mappedIfSafe), let jpeg = OldJPEGTIFF.jpeg(data)
+        else { return source }
+        return CGImageSourceCreateWithData(jpeg as CFData, options as CFDictionary?) ?? source
     }
 
     /// `displaySize` from an ImageIO source already open.
@@ -201,7 +210,7 @@ public enum ImageDecoder {
         if let image = try layerComposite(url, display: true, longest: { min(side, Int(max($0.width, $0.height))) }) {
             return try display(image)
         }
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+        guard let source = imageSource(url, [kCGImageSourceShouldCache: false]),
               let size = displaySize(of: source, page: 0)
         else { throw DecodeError.unreadable(url) }
         let full = PixelSize(width: Int(size.width), height: Int(size.height))
@@ -438,7 +447,7 @@ public enum ImageDecoder {
         }
         let display = halvingSteps || screens != nil || step != nil
         if page == 0, let image = try layerComposite(url, display: display, longest: { longest($0, exact: true) }) { return image }
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+        guard let source = imageSource(url, [kCGImageSourceShouldCache: false]),
               let size = displaySize(of: source, page: page)
         else { throw DecodeError.unreadable(url) }
         // At the size ImageIO would decode (PSD/PSB exact, TIFF at a halving step), so the viewer's fit size
