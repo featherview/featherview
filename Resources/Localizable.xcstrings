@@ -423,7 +423,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (נערך)"
+            "value" : "%@ (נערכה)"
           }
         },
         "hi" : {
@@ -483,7 +483,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (editado)"
+            "value" : "%@ (editada)"
           }
         },
         "ro" : {
@@ -2054,7 +2054,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ KB"
+            "value" : "%1$@ · %2$@ kt"
           }
         },
         "fr" : {
@@ -3081,13 +3081,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — เมทาดาทาทั้งหมด"
+            "value" : "%@ — เมตาดาต้าทั้งหมด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — Tüm Meta Veriler"
+            "value" : "%@ — Tüm Üst Veriler"
           }
         },
         "uk" : {
@@ -4966,7 +4966,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, lähellä %2$@"
+            "value" : "%1$@ (lähellä: %2$@)"
           }
         },
         "fr" : {
@@ -5050,7 +5050,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, около %2$@"
+            "value" : "%1$@ (поблизости: %2$@)"
           }
         },
         "sv" : {
@@ -5151,7 +5151,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, %2$@ edustalla"
+            "value" : "%1$@, rannikon edustalla (%2$@)"
           }
         },
         "fr" : {
@@ -5235,7 +5235,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, у берегов %2$@"
+            "value" : "%1$@, у побережья (%2$@)"
           }
         },
         "sv" : {
@@ -5336,7 +5336,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, %2$@ edustalla, %3$@"
+            "value" : "%1$@, rannikon edustalla (%2$@, %3$@)"
           }
         },
         "fr" : {
@@ -5420,7 +5420,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, у берегов %2$@, %3$@"
+            "value" : "%1$@, у побережья (%2$@, %3$@)"
           }
         },
         "sv" : {
@@ -5514,7 +5514,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: pohjan asetukset eivät jätä kuvaa"
+            "value" : "%@: pohjan asetukset eivät jätä kuvasta mitään jäljelle"
           }
         },
         "fr" : {
@@ -5610,7 +5610,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: การตั้งค่าแคนวาสไม่เหลือภาพ"
+            "value" : "%@: การตั้งค่าแคนวาสทำให้ไม่มีภาพเหลืออยู่"
           }
         },
         "tr" : {
@@ -5650,13 +5650,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: إعدادات المربعات لا تُبقي شيئًا من الصورة"
+            "value" : "%@: إعدادات التجانب لا تُبقي شيئًا من الصورة"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: la configuració de les rajoles no deixa cap imatge"
+            "value" : "%@: la configuració del mosaic no deixa cap imatge"
           }
         },
         "cs" : {
@@ -5692,7 +5692,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: ruutujen asetukset eivät jätä kuvaa"
+            "value" : "%@: ruutujen asetukset eivät jätä kuvasta mitään jäljelle"
           }
         },
         "fr" : {
@@ -5776,7 +5776,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: при этих настройках фрагментов от изображения ничего не остаётся"
+            "value" : "%@: при этих настройках плиток от изображения ничего не остаётся"
           }
         },
         "sv" : {
@@ -5788,7 +5788,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: การตั้งค่าไทล์ไม่เหลือภาพ"
+            "value" : "%@: การตั้งค่าไทล์ทำให้ไม่มีภาพเหลืออยู่"
           }
         },
         "tr" : {
@@ -5800,7 +5800,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: за цих налаштувань фрагментів від зображення нічого не лишається"
+            "value" : "%@: за цих налаштувань плиток від зображення нічого не лишається"
           }
         },
         "vi" : {
@@ -5812,13 +5812,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@：拼贴设置不会留下任何图像"
+            "value" : "%@：切片设置不会留下任何图像"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@：拼貼設定不會留下任何影像"
+            "value" : "%@：圖塊設定不會留下任何影像"
           }
         }
       }
@@ -8932,7 +8932,7 @@
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "lỗi %arg"
+                      "value" : "%arg lỗi"
                     }
                   }
                 }
@@ -11042,7 +11042,7 @@
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "lỗi %arg"
+                      "value" : "%arg lỗi"
                     }
                   }
                 }
@@ -11788,7 +11788,7 @@
                   "two" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%arg إدخالان"
+                      "value" : "إدخالان"
                     }
                   },
                   "zero" : {
@@ -11832,7 +11832,7 @@
                   "two" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%arg إدخالان داخليان مخفيان"
+                      "value" : "إدخالان داخليان مخفيان"
                     }
                   },
                   "zero" : {
@@ -12762,7 +12762,7 @@
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%arg wewnętrznego wpisu ukryte"
+                      "value" : "Ukryto %arg wewnętrznego wpisu"
                     }
                   }
                 }
@@ -13882,7 +13882,7 @@
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "لم يعد أي ملف من %2$@ موجودًا"
+                  "value" : "لا توجد ملفات مفقودة من %2$@"
                 }
               }
             }
@@ -15331,7 +15331,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld개 프레임"
+                  "value" : "프레임 %lld개"
                 }
               }
             }
@@ -16532,7 +16532,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μετατράπηκαν %1$lld από %#@total@ σε %3$@. Ανάγνωση %4$@, εγγραφή %5$@. Αποθηκεύτηκαν δίπλα στα πρωτότυπα."
+            "value" : "Ολοκληρώθηκε η μετατροπή %1$lld από %#@total@ σε %3$@. Ανάγνωση %4$@, εγγραφή %5$@. Έγινε αποθήκευση δίπλα στα πρωτότυπα."
           },
           "substitutions" : {
             "total" : {
@@ -16706,7 +16706,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld रूपांतरित (कुल %#@total@), समय %3$@। पढ़ा गया %4$@, लिखा गया %5$@। मूल फ़ाइलों के बगल में सहेजी गईं।"
+            "value" : "%1$lld रूपांतरित (कुल %#@total@), समय %3$@। पढ़ा गया %4$@, लिखा गया %5$@। आउटपुट मूल फ़ाइलों के फ़ोल्डर में सहेजा गया।"
           },
           "substitutions" : {
             "total" : {
@@ -16762,7 +16762,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld dari %#@total@ dikonversi dalam %3$@. Dibaca %4$@, ditulis %5$@. Disimpan di samping file asli."
+            "value" : "%1$lld dari %#@total@ dikonversi dalam %3$@. Dibaca %4$@, ditulis %5$@. Disimpan di folder yang sama dengan file asli."
           },
           "substitutions" : {
             "total" : {
@@ -16856,7 +16856,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld daripada %#@total@ ditukar dalam %3$@. Dibaca %4$@, ditulis %5$@. Disimpan di sebelah fail asal."
+            "value" : "%1$lld daripada %#@total@ ditukar dalam %3$@. Dibaca %4$@, ditulis %5$@. Disimpan dalam folder yang sama dengan fail asal."
           },
           "substitutions" : {
             "total" : {
@@ -16974,7 +16974,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld din %#@total@ convertite în %3$@. Citit: %4$@, scris: %5$@. Salvate lângă originale."
+            "value" : "Imagini convertite: %1$lld dintr-un total de %#@total@. Durată: %3$@. Citit: %4$@. Scris: %5$@. Destinație: lângă originale."
           },
           "substitutions" : {
             "total" : {
@@ -17076,7 +17076,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แปลงแล้ว %1$lld จาก %#@total@ ใน %3$@ อ่าน %4$@ เขียน %5$@ บันทึกไว้ข้างต้นฉบับแล้ว"
+            "value" : "แปลงแล้ว %1$lld จาก %#@total@ ใน %3$@ อ่าน %4$@ เขียน %5$@ บันทึกไว้ในโฟลเดอร์เดียวกับต้นฉบับแล้ว"
           },
           "substitutions" : {
             "total" : {
@@ -17413,7 +17413,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μετατράπηκαν %1$lld από %#@total@ σε %3$@. Ανάγνωση %4$@, εγγραφή %5$@. Αποθηκεύτηκαν στο %6$@."
+            "value" : "Ολοκληρώθηκε η μετατροπή %1$lld από %#@total@ σε %3$@. Ανάγνωση %4$@, εγγραφή %5$@. Έγινε αποθήκευση στο %6$@."
           },
           "substitutions" : {
             "total" : {
@@ -17587,7 +17587,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld रूपांतरित (कुल %#@total@), समय %3$@। पढ़ा गया %4$@, लिखा गया %5$@। %6$@ में सहेजी गईं।"
+            "value" : "%1$lld रूपांतरित (कुल %#@total@), समय %3$@। पढ़ा गया %4$@, लिखा गया %5$@। आउटपुट %6$@ में सहेजा गया।"
           },
           "substitutions" : {
             "total" : {
@@ -17855,7 +17855,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld din %#@total@ convertite în %3$@. Citit: %4$@, scris: %5$@. Salvate în %6$@."
+            "value" : "Imagini convertite: %1$lld dintr-un total de %#@total@. Durată: %3$@. Citit: %4$@. Scris: %5$@. Destinație: %6$@."
           },
           "substitutions" : {
             "total" : {
@@ -18294,7 +18294,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μετατράπηκαν %1$lld από %#@total@ σε %3$@. Ανάγνωση %4$@. Προστέθηκαν στις Φωτογραφίες."
+            "value" : "Ολοκληρώθηκε η μετατροπή %1$lld από %#@total@ σε %3$@. Ανάγνωση %4$@. Έγινε προσθήκη στις Φωτογραφίες."
           },
           "substitutions" : {
             "total" : {
@@ -18406,7 +18406,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conversion terminée : %1$lld sur %#@total@ en %3$@. %4$@ lus. Ajoutés à Photos."
+            "value" : "Conversion terminée : %1$lld sur %#@total@ en %3$@. %4$@ lus. Ajout à Photos effectué."
           },
           "substitutions" : {
             "total" : {
@@ -18468,7 +18468,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld रूपांतरित (कुल %#@total@), समय %3$@। पढ़ा गया %4$@। फ़ोटो में जोड़ी गईं।"
+            "value" : "%1$lld रूपांतरित (कुल %#@total@), समय %3$@। पढ़ा गया %4$@। आउटपुट तस्वीर ऐप में जोड़ा गया।"
           },
           "substitutions" : {
             "total" : {
@@ -18736,7 +18736,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld din %#@total@ convertite în %3$@. Citit: %4$@. Adăugate în Poze."
+            "value" : "Imagini convertite: %1$lld dintr-un total de %#@total@. Durată: %3$@. Citit: %4$@. Adăugare în Poze finalizată."
           },
           "substitutions" : {
             "total" : {
@@ -18888,7 +18888,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld з %#@total@ перетворено за %3$@. Прочитано %4$@. Додано до Фото."
+            "value" : "%1$lld з %#@total@ перетворено за %3$@. Прочитано %4$@. Додано до «Фотографій»."
           },
           "substitutions" : {
             "total" : {
@@ -19311,7 +19311,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μετατράπηκαν %1$lld από %#@total@ σε %4$@ (%#@files@). Ανάγνωση %5$@, εγγραφή %6$@. Αποθηκεύτηκαν δίπλα στα πρωτότυπα."
+            "value" : "Ολοκληρώθηκε η μετατροπή %1$lld από %#@total@ σε %4$@ (%#@files@). Ανάγνωση %5$@, εγγραφή %6$@. Έγινε αποθήκευση δίπλα στα πρωτότυπα."
           },
           "substitutions" : {
             "files" : {
@@ -19611,7 +19611,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld रूपांतरित (कुल %#@total@), बनीं %#@files@, समय %4$@। पढ़ा गया %5$@, लिखा गया %6$@। मूल फ़ाइलों के बगल में सहेजी गईं।"
+            "value" : "%1$lld रूपांतरित (कुल %#@total@), आउटपुट: %#@files@, समय %4$@। पढ़ा गया %5$@, लिखा गया %6$@। आउटपुट मूल फ़ाइलों के फ़ोल्डर में सहेजा गया।"
           },
           "substitutions" : {
             "files" : {
@@ -19707,7 +19707,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld dari %#@total@ dikonversi menjadi %#@files@ dalam %4$@. Dibaca %5$@, ditulis %6$@. Disimpan di samping file asli."
+            "value" : "%1$lld dari %#@total@ dikonversi menjadi %#@files@ dalam %4$@. Dibaca %5$@, ditulis %6$@. Disimpan di folder yang sama dengan file asli."
           },
           "substitutions" : {
             "files" : {
@@ -19863,7 +19863,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld daripada %#@total@ ditukar kepada %#@files@ dalam %4$@. Dibaca %5$@, ditulis %6$@. Disimpan di sebelah fail asal."
+            "value" : "%1$lld daripada %#@total@ ditukar kepada %#@files@ dalam %4$@. Dibaca %5$@, ditulis %6$@. Disimpan dalam folder yang sama dengan fail asal."
           },
           "substitutions" : {
             "files" : {
@@ -20067,7 +20067,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld din %#@total@ convertite în %#@files@ în %4$@. Citit: %5$@, scris: %6$@. Salvate lângă originale."
+            "value" : "Imagini convertite: %1$lld dintr-un total de %#@total@. Rezultat: %#@files@. Durată: %4$@. Citit: %5$@. Scris: %6$@. Destinație: lângă originale."
           },
           "substitutions" : {
             "files" : {
@@ -20247,7 +20247,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แปลงแล้ว %1$lld จาก %#@total@ เป็น %#@files@ ใน %4$@ อ่าน %5$@ เขียน %6$@ บันทึกไว้ข้างต้นฉบับแล้ว"
+            "value" : "แปลงแล้ว %1$lld จาก %#@total@ เป็น %#@files@ ใน %4$@ อ่าน %5$@ เขียน %6$@ บันทึกไว้ในโฟลเดอร์เดียวกับต้นฉบับแล้ว"
           },
           "substitutions" : {
             "files" : {
@@ -20828,7 +20828,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μετατράπηκαν %1$lld από %#@total@ σε %4$@ (%#@files@). Ανάγνωση %5$@, εγγραφή %6$@. Αποθηκεύτηκαν στο %7$@."
+            "value" : "Ολοκληρώθηκε η μετατροπή %1$lld από %#@total@ σε %4$@ (%#@files@). Ανάγνωση %5$@, εγγραφή %6$@. Έγινε αποθήκευση στο %7$@."
           },
           "substitutions" : {
             "files" : {
@@ -21128,7 +21128,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld रूपांतरित (कुल %#@total@), बनीं %#@files@, समय %4$@। पढ़ा गया %5$@, लिखा गया %6$@। %7$@ में सहेजी गईं।"
+            "value" : "%1$lld रूपांतरित (कुल %#@total@), आउटपुट: %#@files@, समय %4$@। पढ़ा गया %5$@, लिखा गया %6$@। आउटपुट %7$@ में सहेजा गया।"
           },
           "substitutions" : {
             "files" : {
@@ -21584,7 +21584,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld din %#@total@ convertite în %#@files@ în %4$@. Citit: %5$@, scris: %6$@. Salvate în %7$@."
+            "value" : "Imagini convertite: %1$lld dintr-un total de %#@total@. Rezultat: %#@files@. Durată: %4$@. Citit: %5$@. Scris: %6$@. Destinație: %7$@."
           },
           "substitutions" : {
             "files" : {
@@ -22345,7 +22345,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μετατράπηκαν %1$lld από %#@total@ σε %4$@ (%#@files@). Ανάγνωση %5$@. Προστέθηκαν στις Φωτογραφίες."
+            "value" : "Ολοκληρώθηκε η μετατροπή %1$lld από %#@total@ σε %4$@ (%#@files@). Ανάγνωση %5$@. Έγινε προσθήκη στις Φωτογραφίες."
           },
           "substitutions" : {
             "files" : {
@@ -22537,7 +22537,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conversion terminée : %1$lld sur %#@total@ en %4$@, soit %#@files@. %5$@ lus. Ajoutés à Photos."
+            "value" : "Conversion terminée : %1$lld sur %#@total@ en %4$@, soit %#@files@. %5$@ lus. Ajout à Photos effectué."
           },
           "substitutions" : {
             "files" : {
@@ -22645,7 +22645,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld रूपांतरित (कुल %#@total@), बनीं %#@files@, समय %4$@। पढ़ा गया %5$@। फ़ोटो में जोड़ी गईं।"
+            "value" : "%1$lld रूपांतरित (कुल %#@total@), आउटपुट: %#@files@, समय %4$@। पढ़ा गया %5$@। आउटपुट तस्वीर ऐप में जोड़ा गया।"
           },
           "substitutions" : {
             "files" : {
@@ -23101,7 +23101,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld din %#@total@ convertite în %#@files@ în %4$@. Citit: %5$@. Adăugate în Poze."
+            "value" : "Imagini convertite: %1$lld dintr-un total de %#@total@. Rezultat: %#@files@. Durată: %4$@. Citit: %5$@. Adăugare în Poze finalizată."
           },
           "substitutions" : {
             "files" : {
@@ -23365,7 +23365,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld з %#@total@ перетворено на %#@files@ за %4$@. Прочитано %5$@. Додано до Фото."
+            "value" : "%1$lld з %#@total@ перетворено на %#@files@ за %4$@. Прочитано %5$@. Додано до «Фотографій»."
           },
           "substitutions" : {
             "files" : {
@@ -25554,7 +25554,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Equivalente 35 mm"
+            "value" : "Equivalente en 35 mm"
           }
         },
         "fi" : {
@@ -25632,7 +25632,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Equivalente 35 mm"
+            "value" : "Equivalente em 35 mm"
           }
         },
         "ro" : {
@@ -26356,7 +26356,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Featherview"
+            "value" : "О программе Featherview"
           }
         },
         "sv" : {
@@ -26534,7 +26534,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Featherview  (A)"
+            "value" : "О программе Featherview  (A)"
           }
         },
         "sv" : {
@@ -26872,7 +26872,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rzeczywisty rozmiar  (1)"
+            "value" : "Wielkość rzeczywista  (1)"
           }
         },
         "pt-BR" : {
@@ -26896,7 +26896,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faktisk storlek  (1)"
+            "value" : "Verklig storlek  (1)"
           }
         },
         "th" : {
@@ -28070,7 +28070,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तिथि समायोजित करें"
+            "value" : "फ़ोटो लेने की तिथि समायोजित करें"
           }
         },
         "hu" : {
@@ -28248,7 +28248,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तिथि समायोजित करें…"
+            "value" : "फ़ोटो लेने की तिथि समायोजित करें…"
           }
         },
         "hu" : {
@@ -28616,7 +28616,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setelah memindahkan atau Pindahkan ke Tong Sampah"
+            "value" : "Setelah memindahkan file atau menggunakan Pindahkan ke Tong Sampah"
           }
         },
         "it" : {
@@ -28688,7 +28688,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taşıma ya da Çöp Sepetine Taşıma sonrasında"
+            "value" : "Taşıma ya da Çöp Sepeti’ne Taşıma sonrasında"
           }
         },
         "uk" : {
@@ -28861,13 +28861,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เมทาดาทาทั้งหมด"
+            "value" : "เมตาดาต้าทั้งหมด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm Meta Veriler"
+            "value" : "Tüm Üst Veriler"
           }
         },
         "uk" : {
@@ -29040,13 +29040,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เมทาดาทาทั้งหมด…"
+            "value" : "เมตาดาต้าทั้งหมด…"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm Meta Veriler…"
+            "value" : "Tüm Üst Veriler…"
           }
         },
         "uk" : {
@@ -29141,7 +29141,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इसे सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › फ़ोटो में अनुमति दें।"
+            "value" : "इसे सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › तस्वीर में अनुमति दें।"
           }
         },
         "hu" : {
@@ -29231,7 +29231,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозвольте це в «Системні параметри» › «Приватність і безпека» › «Фото»."
+            "value" : "Дозвольте це в «Системні параметри» › «Приватність і безпека» › «Фотографії»."
           }
         },
         "vi" : {
@@ -30039,13 +30039,13 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "0 belső szélesség egyetlen keretet rajzol."
+            "value" : "Ha a belső szélesség 0, csak egy keret készül."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lebar dalam 0 menggambar satu bingkai."
+            "value" : "Jika lebar bingkai dalam diatur ke 0, hanya satu bingkai yang dibuat."
           }
         },
         "it" : {
@@ -30747,7 +30747,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रूप-रंग"
+            "value" : "प्रकटन"
           }
         },
         "hu" : {
@@ -33192,7 +33192,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retalla les vores automàticament"
+            "value" : "Escapça les vores automàticament"
           }
         },
         "cs" : {
@@ -33258,7 +33258,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pangkas tepi otomatis"
+            "value" : "Potong tepi otomatis"
           }
         },
         "it" : {
@@ -33336,7 +33336,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Автообрізання полів"
+            "value" : "Автообтинання полів"
           }
         },
         "vi" : {
@@ -33370,7 +33370,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retalla primer les vores uniformes automàticament"
+            "value" : "Escapça primer les vores uniformes automàticament"
           }
         },
         "cs" : {
@@ -33508,13 +33508,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Önce düzgün kenarları otomatik kırp"
+            "value" : "Önce tek renkli kenarları otomatik kırp"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спершу обрізати однотонні поля"
+            "value" : "Спершу обтинати однотонні поля"
           }
         },
         "vi" : {
@@ -33651,7 +33651,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uśrednione"
+            "value" : "Uśredniony"
           }
         },
         "pt-BR" : {
@@ -34979,25 +34979,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Před prvním otevřením: dvakrát klikněte na „Read Me First“. Featherview zatím není notarizován Applem, takže ho macOS jednou zablokuje. Soubor obsahuje řádek, který vložíte do Terminálu, aby se otevřel, na jakémkoli účtu."
+            "value" : "Před prvním otevřením: dvakrát klikněte na „Read Me First“. Featherview zatím není notarizován Applem, takže ho macOS jednou zablokuje. Soubor obsahuje jediný řádek, který stačí vložit do Terminálu, abyste mohli Featherview otevřít z libovolného účtu."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Før første åbning: Dobbeltklik på “Read Me First”. Featherview er endnu ikke notariseret af Apple, så macOS blokerer det én gang. Filen har den linje, du indsætter i Terminal, så det åbner, på enhver konto."
+            "value" : "Før du åbner appen første gang: Dobbeltklik på “Read Me First”. Featherview er endnu ikke notarbekræftet af Apple, så macOS blokerer det én gang. Filen indeholder den kommando, du skal indsætte i Terminal for at kunne åbne appen på enhver konto."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vor dem ersten Öffnen: Doppelklicke auf „Read Me First“. Featherview ist noch nicht von Apple notarisiert, darum blockiert macOS es einmal. Die Datei enthält die Zeile für das Terminal, mit der es sich öffnet, auf jedem Benutzerkonto."
+            "value" : "Vor dem ersten Öffnen: Doppelklicke auf „Read Me First“. Featherview ist noch nicht von Apple notarisiert, darum blockiert macOS es einmal. Die Datei enthält die Zeile, die du ins Terminal einfügen musst, damit sich Featherview in jedem Benutzerkonto öffnen lässt."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πριν από το πρώτο άνοιγμα: κάντε διπλό κλικ στο «Read Me First». Το Featherview δεν έχει ακόμη επικυρωθεί από την Apple, γι’ αυτό το macOS το μπλοκάρει μία φορά. Το αρχείο έχει τη γραμμή για το Τερματικό που το ανοίγει, σε κάθε λογαριασμό."
+            "value" : "Πριν από το πρώτο άνοιγμα: κάντε διπλό κλικ στο «Read Me First». Το Featherview δεν έχει ακόμη επικυρωθεί από την Apple, γι’ αυτό το macOS το μπλοκάρει μία φορά. Το αρχείο περιέχει τη γραμμή που πρέπει να επικολλήσετε στο Τερματικό για να ανοίξει το Featherview, σε οποιονδήποτε λογαριασμό."
           }
         },
         "es" : {
@@ -35021,13 +35021,13 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לפני הפתיחה הראשונה: לחצו פעמיים על ״Read Me First״. ‏Featherview עדיין לא אושר נוטריונית על ידי Apple, ולכן macOS חוסם אותו פעם אחת. בקובץ יש את השורה להדבקה ב-Terminal שמאפשרת לפתוח אותו, בכל חשבון."
+            "value" : "לפני הפתיחה הראשונה: לחצו פעמיים על ״Read Me First״. ‏Featherview עדיין לא קיבל אישור אבטחה מ־Apple, ולכן macOS חוסם אותו פעם אחת. בקובץ מופיעה השורה שיש להדביק ב־Terminal כדי לאפשר את פתיחת היישום בכל חשבון."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पहली बार खोलने से पहले: “Read Me First” पर डबल-क्लिक करें। Featherview अभी Apple से नोटराइज़ नहीं है, इसलिए macOS इसे एक बार रोकता है। फ़ाइल में Terminal में चिपकाने वाली वह पंक्ति है जिससे यह किसी भी खाते पर खुल जाता है।"
+            "value" : "पहली बार खोलने से पहले: “Read Me First” पर डबल-क्लिक करें। Featherview अभी Apple से नोटराइज़ नहीं है, इसलिए macOS इसे एक बार रोकता है। फ़ाइल में टर्मिनल में चिपकाने वाली वह पंक्ति है जिससे यह किसी भी खाते पर खुल जाता है।"
           }
         },
         "hu" : {
@@ -35039,7 +35039,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sebelum pembukaan pertama: klik dua kali “Read Me First”. Featherview belum dinotarisasi Apple, jadi macOS memblokirnya sekali. File itu berisi baris untuk ditempel di Terminal agar bisa dibuka, di akun apa pun."
+            "value" : "Sebelum pertama kali membuka app: klik dua kali “Read Me First”. Featherview belum dinotarisasi Apple, jadi macOS memblokirnya sekali. File itu berisi baris untuk ditempel di Terminal agar bisa dibuka, di akun apa pun."
           }
         },
         "it" : {
@@ -35057,7 +35057,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "처음 열기 전에: 'Read Me First'를 이중 클릭하십시오. Featherview는 아직 Apple 공증을 받지 않아 macOS가 한 번 차단합니다. 이 파일에 어느 계정에서나 열 수 있게 하는, 터미널에 붙여 넣을 한 줄이 있습니다."
+            "value" : "Featherview를 처음 열기 전에 'Read Me First'를 이중 클릭하십시오. Featherview는 아직 Apple 공증을 받지 않아 macOS가 한 번 차단합니다. 이 파일에는 어느 계정에서나 앱을 열 수 있도록 터미널에 붙여 넣을 한 줄의 명령어가 들어 있습니다."
           }
         },
         "ms" : {
@@ -35069,7 +35069,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voor de eerste keer openen: dubbelklik op ‘Read Me First’. Featherview is nog niet door Apple genotariseerd, dus macOS blokkeert het één keer. Het bestand bevat de regel voor Terminal waarmee het opent, op elk account."
+            "value" : "Voordat je de app voor het eerst opent: dubbelklik op ‘Read Me First’. Featherview is nog niet door Apple genotariseerd, dus macOS blokkeert de app één keer. Het bestand bevat de regel die je in Terminal moet plakken om de app met elk account te kunnen openen."
           }
         },
         "pl" : {
@@ -35093,13 +35093,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перед первым открытием: дважды нажмите «Read Me First». Featherview пока не нотаризован Apple, поэтому macOS один раз его блокирует. В файле есть строка для Терминала, после которой он откроется в любой учётной записи."
+            "value" : "Перед первым открытием дважды нажмите «Read Me First». Приложение Featherview пока не заверено Apple, поэтому macOS один раз блокирует его запуск. В файле есть строка, которую нужно вставить в Терминал, чтобы приложение открывалось в любой учётной записи."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Innan du öppnar första gången: dubbelklicka på ”Read Me First”. Featherview är ännu inte notariserad av Apple, så macOS blockerar den en gång. Filen har raden att klistra in i Terminal som låter den öppnas, på vilket konto som helst."
+            "value" : "Innan du öppnar första gången: dubbelklicka på ”Read Me First”. Featherview är ännu inte notariserad av Apple, så macOS blockerar den en gång. Filen innehåller en kommandorad som du kan klistra in i Terminal för att kunna öppna appen, oavsett vilket konto du använder."
           }
         },
         "th" : {
@@ -35123,7 +35123,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trước lần mở đầu tiên: bấm đúp vào “Read Me First”. Featherview chưa được Apple công chứng nên macOS chặn nó một lần. Tệp có dòng để dán vào Terminal giúp ứng dụng mở được, trên mọi tài khoản."
+            "value" : "Trước lần mở đầu tiên: bấm đúp vào “Read Me First”. Featherview chưa được Apple xác thực nên macOS chặn nó một lần. Tệp có dòng để dán vào Terminal giúp ứng dụng mở được, trên mọi tài khoản."
           }
         },
         "zh-Hans" : {
@@ -36282,7 +36282,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bal lent"
+            "value" : "Balra lent"
           }
         },
         "id" : {
@@ -36461,7 +36461,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jobb lent"
+            "value" : "Jobbra lent"
           }
         },
         "id" : {
@@ -37561,7 +37561,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Penyemakan"
+            "value" : "Penyemakan Imbas"
           }
         },
         "nl" : {
@@ -38777,7 +38777,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ को फ़ोटो में नहीं जोड़ा जा सकता।"
+            "value" : "%@ को तस्वीर ऐप में नहीं जोड़ा जा सकता।"
           }
         },
         "hu" : {
@@ -38867,7 +38867,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не вдається додати %@ до Фото."
+            "value" : "Не вдається додати %@ до «Фотографій»."
           }
         },
         "vi" : {
@@ -38955,7 +38955,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ की लेने की तिथि नहीं बदली जा सकती"
+            "value" : "%@ में फ़ोटो लेने की तिथि नहीं बदली जा सकती"
           }
         },
         "hu" : {
@@ -38991,7 +38991,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak dapat menukar tarikh diambil %@"
+            "value" : "Tidak dapat menukar tarikh %@ diambil"
           }
         },
         "nl" : {
@@ -39312,7 +39312,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ को फ़ोटो से डिलीट नहीं किया जा सकता।"
+            "value" : "%@ को तस्वीर ऐप से डिलीट नहीं किया जा सकता।"
           }
         },
         "hu" : {
@@ -39402,7 +39402,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не вдається видалити %@ з Фото."
+            "value" : "Не вдається видалити %@ з «Фотографій»."
           }
         },
         "vi" : {
@@ -39669,7 +39669,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इन चित्रों को फ़ोटो से डिलीट नहीं किया जा सकता।"
+            "value" : "इन चित्रों को तस्वीर ऐप से डिलीट नहीं किया जा सकता।"
           }
         },
         "hu" : {
@@ -39759,7 +39759,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не вдається видалити ці знімки з Фото."
+            "value" : "Не вдається видалити ці знімки з «Фотографій»."
           }
         },
         "vi" : {
@@ -40110,7 +40110,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Çöp Sepetine taşınamıyor"
+            "value" : "%@ Çöp Sepeti’ne taşınamıyor"
           }
         },
         "uk" : {
@@ -40565,7 +40565,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%@ और %lld अन्य फ़ोल्डर नहीं खोला जा सकता"
+                  "value" : "%@ और %lld अन्य फ़ोल्डर नहीं खोले जा सकते"
                 }
               },
               "other" : {
@@ -41282,7 +41282,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan ikke vise eksempel af %@"
+            "value" : "Kan ikke vise et eksempel på %@"
           }
         },
         "de" : {
@@ -42322,13 +42322,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法将“%1$@”写入为 %2$@"
+            "value" : "无法将“%1$@”存储为 %2$@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法將「%1$@」寫入為 %2$@"
+            "value" : "無法以 %2$@ 格式寫入「%1$@」"
           }
         }
       }
@@ -45250,7 +45250,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“लेने की तिथि” चरण के लिए कोई तिथि चुनें।"
+            "value" : "“फ़ोटो लेने की तिथि” चरण के लिए कोई तिथि चुनें।"
           }
         },
         "hu" : {
@@ -45607,7 +45607,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ से तुलना करने के लिए कोई इमेज चुनें"
+            "value" : "%@ से तुलना करने के लिए कोई छवि चुनें"
           }
         },
         "hu" : {
@@ -45786,7 +45786,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "चुनें कि फ़ोटो की तस्वीरें कहाँ सहेजी जाएँ।"
+            "value" : "चुनें कि तस्वीर ऐप की तस्वीरें कहाँ सहेजी जाएँ।"
           }
         },
         "hu" : {
@@ -45876,7 +45876,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть, куди зберігати зображення з Фото."
+            "value" : "Виберіть, куди зберігати зображення з «Фотографій»."
           }
         },
         "vi" : {
@@ -47243,7 +47243,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "색 공간"
+            "value" : "색상 공간"
           }
         },
         "ms" : {
@@ -47599,7 +47599,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "색상 프로파일"
+            "value" : "색상 프로필"
           }
         },
         "ms" : {
@@ -49253,7 +49253,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความเปรียบต่าง"
+            "value" : "ความต่างระดับสี"
           }
         },
         "tr" : {
@@ -49432,13 +49432,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "คอนทราสต์ %@"
+            "value" : "ความต่างระดับสี %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karşıtlık %@"
+            "value" : "Kontrast %@"
           }
         },
         "uk" : {
@@ -49610,13 +49610,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "คอนทราสต์:"
+            "value" : "ความต่างระดับสี:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karşıtlık:"
+            "value" : "Kontrast:"
           }
         },
         "uk" : {
@@ -52998,7 +52998,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld kuva ei voitu kopioida kansioon %2$@"
+                  "value" : "%1$lld kuvaa ei voitu kopioida kansioon %2$@"
                 }
               },
               "other" : {
@@ -53901,7 +53901,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Çöp Sepetine taşınamadı"
+            "value" : "%@ Çöp Sepeti’ne taşınamadı"
           }
         },
         "uk" : {
@@ -54119,7 +54119,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld kuva ei voitu siirtää kansioon %2$@"
+                  "value" : "%1$lld kuvaa ei voitu siirtää kansioon %2$@"
                 }
               },
               "other" : {
@@ -54700,7 +54700,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld kuva ei voitu siirtää roskakoriin"
+                  "value" : "%lld kuvaa ei voitu siirtää roskakoriin"
                 }
               },
               "other" : {
@@ -55012,13 +55012,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld görüntü Çöp Sepetine taşınamadı"
+                  "value" : "%lld görüntü Çöp Sepeti’ne taşınamadı"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld görüntü Çöp Sepetine taşınamadı"
+                  "value" : "%lld görüntü Çöp Sepeti’ne taşınamadı"
                 }
               }
             }
@@ -55685,7 +55685,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לא ניתן לקבוע את %@ כתמונת שולחן העבודה"
+            "value" : "לא ניתן לקבוע את %@ כתמונת המכתבה"
           }
         },
         "hi" : {
@@ -55751,7 +55751,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nu s-a putut seta %@ ca imagine de birou"
+            "value" : "Nu s-a putut seta %@ ca imagine desktop"
           }
         },
         "ru" : {
@@ -56350,7 +56350,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retalla"
+            "value" : "Escapça"
           }
         },
         "cs" : {
@@ -56416,7 +56416,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pangkas"
+            "value" : "Potong"
           }
         },
         "it" : {
@@ -57472,7 +57472,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तिथि"
+            "value" : "फ़ोटो लेने की तिथि"
           }
         },
         "hu" : {
@@ -58009,7 +58009,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तारीख"
+            "value" : "फ़ोटो लेने की तिथि"
           }
         },
         "hu" : {
@@ -58081,7 +58081,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotodatum"
+            "value" : "Tagningsdatum"
           }
         },
         "th" : {
@@ -58187,7 +58187,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तिथि:"
+            "value" : "फ़ोटो लेने की तिथि:"
           }
         },
         "hu" : {
@@ -60768,7 +60768,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titreklik (dither)"
+            "value" : "Renk taklidi"
           }
         },
         "uk" : {
@@ -61004,13 +61004,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht speichern"
+            "value" : "Nicht sichern"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Χωρίς αποθήκευση"
+            "value" : "Να μη γίνει αποθήκευση"
           }
         },
         "es" : {
@@ -61034,7 +61034,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אל תשמור"
+            "value" : "לא לשמור"
           }
         },
         "hi" : {
@@ -61046,7 +61046,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nem menti"
+            "value" : "Mentés mellőzése"
           }
         },
         "id" : {
@@ -61070,7 +61070,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "저장 안 함"
+            "value" : "저장하지 않음"
           }
         },
         "ms" : {
@@ -61100,7 +61100,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nu salva"
+            "value" : "Nu salvați"
           }
         },
         "ru" : {
@@ -61136,13 +61136,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không lưu"
+            "value" : "Không Lưu"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不存储"
+            "value" : "不保存"
           }
         },
         "zh-Hant" : {
@@ -61592,7 +61592,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fatto"
+            "value" : "Fine"
           }
         },
         "ja" : {
@@ -62270,7 +62270,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Animaation jokaisesta kehyksestä ja asiakirjan jokaisesta sivusta tulee oma tiedostonsa."
+            "value" : "Animaation jokaisesta ruudusta ja asiakirjan jokaisesta sivusta tulee oma tiedostonsa."
           }
         },
         "fr" : {
@@ -62288,7 +62288,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "एनिमेशन का हर फ़्रेम और दस्तावेज़ का हर पेज अपनी अलग फ़ाइल बन जाता है।"
+            "value" : "एनिमेशन का हर फ़्रेम और दस्तावेज़ का हर पृष्ठ अपनी अलग फ़ाइल बन जाता है।"
           }
         },
         "hu" : {
@@ -62413,7 +62413,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Més d’hora en %@"
+            "value" : "%@ abans"
           }
         },
         "cs" : {
@@ -62425,7 +62425,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidligere med %@"
+            "value" : "%@ tidligere"
           }
         },
         "de" : {
@@ -62473,7 +62473,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ korábbra"
+            "value" : "Ennyivel korábbra: %@"
           }
         },
         "id" : {
@@ -62663,7 +62663,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impegno:"
+            "value" : "Sforzo di compressione:"
           }
         },
         "ja" : {
@@ -62711,7 +62711,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Усилие:"
+            "value" : "Уровень сжатия:"
           }
         },
         "sv" : {
@@ -62723,7 +62723,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความพยายาม:"
+            "value" : "ระดับการประมวลผล:"
           }
         },
         "tr" : {
@@ -62949,7 +62949,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finalitza el passi de diapositives"
+            "value" : "Finalitza la projecció"
           }
         },
         "cs" : {
@@ -63015,7 +63015,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akhiri Peragaan Slide"
+            "value" : "Akhiri Pertunjukan Slide"
           }
         },
         "it" : {
@@ -63128,7 +63128,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finalitza el passi de diapositives  (W)"
+            "value" : "Finalitza la projecció  (W)"
           }
         },
         "cs" : {
@@ -63194,7 +63194,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akhiri Peragaan Slide  (W)"
+            "value" : "Akhiri Pertunjukan Slide  (W)"
           }
         },
         "it" : {
@@ -63307,7 +63307,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finalitza el passi de diapositives (Esc)"
+            "value" : "Finalitza la projecció (Esc)"
           }
         },
         "cs" : {
@@ -63373,7 +63373,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akhiri peragaan slide (Esc)"
+            "value" : "Akhiri pertunjukan slide (Esc)"
           }
         },
         "it" : {
@@ -63504,7 +63504,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeder Frame und jede Seite"
+            "value" : "Jedes Einzelbild bzw. jede Seite"
           }
         },
         "el" : {
@@ -63522,7 +63522,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jokainen kehys tai sivu"
+            "value" : "Jokainen ruutu tai sivu"
           }
         },
         "fr" : {
@@ -63540,7 +63540,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "हर फ़्रेम या पेज"
+            "value" : "हर फ़्रेम या पृष्ठ"
           }
         },
         "hu" : {
@@ -64393,7 +64393,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lukketid"
+            "value" : "Lukkertid"
           }
         },
         "de" : {
@@ -64928,13 +64928,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hurtig billedfremviser til tastaturet"
+            "value" : "Hurtig, tastaturstyret billedfremviser"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schneller Bildbetrachter für die Tastatur"
+            "value" : "Schneller Bildbetrachter mit Tastaturbedienung"
           }
         },
         "el" : {
@@ -64988,7 +64988,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visualizzatore di immagini veloce, guidato dalla tastiera"
+            "value" : "Visualizzatore di immagini veloce, controllabile da tastiera"
           }
         },
         "ja" : {
@@ -65012,7 +65012,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snelle afbeeldingsviewer voor het toetsenbord"
+            "value" : "Snelle afbeeldingsviewer met toetsenbordbediening"
           }
         },
         "pl" : {
@@ -65042,7 +65042,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snabb bildvisare för tangentbordet"
+            "value" : "Snabb, tangentbordsstyrd bildvisare"
           }
         },
         "th" : {
@@ -65095,7 +65095,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preferits"
+            "value" : "Favorits"
           }
         },
         "cs" : {
@@ -65623,7 +65623,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يمكن لـ Featherview فتحها بدلًا من «معاينة». يمكنك إضافة أنواع صور أخرى في الإعدادات › التصفح."
+            "value" : "يمكن لـ Featherview فتحها بدلًا من «المعاينة». يمكنك إضافة أنواع صور أخرى في الإعدادات › التصفح."
           }
         },
         "ca" : {
@@ -65641,7 +65641,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview kan åbne dem i stedet for Eksempel. Andre billedtyper kan du tilføje i Indstillinger › Gennemsyn."
+            "value" : "Featherview kan åbne dem i stedet for Billedfremviser. Andre billedtyper kan du tilføje i Indstillinger › Gennemsyn."
           }
         },
         "de" : {
@@ -65683,13 +65683,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview उन्हें Preview की जगह खोल सकता है। अन्य छवि प्रकार आप सेटिंग्ज़ › ब्राउज़िंग में जोड़ सकते हैं।"
+            "value" : "Featherview उन्हें प्रीव्यू की जगह खोल सकता है। अन्य छवि प्रकार आप सेटिंग्ज़ › ब्राउज़िंग में जोड़ सकते हैं।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Featherview az Előnézet helyett is megnyithatja őket. További képtípusokat a Beállítások › Böngészés részen adhat hozzá."
+            "value" : "A Featherview a Megtekintő helyett is megnyithatja őket. További képtípusokat a Beállítások › Böngészés részen adhat hozzá."
           }
         },
         "id" : {
@@ -65719,7 +65719,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview boleh membukanya dan bukannya Pratonton. Anda boleh menambah jenis imej lain dalam Seting › Penyemakan."
+            "value" : "Featherview boleh membukanya dan bukannya Pratonton. Anda boleh menambah jenis imej lain dalam Seting › Penyemakan Imbas."
           }
         },
         "nl" : {
@@ -65731,7 +65731,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview może je otwierać zamiast Podglądu. Inne typy obrazków możesz dodać w Ustawienia › Przeglądanie."
+            "value" : "Featherview może je otwierać zamiast Podglądu. Inne typy obrazków możesz dodać w sekcji Ustawienia › Przeglądanie."
           }
         },
         "pt-BR" : {
@@ -65773,7 +65773,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview може відкривати їх замість Перегляду. Інші типи зображень можна додати в Параметри › Навігація."
+            "value" : "Featherview може відкривати їх замість Оглядача. Інші типи зображень можна додати в Параметри › Навігація."
           }
         },
         "vi" : {
@@ -65862,7 +65862,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview आपकी फ़ोटो लाइब्रेरी नहीं देख सकता।"
+            "value" : "Featherview आपकी तस्वीर लाइब्रेरी नहीं देख सकता।"
           }
         },
         "hu" : {
@@ -65952,7 +65952,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview не бачить вашу медіатеку Фото."
+            "value" : "Featherview не бачить вашу медіатеку «Фотографій»."
           }
         },
         "vi" : {
@@ -65986,55 +65986,55 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview és gratuït. Si t'agrada, contribueix als 99 € l'any que Apple cobra per la notarització, i el macOS deixarà d'avisar en obrir-lo."
+            "value" : "Featherview és gratuït. Si t'agrada, contribueix als 99 $ l'any que Apple cobra per la notarització, i el macOS deixarà d'avisar en obrir-lo."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview je zdarma. Pokud se vám líbí, přispějte na 99 USD ročně, které Apple chce za notarizaci, aby macOS přestal při otevření varovat."
+            "value" : "Featherview je zdarma. Pokud se vám líbí, přispějte na roční poplatek 99 USD, který Apple účtuje za notarizaci, aby macOS přestal při otevření varovat."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview er gratis. Hvis du kan lide det, så giv et bidrag til de 99 USD om året, Apple tager for notarisering, så macOS holder op med at advare, når du åbner det."
+            "value" : "Featherview er gratis. Hvis du kan lide det, så giv et bidrag til de 99 USD om året, Apple tager for notarbekræftelse, så macOS holder op med at advare, når du åbner det."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview ist gratis. Wenn es dir gefällt, gib etwas zu den 99 € im Jahr dazu, die Apple für die Notarisierung verlangt, damit macOS beim Öffnen nicht mehr warnt."
+            "value" : "Featherview ist gratis. Wenn es dir gefällt, gib etwas zu den 99 US-Dollar im Jahr dazu, die Apple für die Notarisierung verlangt, damit macOS beim Öffnen nicht mehr warnt."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Featherview είναι δωρεάν. Αν σας αρέσει, συνεισφέρετε στα 99 € τον χρόνο που ζητά η Apple για την επικύρωση, ώστε το macOS να μην προειδοποιεί πια στο άνοιγμα."
+            "value" : "Το Featherview είναι δωρεάν. Αν σας αρέσει, συνεισφέρετε στα 99 $ τον χρόνο που ζητά η Apple για την επικύρωση, ώστε το macOS να μην προειδοποιεί πια στο άνοιγμα."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview es gratis. Si te gusta, contribuye a los 99 € al año que Apple cobra por la notarización, y macOS dejará de avisar al abrirlo."
+            "value" : "Featherview es gratis. Si te gusta, contribuye a los 99 dólares al año que Apple cobra por la notarización, y macOS dejará de avisar al abrirlo."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview on ilmainen. Jos pidät siitä, osallistu Applen notarisoinnin 99 € vuosimaksuun, niin macOS lakkaa varoittamasta avattaessa."
+            "value" : "Featherview on ilmainen. Jos pidät siitä, osallistu Applen notarisoinnin 99 dollarin vuosimaksuun, niin macOS lakkaa varoittamasta avattaessa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview est gratuit. S'il vous plaît, participez aux 99 € par an qu'Apple demande pour la notarisation, et macOS cessera d'avertir à l'ouverture."
+            "value" : "Featherview est gratuit. Si vous l’appréciez, contribuez aux 99 $ par an qu’Apple facture pour la notarisation, afin que macOS n’affiche plus d’avertissement à l’ouverture."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview חינמי. אם הוא מוצא חן בעיניכם, תרמו ל-99 הדולרים בשנה ש-Apple גובה על אישור נוטריוני, כך ש-macOS יפסיק להזהיר בפתיחה."
+            "value" : "Featherview חינמי. אם הוא מוצא חן בעיניכם, תרמו לכיסוי העלות השנתית בסך 99 דולר ש־Apple גובה לצורך אישור האבטחה של היישום, כדי ש־macOS יפסיק להציג אזהרה כשפותחים אותו."
           }
         },
         "hi" : {
@@ -66052,13 +66052,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview gratis. Jika Anda suka, ikut bantu $99 per tahun yang diminta Apple untuk notarisasi, agar macOS berhenti memperingatkan saat dibuka."
+            "value" : "Featherview gratis. Jika Anda suka, bantu membayar biaya notarisasi sebesar $99 per tahun yang dikenakan Apple, agar macOS berhenti menampilkan peringatan saat Anda membukanya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview è gratuito. Se ti piace, contribuisci ai 99 € l'anno che Apple chiede per la notarizzazione, così macOS smetterà di avvisare all'apertura."
+            "value" : "Featherview è gratuito. Se ti piace, contribuisci ai 99 $ l'anno che Apple chiede per la notarizzazione, così macOS smetterà di avvisare all'apertura."
           }
         },
         "ja" : {
@@ -66076,13 +66076,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview percuma. Jika anda suka, sumbanglah kepada $99 setahun yang dikenakan Apple bagi pengesahan notari, supaya macOS berhenti memberi amaran semasa dibuka."
+            "value" : "Featherview percuma. Jika anda suka, sumbanglah untuk menampung yuran $99 setahun yang dikenakan Apple bagi pengesahan notari, supaya macOS berhenti memberi amaran semasa anda membukanya."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview is gratis. Vind je het goed, draag dan bij aan de € 99 per jaar die Apple vraagt voor notarisatie, zodat macOS niet meer waarschuwt bij het openen."
+            "value" : "Featherview is gratis. Vind je het goed, draag dan bij aan de $ 99 per jaar die Apple vraagt voor notarisatie, zodat macOS niet meer waarschuwt bij het openen."
           }
         },
         "pl" : {
@@ -66106,7 +66106,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview бесплатен. Если он вам нравится, помогите оплатить 99 $ в год, которые Apple берёт за нотаризацию, и macOS перестанет предупреждать при открытии."
+            "value" : "Featherview бесплатен. Если он вам нравится, помогите оплатить 99 $ в год, которые Apple берёт за заверение, и macOS перестанет предупреждать при открытии."
           }
         },
         "sv" : {
@@ -66124,7 +66124,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview ücretsizdir. Beğendiysen, Apple'ın noter onayı için yılda istediği 99 dolara katkıda bulun; böylece macOS açılışta uyarmayı bırakır."
+            "value" : "Featherview ücretsizdir. Beğendiysen, Apple'ın uygulama onayı için yılda istediği 99 dolara katkıda bulun; böylece macOS açılışta uyarmayı bırakır."
           }
         },
         "uk" : {
@@ -66136,19 +66136,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview miễn phí. Nếu bạn thích, hãy góp vào 99 USD mỗi năm Apple thu cho việc công chứng, để macOS thôi cảnh báo khi mở ứng dụng."
+            "value" : "Featherview miễn phí. Nếu bạn thích, hãy góp vào 99 USD mỗi năm Apple thu cho việc xác thực, để macOS thôi cảnh báo khi mở ứng dụng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview 是免费的。如果你喜欢，请帮忙分担 Apple 每年 99 美元的公证费用，macOS 打开时就不会再发出警告。"
+            "value" : "Featherview 是免费的。如果你喜欢，请帮忙分担 Apple 每年 99 美元的公证费用，这样打开 Featherview 时 macOS 就不会再发出警告。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview 是免費的。如果你喜歡，請協助分擔 Apple 每年 99 美元的公證費用，macOS 開啟時就不會再發出警告。"
+            "value" : "Featherview 是免費的。如果你喜歡，請協助分擔 Apple 每年 99 美元的公證費用，這樣在打開 Featherview 時，macOS 就不會再發出警告。"
           }
         }
       }
@@ -66230,7 +66230,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview berhenti tiba-tiba terakhir kali."
+            "value" : "Saat terakhir digunakan, Featherview berhenti tiba-tiba."
           }
         },
         "it" : {
@@ -67329,7 +67329,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in scherm"
+            "value" : "Pas aan scherm aan"
           }
         },
         "pl" : {
@@ -69833,7 +69833,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogniskowa %@ milimetrów"
+            "value" : "Ogniskowa %@ mm"
           }
         },
         "pt-BR" : {
@@ -69851,7 +69851,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фокусное расстояние %@ миллиметров"
+            "value" : "Фокусное расстояние %@ мм"
           }
         },
         "sv" : {
@@ -69875,7 +69875,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фокусна відстань %@ міліметрів"
+            "value" : "Фокусна відстань %@ мм"
           }
         },
         "vi" : {
@@ -70018,7 +70018,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogniskowa %1$@ milimetrów, odpowiednik %2$@"
+            "value" : "Ogniskowa %1$@ mm, odpowiednik %2$@"
           }
         },
         "pt-BR" : {
@@ -70036,7 +70036,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фокусное расстояние %1$@ миллиметров, эквивалент %2$@"
+            "value" : "Фокусное расстояние %1$@ мм, эквивалент %2$@"
           }
         },
         "sv" : {
@@ -70060,7 +70060,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фокусна відстань %1$@ міліметрів, еквівалент %2$@"
+            "value" : "Фокусна відстань %1$@ мм, еквівалент %2$@"
           }
         },
         "vi" : {
@@ -71893,7 +71893,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Frames und Seiten"
+            "value" : "Einzelbilder und Seiten"
           }
         },
         "el" : {
@@ -71911,7 +71911,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kehykset ja sivut"
+            "value" : "Ruudut ja sivut"
           }
         },
         "fr" : {
@@ -71929,7 +71929,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़्रेम और पेज"
+            "value" : "फ़्रेम और पृष्ठ"
           }
         },
         "hu" : {
@@ -72375,7 +72375,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повний екран"
+            "value" : "На весь екран"
           }
         },
         "vi" : {
@@ -72918,7 +72918,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản đồ gain, tối đa %@×"
+            "value" : "Bản đồ độ lợi, tối đa %@×"
           }
         },
         "zh-Hans" : {
@@ -74392,13 +74392,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hilf bei der Gebühr"
+            "value" : "Hilf, die Gebühr zu bezahlen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Βοηθήστε με το τέλος"
+            "value" : "Βοηθήστε στην κάλυψη του τέλους"
           }
         },
         "es" : {
@@ -74476,7 +74476,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pomóż opłacić opłatę"
+            "value" : "Pomóż pokryć opłatę"
           }
         },
         "pt-BR" : {
@@ -75052,7 +75052,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ховати курсор"
+            "value" : "Ховати вказівник"
           }
         },
         "vi" : {
@@ -75116,7 +75116,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocultar las barras de herramientas y de estado al ver"
+            "value" : "Ocultar las barras de herramientas y de estado al visualizar imágenes"
           }
         },
         "fi" : {
@@ -75270,7 +75270,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyšší je pomalejší a dává menší soubory"
+            "value" : "Vyšší hodnota zpomaluje převod a zmenšuje výsledné soubory"
           }
         },
         "da" : {
@@ -75282,7 +75282,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Höher ist langsamer und erzeugt kleinere Dateien"
+            "value" : "Höhere Werte verlangsamen die Verarbeitung und erzeugen kleinere Dateien"
           }
         },
         "el" : {
@@ -75294,7 +75294,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Más alto es más lento y crea archivos más pequeños"
+            "value" : "Un valor más alto ralentiza el proceso y genera archivos más pequeños"
           }
         },
         "fi" : {
@@ -75336,7 +75336,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Più alto è più lento e crea file più piccoli"
+            "value" : "Valori più alti richiedono più tempo e producono file più piccoli"
           }
         },
         "ja" : {
@@ -75366,7 +75366,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyżej to wolniej, ale mniejsze pliki"
+            "value" : "Wyższa wartość spowalnia przetwarzanie i zmniejsza pliki"
           }
         },
         "pt-BR" : {
@@ -75378,7 +75378,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O valoare mai mare e mai lentă și produce fișiere mai mici"
+            "value" : "O valoare mai mare încetinește procesarea și produce fișiere mai mici"
           }
         },
         "ru" : {
@@ -75557,7 +75557,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Decupare în lumini"
+            "value" : "Pierdere de detalii în lumini"
           }
         },
         "ru" : {
@@ -75581,7 +75581,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vurgu kırpılması"
+            "value" : "Parlak alanlarda kırpılma"
           }
         },
         "uk" : {
@@ -75593,7 +75593,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cắt vùng sáng"
+            "value" : "Cắt ngưỡng vùng sáng"
           }
         },
         "zh-Hans" : {
@@ -75605,7 +75605,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "高光溢出"
+            "value" : "亮部溢出"
           }
         }
       }
@@ -75658,7 +75658,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valoalueet: %@ %% leikattu"
+            "value" : "Valoalueet: %@ %% leikkautunut"
           }
         },
         "fr" : {
@@ -75670,7 +75670,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הבהרות: %@ %% חתוכים"
+            "value" : "אזורים בהירים: %@ %% מהפיקסלים נקטמו"
           }
         },
         "hi" : {
@@ -75724,7 +75724,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Światła: %@ %% przycięte"
+            "value" : "Światła: %@ %% przyciętych pikseli"
           }
         },
         "pt-BR" : {
@@ -75736,7 +75736,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lumini: %@ %% decupate"
+            "value" : "Lumini: %@ %% cu detalii pierdute"
           }
         },
         "ru" : {
@@ -75772,7 +75772,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vùng sáng: %@ %% bị cắt"
+            "value" : "Vùng sáng: %@ %% bị cắt ngưỡng"
           }
         },
         "zh-Hans" : {
@@ -77881,7 +77881,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se você não salvá-la, ela será perdida."
+            "value" : "Se você não a salvar, ela será perdida."
           }
         },
         "ro" : {
@@ -81628,7 +81628,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Păstrează datele camerei, locația și cuvintele cheie"
+            "value" : "Păstrează datele camerei, locația și cuvintele-cheie"
           }
         },
         "ru" : {
@@ -82425,7 +82425,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stichwörter"
+            "value" : "Schlagwörter"
           }
         },
         "el" : {
@@ -82521,7 +82521,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuvinte cheie"
+            "value" : "Cuvinte-cheie"
           }
         },
         "ru" : {
@@ -83031,7 +83031,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lakaran Kenit Lebih Besar  (+)"
+            "value" : "Imej Kecil Lebih Besar  (+)"
           }
         },
         "nl" : {
@@ -83073,7 +83073,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ภาพย่อใหญ่ขึ้น  (+)"
+            "value" : "รูปย่อใหญ่ขึ้น  (+)"
           }
         },
         "tr" : {
@@ -83114,13 +83114,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أبعد بمقدار %@"
+            "value" : "تأخير بمقدار %@"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Més tard en %@"
+            "value" : "%@ després"
           }
         },
         "cs" : {
@@ -83132,7 +83132,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senere med %@"
+            "value" : "%@ senere"
           }
         },
         "de" : {
@@ -83180,7 +83180,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ későbbre"
+            "value" : "Ennyivel későbbre: %@"
           }
         },
         "id" : {
@@ -83753,7 +83753,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linksom"
+            "value" : "Links"
           }
         },
         "pl" : {
@@ -83777,7 +83777,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Влево"
+            "value" : "Слева"
           }
         },
         "sv" : {
@@ -83795,7 +83795,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sola"
+            "value" : "Sol"
           }
         },
         "uk" : {
@@ -88021,7 +88021,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最大絞り"
+            "value" : "レンズ最小F値"
           }
         },
         "ko" : {
@@ -88122,7 +88122,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipus de multimèdia"
+            "value" : "Tipus de contingut"
           }
         },
         "cs" : {
@@ -88140,7 +88140,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medientypen"
+            "value" : "Medienarten"
           }
         },
         "el" : {
@@ -88194,7 +88194,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipi di contenuto"
+            "value" : "Tipi di file multimediali"
           }
         },
         "ja" : {
@@ -88236,7 +88236,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipuri de conținut"
+            "value" : "Tipuri multimedia"
           }
         },
         "ru" : {
@@ -91163,7 +91163,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dönüştürdükten sonra orijinalleri Çöp Sepetine taşı"
+            "value" : "Dönüştürdükten sonra orijinalleri Çöp Sepeti’ne taşı"
           }
         },
         "uk" : {
@@ -91875,7 +91875,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çöp Sepetine Taşı"
+            "value" : "Çöp Sepeti’ne Taşı"
           }
         },
         "uk" : {
@@ -92053,7 +92053,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çöp Sepetine Taşı  (⌘⌫ or ⌦)"
+            "value" : "Çöp Sepeti’ne Taşı  (⌘⌫ or ⌦)"
           }
         },
         "uk" : {
@@ -92231,7 +92231,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çöp Sepetine Taşı (⌘⌫)"
+            "value" : "Çöp Sepeti’ne Taşı (⌘⌫)"
           }
         },
         "uk" : {
@@ -92349,7 +92349,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サイドカーファイル（.xmp、.aae、.thm）も画像と一緒に移動、コピー、ゴミ箱へ"
+            "value" : "画像を移動、コピー、またはゴミ箱に入れるときに、サイドカーファイル（.xmp、.aae、.thm）も同じように処理する"
           }
         },
         "ko" : {
@@ -92409,7 +92409,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yardımcı dosyaları (.xmp, .aae, .thm) görüntüleriyle birlikte taşı, kopyala ve Çöp Sepetine at"
+            "value" : "Yardımcı dosyaları (.xmp, .aae, .thm) görüntüleriyle birlikte taşı, kopyala ve Çöp Sepeti’ne at"
           }
         },
         "uk" : {
@@ -93159,7 +93159,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سلبي"
+            "value" : "عكس الألوان"
           }
         },
         "ca" : {
@@ -93481,7 +93481,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Negatif değerler görüntünün içine keser"
+            "value" : "Negatif değerler görüntüyü kırpar"
           }
         },
         "uk" : {
@@ -93499,13 +93499,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "负值会裁入图像"
+            "value" : "负值会裁掉部分图像"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "負值會裁入影像"
+            "value" : "負值會裁掉部分影像"
           }
         }
       }
@@ -93849,7 +93849,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hàng loạt mới"
+            "value" : "Đợt chuyển đổi mới"
           }
         },
         "zh-Hans" : {
@@ -93919,7 +93919,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nouveau depuis le presse-papiers"
+            "value" : "Créer à partir du presse-papiers"
           }
         },
         "he" : {
@@ -94602,7 +94602,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Næste frame  (⌥→)"
+            "value" : "Næste billede  (⌥→)"
           }
         },
         "de" : {
@@ -95136,7 +95136,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Næste frame (⌥→)"
+            "value" : "Næste billede (⌥→)"
           }
         },
         "de" : {
@@ -95713,7 +95713,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मूल फ़ाइलों के बगल में"
+            "value" : "मूल फ़ाइलों के फ़ोल्डर में"
           }
         },
         "hu" : {
@@ -95725,7 +95725,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di samping file asli"
+            "value" : "Di folder yang sama dengan file asli"
           }
         },
         "it" : {
@@ -95749,7 +95749,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di sebelah fail asal"
+            "value" : "Dalam folder yang sama dengan fail asal"
           }
         },
         "nl" : {
@@ -95791,7 +95791,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ข้างต้นฉบับ"
+            "value" : "ในโฟลเดอร์เดียวกับต้นฉบับ"
           }
         },
         "tr" : {
@@ -95963,7 +95963,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inga senaste filer"
+            "value" : "Inga nyligen öppnade filer"
           }
         },
         "th" : {
@@ -95975,7 +95975,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Son Dosya Yok"
+            "value" : "Son Kullanılan Dosya Yok"
           }
         },
         "uk" : {
@@ -96326,7 +96326,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไม่มีแฟลช"
+            "value" : "ไม่ได้ใช้แฟลช"
           }
         },
         "tr" : {
@@ -96350,7 +96350,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无闪光灯"
+            "value" : "未闪光"
           }
         },
         "zh-Hant" : {
@@ -96862,13 +96862,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไม่มีเมทาดาทา"
+            "value" : "ไม่มีเมตาดาต้า"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meta veri yok"
+            "value" : "Üst veri yok"
           }
         },
         "uk" : {
@@ -97404,7 +97404,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gürültü azaltma %lld"
+            "value" : "Parazit azaltma %lld"
           }
         },
         "uk" : {
@@ -97582,7 +97582,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gürültü azaltma:"
+            "value" : "Parazit azaltma:"
           }
         },
         "uk" : {
@@ -98271,7 +98271,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nimic decupat"
+            "value" : "Nicio pierdere de detalii în lumini sau umbre"
           }
         },
         "ru" : {
@@ -98307,7 +98307,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không bị cắt"
+            "value" : "Không bị cắt ngưỡng"
           }
         },
         "zh-Hans" : {
@@ -98365,7 +98365,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OK"
+            "value" : "Aceptar"
           }
         },
         "fi" : {
@@ -98580,7 +98580,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyala"
+            "value" : "Aktif"
           }
         },
         "it" : {
@@ -98752,7 +98752,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Csíkon felül"
+            "value" : "A kép feletti sávon"
           }
         },
         "id" : {
@@ -98930,7 +98930,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Csíkon alul"
+            "value" : "A kép alatti sávon"
           }
         },
         "id" : {
@@ -99932,19 +99932,19 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فتح الأخيرة"
+            "value" : "فتح العناصر الأخيرة"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obre un recent"
+            "value" : "Obre els recents"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřít nedávné"
+            "value" : "Otevřít poslední"
           }
         },
         "da" : {
@@ -99974,7 +99974,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa viimeaikainen"
+            "value" : "Avaa äskeinen"
           }
         },
         "fr" : {
@@ -99992,7 +99992,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "हाल का खोलें"
+            "value" : "हालिया खोलें"
           }
         },
         "hu" : {
@@ -100034,7 +100034,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open recent"
+            "value" : "Open recente bestanden"
           }
         },
         "pl" : {
@@ -100396,7 +100396,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz za pomocą"
+            "value" : "Otwórz w aplikacji"
           }
         },
         "pt-BR" : {
@@ -100704,7 +100704,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ोटो से खोलें"
+            "value" : "तस्वीर ऐप से खोलें"
           }
         },
         "hu" : {
@@ -100794,7 +100794,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрити з Фото"
+            "value" : "Відкрити з «Фотографій»"
           }
         },
         "vi" : {
@@ -100882,7 +100882,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ोटो से खोलें…"
+            "value" : "तस्वीर ऐप से खोलें…"
           }
         },
         "hu" : {
@@ -100972,7 +100972,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрити з Фото…"
+            "value" : "Відкрити з «Фотографій»…"
           }
         },
         "vi" : {
@@ -101061,7 +101061,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मैप्स में खोलें"
+            "value" : "नक़्शा ऐप में खोलें"
           }
         },
         "hu" : {
@@ -103712,7 +103712,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Superposición:"
+            "value" : "Solapamiento:"
           }
         },
         "fi" : {
@@ -104497,7 +104497,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po końcu folderu:"
+            "value" : "Po dotarciu do końca folderu:"
           }
         },
         "pt-BR" : {
@@ -105162,7 +105162,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रोकें (Space)"
+            "value" : "विराम दें (Space)"
           }
         },
         "hu" : {
@@ -105198,7 +105198,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeda (Ruang)"
+            "value" : "Jeda (Space)"
           }
         },
         "nl" : {
@@ -105340,7 +105340,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ऐनिमेशन रोकें  (G)"
+            "value" : "ऐनिमेशन को विराम दें  (G)"
           }
         },
         "hu" : {
@@ -105465,7 +105465,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Posa en pausa el passi de diapositives"
+            "value" : "Posa en pausa la projecció"
           }
         },
         "cs" : {
@@ -105519,7 +105519,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "स्लाइडशो रोकें"
+            "value" : "स्लाइडशो को विराम दें"
           }
         },
         "hu" : {
@@ -105531,7 +105531,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeda Peragaan Slide"
+            "value" : "Jeda Pertunjukan Slide"
           }
         },
         "it" : {
@@ -105644,7 +105644,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Posa en pausa el passi de diapositives  (Space)"
+            "value" : "Posa en pausa la projecció  (Space)"
           }
         },
         "cs" : {
@@ -105698,7 +105698,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "स्लाइडशो रोकें  (Space)"
+            "value" : "स्लाइडशो को विराम दें  (Space)"
           }
         },
         "hu" : {
@@ -105710,7 +105710,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeda Peragaan Slide  (Space)"
+            "value" : "Jeda Pertunjukan Slide  (Space)"
           }
         },
         "it" : {
@@ -106417,7 +106417,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ोटो"
+            "value" : "तस्वीर"
           }
         },
         "hu" : {
@@ -106507,7 +106507,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фото"
+            "value" : "Фотографії"
           }
         },
         "vi" : {
@@ -106596,7 +106596,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ोटो %@ इंपोर्ट नहीं कर सकता।"
+            "value" : "तस्वीर ऐप %@ इंपोर्ट नहीं कर सकता।"
           }
         },
         "hu" : {
@@ -106686,7 +106686,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фото не може імпортувати %@."
+            "value" : "Програма «Фотографії» не може імпортувати %@."
           }
         },
         "vi" : {
@@ -106775,7 +106775,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ोटो लाइब्रेरी"
+            "value" : "तस्वीर लाइब्रेरी"
           }
         },
         "hu" : {
@@ -106865,7 +106865,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Медіатека Фото"
+            "value" : "Медіатека «Фотографій»"
           }
         },
         "vi" : {
@@ -107889,7 +107889,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Main (Ruang)"
+            "value" : "Main (Space)"
           }
         },
         "nl" : {
@@ -108478,7 +108478,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Курсор"
+            "value" : "Вказівник"
           }
         },
         "vi" : {
@@ -109771,7 +109771,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forrige frame  (⌥←)"
+            "value" : "Forrige billede  (⌥←)"
           }
         },
         "de" : {
@@ -110305,7 +110305,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forrige frame (⌥←)"
+            "value" : "Forrige billede (⌥←)"
           }
         },
         "de" : {
@@ -111683,7 +111683,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти"
+            "value" : "Завершити"
           }
         },
         "vi" : {
@@ -111867,7 +111867,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thoát khi quá trình hàng loạt đang chạy?"
+            "value" : "Thoát khi quá trình chuyển đổi hàng loạt đang chạy?"
           }
         },
         "zh-Hans" : {
@@ -112782,7 +112782,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأحدث"
+            "value" : "الحديثة"
           }
         },
         "ca" : {
@@ -112806,7 +112806,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neueste"
+            "value" : "Zuletzt"
           }
         },
         "el" : {
@@ -112824,7 +112824,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viimeisimmät"
+            "value" : "Uusimmat"
           }
         },
         "fr" : {
@@ -112926,7 +112926,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Son"
+            "value" : "Son Kullanılanlar"
           }
         },
         "uk" : {
@@ -115242,7 +115242,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Var olan dosyaların yerine yaz (Çöp Sepetine taşınırlar)"
+            "value" : "Var olan dosyaların yerine yaz (Çöp Sepeti’ne taşınırlar)"
           }
         },
         "uk" : {
@@ -116018,7 +116018,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αλλαγή μεγέθους κατά:"
+            "value" : "Αλλαγή μεγέθους σε:"
           }
         },
         "es" : {
@@ -116530,7 +116530,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprèn el passi de diapositives"
+            "value" : "Reprèn la projecció"
           }
         },
         "cs" : {
@@ -116596,7 +116596,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lanjutkan Peragaan Slide"
+            "value" : "Lanjutkan Pertunjukan Slide"
           }
         },
         "it" : {
@@ -116709,7 +116709,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprèn el passi de diapositives  (Space)"
+            "value" : "Reprèn la projecció  (Space)"
           }
         },
         "cs" : {
@@ -116775,7 +116775,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lanjutkan Peragaan Slide  (Space)"
+            "value" : "Lanjutkan Pertunjukan Slide  (Space)"
           }
         },
         "it" : {
@@ -116984,7 +116984,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rechtsom"
+            "value" : "Rechts"
           }
         },
         "pl" : {
@@ -117008,7 +117008,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вправо"
+            "value" : "Справа"
           }
         },
         "sv" : {
@@ -117026,7 +117026,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sağa"
+            "value" : "Sağ"
           }
         },
         "uk" : {
@@ -119936,7 +119936,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speichern"
+            "value" : "Sichern"
           }
         },
         "el" : {
@@ -119966,7 +119966,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שמור"
+            "value" : "שמירה"
           }
         },
         "hi" : {
@@ -120032,7 +120032,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvează"
+            "value" : "Salvați"
           }
         },
         "ru" : {
@@ -120074,7 +120074,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储"
+            "value" : "保存"
           }
         },
         "zh-Hant" : {
@@ -120102,7 +120102,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uložit jako a okno dávky začínají s těmito volbami pro každý formát."
+            "value" : "V dialogu „Uložit jako“ a v okně dávkového převodu se pro každý formát použijí tyto výchozí volby."
           }
         },
         "da" : {
@@ -120114,7 +120114,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Speichern unter“ und das Stapelfenster beginnen mit diesen Optionen für jedes Format."
+            "value" : "„Sichern unter“ und das Stapelfenster beginnen mit diesen Optionen für jedes Format."
           }
         },
         "el" : {
@@ -120174,13 +120174,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“別名で保存”と一括処理ウインドウは、各フォーマットをこのオプションで開始します。"
+            "value" : "“別名で保存”と一括処理ウインドウでは、各フォーマットの初期設定としてこれらのオプションを使用します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "'다른 이름으로 저장'과 일괄 처리 윈도우는 각 포맷을 이 옵션으로 시작합니다."
+            "value" : "'별도 저장' 및 일괄 처리 윈도우에서 각 포맷에 기본으로 적용되는 옵션입니다."
           }
         },
         "ms" : {
@@ -120198,7 +120198,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zachowaj jako i okno przetwarzania wsadowego zaczynają z tymi opcjami dla każdego formatu."
+            "value" : "Te opcje są domyślne dla każdego formatu w oknie Zachowaj jako i w oknie przetwarzania wsadowego."
           }
         },
         "pt-BR" : {
@@ -120210,13 +120210,13 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvează ca și fereastra de lot pornesc cu aceste opțiuni pentru fiecare format."
+            "value" : "Dialogul „Salvează ca” și fereastra de conversie în lot folosesc inițial aceste opțiuni pentru fiecare format."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Сохранить как» и окно пакетной обработки начинают с этих параметров для каждого формата."
+            "value" : "Эти параметры используются по умолчанию для каждого формата в диалоге «Сохранить как» и окне пакетной обработки."
           }
         },
         "sv" : {
@@ -120240,13 +120240,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Зберегти як» і вікно пакетної обробки починають із цих параметрів для кожного формату."
+            "value" : "Для кожного формату в діалозі «Зберегти як» і вікні пакетної обробки спочатку використовуються ці параметри."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Lưu thành” và cửa sổ hàng loạt bắt đầu với các tùy chọn này cho từng định dạng."
+            "value" : "“Lưu thành” và cửa sổ chuyển đổi hàng loạt sử dụng các tùy chọn này làm mặc định cho từng định dạng."
           }
         },
         "zh-Hans" : {
@@ -120292,7 +120292,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speichern unter …  (S)"
+            "value" : "Sichern unter …  (S)"
           }
         },
         "el" : {
@@ -120358,7 +120358,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다른 이름으로 저장…  (S)"
+            "value" : "별도 저장…  (S)"
           }
         },
         "ms" : {
@@ -120470,7 +120470,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liste speichern …"
+            "value" : "Liste sichern …"
           }
         },
         "el" : {
@@ -120648,7 +120648,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorgabe speichern"
+            "value" : "Vorgabe sichern"
           }
         },
         "el" : {
@@ -120826,7 +120826,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorgabe speichern …"
+            "value" : "Vorgabe sichern …"
           }
         },
         "el" : {
@@ -121004,7 +121004,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als Profil speichern …"
+            "value" : "Als Profil sichern …"
           }
         },
         "el" : {
@@ -121182,7 +121182,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speichern in:"
+            "value" : "Sichern in:"
           }
         },
         "el" : {
@@ -121360,7 +121360,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speichern …"
+            "value" : "Sichern …"
           }
         },
         "el" : {
@@ -121641,13 +121641,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тип съёмки сюжета"
+            "value" : "Тип сцены"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Typ av motivtagning"
+            "value" : "Motivtyp"
           }
         },
         "th" : {
@@ -122068,7 +122068,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vælg alle"
+            "value" : "Vælg alt"
           }
         },
         "de" : {
@@ -122639,7 +122639,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "קבע כתמונת שולחן העבודה"
+            "value" : "קבע כתמונת המכתבה"
           }
         },
         "hi" : {
@@ -122705,7 +122705,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setează ca imagine de birou"
+            "value" : "Setează ca imagine desktop"
           }
         },
         "ru" : {
@@ -123776,7 +123776,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Decupare în umbre"
+            "value" : "Pierdere de detalii în umbre"
           }
         },
         "ru" : {
@@ -123812,7 +123812,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cắt vùng tối"
+            "value" : "Cắt ngưỡng vùng tối"
           }
         },
         "zh-Hans" : {
@@ -123877,7 +123877,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Varjot: %@ %% leikattu"
+            "value" : "Varjot: %@ %% leikkautunut"
           }
         },
         "fr" : {
@@ -123889,7 +123889,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צללים: %@ %% חתוכים"
+            "value" : "צללים: %@ %% מהפיקסלים נקטמו"
           }
         },
         "hi" : {
@@ -123943,7 +123943,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cienie: %@ %% przycięte"
+            "value" : "Cienie: %@ %% przyciętych pikseli"
           }
         },
         "pt-BR" : {
@@ -123955,7 +123955,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Umbre: %@ %% decupate"
+            "value" : "Umbre: %@ %% cu detalii pierdute"
           }
         },
         "ru" : {
@@ -123991,7 +123991,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vùng tối: %@ %% bị cắt"
+            "value" : "Vùng tối: %@ %% bị cắt ngưỡng"
           }
         },
         "zh-Hans" : {
@@ -125644,7 +125644,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedes Bild zeigen für"
+            "value" : "Anzeigedauer pro Bild"
           }
         },
         "el" : {
@@ -125680,13 +125680,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "हर इमेज इतनी देर दिखाएँ"
+            "value" : "हर छवि इतनी देर दिखाएँ"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minden kép megjelenítése"
+            "value" : "Képenkénti megjelenítési idő"
           }
         },
         "id" : {
@@ -126606,7 +126606,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tunjukkan Lakaran Kenit  (T)"
+            "value" : "Tunjukkan Imej Kecil  (T)"
           }
         },
         "nl" : {
@@ -126648,7 +126648,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แสดงภาพย่อ  (T)"
+            "value" : "แสดงรูปย่อ  (T)"
           }
         },
         "tr" : {
@@ -127005,13 +127005,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แสดงเมทาดาทาทั้งหมด…"
+            "value" : "แสดงเมตาดาต้าทั้งหมด…"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm meta verileri göster…"
+            "value" : "Tüm üst verileri göster…"
           }
         },
         "uk" : {
@@ -127177,7 +127177,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visa gömda filer"
+            "value" : "Visa dolda filer"
           }
         },
         "th" : {
@@ -127260,7 +127260,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar en Finder"
+            "value" : "Mostrar en el Finder"
           }
         },
         "fi" : {
@@ -127884,7 +127884,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показать выбор папки"
+            "value" : "Открыть окно выбора папки"
           }
         },
         "sv" : {
@@ -127896,7 +127896,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แสดงตัวเลือกโฟลเดอร์"
+            "value" : "แสดงหน้าต่างเลือกโฟลเดอร์"
           }
         },
         "tr" : {
@@ -127908,7 +127908,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показати вибір папки"
+            "value" : "Показати вікно вибору папки"
           }
         },
         "vi" : {
@@ -128080,7 +128080,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir görüntüyü taşıdıktan ya da Çöp Sepetine attıktan sonra sonrakini göster"
+            "value" : "Bir görüntüyü taşıdıktan ya da Çöp Sepeti’ne attıktan sonra sonrakini göster"
           }
         },
         "uk" : {
@@ -128175,7 +128175,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "क्रम बदलें"
+            "value" : "शफ़ल करें"
           }
         },
         "hu" : {
@@ -128271,7 +128271,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trộn bài"
+            "value" : "Xáo trộn"
           }
         },
         "zh-Hans" : {
@@ -128336,7 +128336,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suljinaika %@ sekuntia"
+            "value" : "Suljinaika %@ sekunti"
           }
         },
         "fr" : {
@@ -128402,7 +128402,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czas naświetlania %@ sekundy"
+            "value" : "Czas naświetlania %@ s"
           }
         },
         "pt-BR" : {
@@ -128444,7 +128444,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Витримка %@ секунди"
+            "value" : "Витримка %@ с"
           }
         },
         "vi" : {
@@ -128712,7 +128712,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "शटर गति मान"
+            "value" : "शटर स्पीड मान"
           }
         },
         "hu" : {
@@ -129371,7 +129371,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcions del passi de diapositives"
+            "value" : "Opcions de la projecció"
           }
         },
         "cs" : {
@@ -129437,7 +129437,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pilihan Peragaan Slide"
+            "value" : "Pilihan Pertunjukan Slide"
           }
         },
         "it" : {
@@ -129639,7 +129639,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lakaran Kenit Lebih Kecil  (−)"
+            "value" : "Imej Kecil Lebih Kecil  (−)"
           }
         },
         "nl" : {
@@ -129681,7 +129681,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ภาพย่อเล็กลง  (−)"
+            "value" : "รูปย่อเล็กลง  (−)"
           }
         },
         "tr" : {
@@ -130620,7 +130620,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicia el passi de diapositives  (W)"
+            "value" : "Inicia la projecció  (W)"
           }
         },
         "cs" : {
@@ -130686,7 +130686,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mulai Peragaan Slide  (W)"
+            "value" : "Mulai Pertunjukan Slide  (W)"
           }
         },
         "it" : {
@@ -131043,7 +131043,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Provinsi"
+            "value" : "Negara bagian atau provinsi"
           }
         },
         "it" : {
@@ -132281,7 +132281,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इमेज की अदला-बदली करें"
+            "value" : "छवियों की अदला-बदली करें"
           }
         },
         "hu" : {
@@ -132460,7 +132460,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इमेज की अदला-बदली करें  (X)"
+            "value" : "छवियों की अदला-बदली करें  (X)"
           }
         },
         "hu" : {
@@ -132639,7 +132639,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इमेज की अदला-बदली करें (X)"
+            "value" : "छवियों की अदला-बदली करें (X)"
           }
         },
         "hu" : {
@@ -133868,7 +133868,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pohjan asetukset eivät jätä kuvaa"
+            "value" : "Pohjan asetukset eivät jätä kuvasta mitään jäljelle"
           }
         },
         "fr" : {
@@ -133964,7 +133964,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การตั้งค่าแคนวาสไม่เหลือภาพ"
+            "value" : "การตั้งค่าแคนวาสทำให้ไม่มีภาพเหลืออยู่"
           }
         },
         "tr" : {
@@ -134242,7 +134242,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तिथि केवल JPEG, HEIC, TIFF और PSD फ़ाइलों में बदली जा सकती है"
+            "value" : "फ़ोटो लेने की तिथि केवल JPEG, HEIC, TIFF और PSD फ़ाइलों में बदली जा सकती है"
           }
         },
         "hu" : {
@@ -134758,13 +134758,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ruutujen asetukset eivät jätä kuvaa"
+            "value" : "Ruutujen asetukset eivät jätä kuvasta mitään jäljelle"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les réglages de la mosaïque ne laissent aucune image"
+            "value" : "Les réglages des tuiles ne laissent aucune image"
           }
         },
         "he" : {
@@ -134854,7 +134854,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การตั้งค่าไทล์ไม่เหลือภาพ"
+            "value" : "การตั้งค่าไทล์ทำให้ไม่มีภาพเหลืออยู่"
           }
         },
         "tr" : {
@@ -134878,13 +134878,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拼贴设置没有留下任何图像"
+            "value" : "切片设置没有留下任何图像"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拼貼設定沒有留下任何影像"
+            "value" : "圖塊設定沒有留下任何影像"
           }
         }
       }
@@ -135168,7 +135168,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saiz lakaran kenit"
+            "value" : "Saiz imej kecil"
           }
         },
         "nl" : {
@@ -135210,7 +135210,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ขนาดภาพย่อ"
+            "value" : "ขนาดรูปย่อ"
           }
         },
         "tr" : {
@@ -135346,7 +135346,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lakaran Kenit"
+            "value" : "Imej Kecil"
           }
         },
         "nl" : {
@@ -135388,7 +135388,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ภาพย่อ"
+            "value" : "รูปย่อ"
           }
         },
         "tr" : {
@@ -135524,7 +135524,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lakaran Kenit (T)"
+            "value" : "Imej Kecil (T)"
           }
         },
         "nl" : {
@@ -135566,7 +135566,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ภาพย่อ (T)"
+            "value" : "รูปย่อ (T)"
           }
         },
         "tr" : {
@@ -135654,7 +135654,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mosaïque"
+            "value" : "Découpage en tuiles"
           }
         },
         "he" : {
@@ -135768,13 +135768,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拼贴"
+            "value" : "切片"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拼貼"
+            "value" : "分割圖塊"
           }
         }
       }
@@ -136203,7 +136203,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तारीख का समय क्षेत्र"
+            "value" : "फ़ोटो लेने की तिथि का समय क्षेत्र"
           }
         },
         "hu" : {
@@ -136275,7 +136275,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidszon för fotodatum"
+            "value" : "Tidszon för tagningsdatum"
           }
         },
         "th" : {
@@ -136746,7 +136746,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bal fent"
+            "value" : "Balra fent"
           }
         },
         "id" : {
@@ -136925,7 +136925,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jobb fent"
+            "value" : "Jobbra fent"
           }
         },
         "id" : {
@@ -137621,7 +137621,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Masque de netteté %lld"
+            "value" : "Masque flou %lld"
           }
         },
         "he" : {
@@ -137639,7 +137639,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Életlenítő maszk: %lld"
+            "value" : "Életlen maszk: %lld"
           }
         },
         "id" : {
@@ -137663,7 +137663,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "언샵 마스크 %lld"
+            "value" : "언샤프 마스크 %lld"
           }
         },
         "ms" : {
@@ -137799,7 +137799,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Masque de netteté :"
+            "value" : "Masque flou :"
           }
         },
         "he" : {
@@ -137817,7 +137817,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Életlenítő maszk:"
+            "value" : "Életlen maszk:"
           }
         },
         "id" : {
@@ -137841,7 +137841,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "언샵 마스크:"
+            "value" : "언샤프 마스크:"
           }
         },
         "ms" : {
@@ -138701,7 +138701,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "व्यूअर का फ़ोल्डर उपयोग करें"
+            "value" : "व्यूअर के फ़ोल्डर का उपयोग करें"
           }
         },
         "hu" : {
@@ -141316,7 +141316,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "النافذة"
+            "value" : "نافذة"
           }
         },
         "ca" : {
@@ -143911,7 +143911,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in venster"
+            "value" : "Pas aan venster aan"
           }
         },
         "pl" : {
@@ -144089,7 +144089,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in venster  (0)"
+            "value" : "Pas aan venster aan  (0)"
           }
         },
         "pl" : {
@@ -144237,7 +144237,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom agar Pas Tinggi"
+            "value" : "Paskan dengan Tinggi"
           }
         },
         "it" : {
@@ -144261,13 +144261,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum untuk Muat Tinggi"
+            "value" : "Zum Mengikut Tinggi"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in hoogte"
+            "value" : "Pas aan hoogte aan"
           }
         },
         "pl" : {
@@ -144415,7 +144415,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom agar Pas Tinggi  (3)"
+            "value" : "Paskan dengan Tinggi  (3)"
           }
         },
         "it" : {
@@ -144439,13 +144439,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum untuk Muat Tinggi  (3)"
+            "value" : "Zum Mengikut Tinggi  (3)"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in hoogte  (3)"
+            "value" : "Pas aan hoogte aan  (3)"
           }
         },
         "pl" : {
@@ -144593,7 +144593,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom agar Pas Lebar"
+            "value" : "Paskan dengan Lebar"
           }
         },
         "it" : {
@@ -144617,13 +144617,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum untuk Muat Lebar"
+            "value" : "Zum Mengikut Lebar"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in breedte"
+            "value" : "Pas aan breedte aan"
           }
         },
         "pl" : {
@@ -144771,7 +144771,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom agar Pas Lebar  (2)"
+            "value" : "Paskan dengan Lebar  (2)"
           }
         },
         "it" : {
@@ -144795,13 +144795,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum untuk Muat Lebar  (2)"
+            "value" : "Zum Mengikut Lebar  (2)"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in breedte  (2)"
+            "value" : "Pas aan breedte aan  (2)"
           }
         },
         "pl" : {
@@ -144979,7 +144979,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in venster (0)"
+            "value" : "Pas aan venster aan (0)"
           }
         },
         "pl" : {
@@ -145127,7 +145127,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom agar pas tinggi (3)"
+            "value" : "Paskan dengan tinggi (3)"
           }
         },
         "it" : {
@@ -145151,13 +145151,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum untuk muat tinggi (3)"
+            "value" : "Zum mengikut tinggi (3)"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in hoogte (3)"
+            "value" : "Pas aan hoogte aan (3)"
           }
         },
         "pl" : {
@@ -145305,7 +145305,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom agar pas lebar (2)"
+            "value" : "Paskan dengan lebar (2)"
           }
         },
         "it" : {
@@ -145329,13 +145329,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum untuk muat lebar (2)"
+            "value" : "Zum mengikut lebar (2)"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas in breedte (2)"
+            "value" : "Pas aan breedte aan (2)"
           }
         },
         "pl" : {
@@ -145671,7 +145671,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bal lent"
+            "value" : "Balra lent"
           }
         },
         "id" : {
@@ -145857,7 +145857,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jobb lent"
+            "value" : "Jobbra lent"
           }
         },
         "id" : {
@@ -146787,7 +146787,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bal fent"
+            "value" : "Balra fent"
           }
         },
         "id" : {
@@ -146973,7 +146973,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jobb fent"
+            "value" : "Jobbra fent"
           }
         },
         "id" : {
@@ -148398,7 +148398,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "skjult"
+            "value" : "sammenfoldet"
           }
         },
         "de" : {
@@ -148458,7 +148458,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "compresso"
+            "value" : "contratto"
           }
         },
         "ja" : {
@@ -148577,7 +148577,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "skjult, %@"
+            "value" : "sammenfoldet, %@"
           }
         },
         "de" : {
@@ -148637,7 +148637,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "compresso, %@"
+            "value" : "contratto, %@"
           }
         },
         "ja" : {
@@ -149101,7 +149101,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "retall"
+            "value" : "escapçada"
           }
         },
         "cs" : {
@@ -149167,7 +149167,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "pangkas"
+            "value" : "potong"
           }
         },
         "it" : {
@@ -149334,7 +149334,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लेने की तिथि"
+            "value" : "फ़ोटो लेने की तिथि"
           }
         },
         "hu" : {
@@ -150748,7 +150748,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Frames und Seiten"
+            "value" : "Einzelbilder und Seiten"
           }
         },
         "el" : {
@@ -150766,7 +150766,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "kehykset ja sivut"
+            "value" : "ruudut ja sivut"
           }
         },
         "fr" : {
@@ -150784,7 +150784,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़्रेम और पेज"
+            "value" : "फ़्रेम और पृष्ठ"
           }
         },
         "hu" : {
@@ -151493,7 +151493,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "lähellä %1$@, %2$@"
+            "value" : "lähistöllä: %1$@, %2$@"
           }
         },
         "fr" : {
@@ -151577,7 +151577,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "около %1$@, %2$@"
+            "value" : "Рядом: %1$@, %2$@"
           }
         },
         "sv" : {
@@ -151678,7 +151678,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "lähellä %1$@, %2$@, %3$@"
+            "value" : "lähistöllä: %1$@, %2$@, %3$@"
           }
         },
         "fr" : {
@@ -151762,7 +151762,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "около %1$@, %2$@, %3$@"
+            "value" : "Рядом: %1$@, %2$@, %3$@"
           }
         },
         "sv" : {
@@ -153654,7 +153654,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "mosaïque"
+            "value" : "découpage en tuiles"
           }
         },
         "he" : {
@@ -153768,13 +153768,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拼贴"
+            "value" : "切片"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拼貼"
+            "value" : "分割圖塊"
           }
         }
       }
@@ -154712,7 +154712,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "paso ƒ"
+            "value" : "número ƒ"
           }
         },
         "fi" : {
@@ -155228,7 +155228,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "… dalších %1$lld · do %2$@"
+            "value" : "… ještě %1$lld · do %2$@"
           }
         },
         "da" : {
