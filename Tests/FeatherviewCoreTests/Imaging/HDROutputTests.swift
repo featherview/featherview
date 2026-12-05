@@ -47,6 +47,16 @@ import UniformTypeIdentifiers
         #expect(try isHDR(try await convert(try hdrInput(), to: format)))
     }
 
+    /// ImageIO's HDR request doubles an 8-bit HEIC's fit decode and gives the same SDR picture.
+    @Test(.enabled(if: ImageDecoder.supportsHDR)) func onlyGainMapsAndDeepPicturesAskForHDR() throws {
+        func source(_ url: URL) throws -> CGImageSource { try #require(CGImageSourceCreateWithURL(url as CFURL, nil)) }
+        let dir = try Fixtures.makeTempDir()
+        let sdr = try Fixtures.writeImage(to: dir.appendingPathComponent("s.heic"), width: 32, height: 24, type: .heic)
+        #expect(!ImageDecoder.mayBeHDR(try source(sdr)))
+        #expect(ImageDecoder.mayBeHDR(try source(try hdrInput())))
+        #expect(ImageDecoder.mayBeHDR(try source(try greyFloatTIFF())))
+    }
+
     @Test(.enabled(if: ImageDecoder.supportsHDR)) func hdrToJPEGIsSDR() async throws {
         let output = try await convert(try hdrInput(), to: "jpg")
         #expect(try !isHDR(output))

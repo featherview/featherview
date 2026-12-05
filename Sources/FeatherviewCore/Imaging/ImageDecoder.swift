@@ -449,7 +449,7 @@ public enum ImageDecoder {
             readerFailed(url)
         }
         var options = thumbnailOptions(maxPixelSize: target)
-        let wantsHDR = hdr && supportsHDR
+        let wantsHDR = hdr && supportsHDR && mayBeHDR(source, page: page)
         if wantsHDR { options[kCGImageSourceDecodeRequest] = kCGImageSourceDecodeToHDR }
         let fullSide = Int(max(size.width, size.height))
         if wantsHDR, decodesAtExactFit(url), target < fullSide, hasGainMap(source, page: page),
@@ -469,6 +469,13 @@ public enum ImageDecoder {
         }
         guard let eight = eightBit(image) else { throw DecodeError.unreadable(url) }
         return eight
+    }
+
+    /// Whether a decode with ImageIO's HDR request can be HDR: a gain map or more than 8 bits. On an 8-bit
+    /// HEIC without a gain map the request doubles the fit decode and gives the same SDR picture.
+    static func mayBeHDR(_ source: CGImageSource, page: Int = 0) -> Bool {
+        let depth = (CGImageSourceCopyPropertiesAtIndex(source, page, nil) as? [CFString: Any])?[kCGImagePropertyDepth] as? Int
+        return (depth ?? 16) > 8 || hasGainMap(source, page: page)  // no depth given: ask, as before
     }
 
     /// Whether the picture carries an HDR gain map: Apple's, as on iPhone photos, or an ISO one.
