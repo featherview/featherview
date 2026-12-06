@@ -7,3 +7,4 @@ research/
 .claude/worktrees/
 .superpowers/
 toolchain.txt
+__pycache__/
