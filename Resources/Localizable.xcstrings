@@ -25524,7 +25524,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Equivalent 35 mm"
+            "value" : "Equivalent a 35 mm"
           }
         },
         "cs" : {
@@ -28604,7 +28604,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ले जाने या ट्रैश में ले जाने के बाद"
+            "value" : "ले जाने या रद्दी में ले जाने के बाद"
           }
         },
         "hu" : {
@@ -28640,7 +28640,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selepas memindah atau Pindah ke Tong Sampah"
+            "value" : "Selepas memindah atau Pindah ke Sampah"
           }
         },
         "nl" : {
@@ -34077,7 +34077,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "دفعة"
+            "value" : "المعالجة الدفعية"
           }
         },
         "ca" : {
@@ -34143,7 +34143,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kötegelt"
+            "value" : "Kötegelt feldolgozás"
           }
         },
         "id" : {
@@ -40026,7 +40026,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ को ट्रैश में नहीं ले जाया जा सकता"
+            "value" : "%@ को रद्दी में नहीं ले जाया जा सकता"
           }
         },
         "hu" : {
@@ -40062,7 +40062,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak dapat memindahkan %@ ke Tong Sampah"
+            "value" : "Tidak dapat memindahkan %@ ke Sampah"
           }
         },
         "nl" : {
@@ -53817,7 +53817,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ को ट्रैश में नहीं ले जाया जा सका"
+            "value" : "%@ को रद्दी में नहीं ले जाया जा सका"
           }
         },
         "hu" : {
@@ -53853,7 +53853,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak dapat memindahkan %@ ke Tong Sampah"
+            "value" : "Tidak dapat memindahkan %@ ke Sampah"
           }
         },
         "nl" : {
@@ -54760,13 +54760,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld छवि को ट्रैश में नहीं ले जाया जा सका"
+                  "value" : "%lld छवि को रद्दी में नहीं ले जाया जा सका"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld छवियों को ट्रैश में नहीं ले जाया जा सका"
+                  "value" : "%lld छवियों को रद्दी में नहीं ले जाया जा सका"
                 }
               }
             }
@@ -54850,7 +54850,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Tidak dapat memindahkan %lld imej ke Tong Sampah"
+                  "value" : "Tidak dapat memindahkan %lld imej ke Sampah"
                 }
               }
             }
@@ -75533,7 +75533,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keratan sorotan"
+            "value" : "Serlahan terpotong"
           }
         },
         "nl" : {
@@ -75593,7 +75593,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cắt ngưỡng vùng sáng"
+            "value" : "Mất chi tiết vùng sáng"
           }
         },
         "zh-Hans" : {
@@ -91079,7 +91079,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रूपांतरण के बाद मूल फ़ाइलें ट्रैश में ले जाएँ"
+            "value" : "रूपांतरण के बाद मूल फ़ाइलें रद्दी में ले जाएँ"
           }
         },
         "hu" : {
@@ -91115,7 +91115,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pindahkan fail asal ke Tong Sampah selepas ditukar"
+            "value" : "Pindahkan fail asal ke Sampah selepas ditukar"
           }
         },
         "nl" : {
@@ -91791,7 +91791,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ट्रैश में ले जाएँ"
+            "value" : "रद्दी में ले जाएँ"
           }
         },
         "hu" : {
@@ -91827,7 +91827,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pindah ke Tong Sampah"
+            "value" : "Pindah ke Sampah"
           }
         },
         "nl" : {
@@ -91969,7 +91969,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ट्रैश में ले जाएँ  (⌘⌫ or ⌦)"
+            "value" : "रद्दी में ले जाएँ  (⌘⌫ or ⌦)"
           }
         },
         "hu" : {
@@ -92005,7 +92005,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pindah ke Tong Sampah  (⌘⌫ or ⌦)"
+            "value" : "Pindah ke Sampah  (⌘⌫ or ⌦)"
           }
         },
         "nl" : {
@@ -92147,7 +92147,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ट्रैश में ले जाएँ (⌘⌫)"
+            "value" : "रद्दी में ले जाएँ (⌘⌫)"
           }
         },
         "hu" : {
@@ -92183,7 +92183,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pindah ke Tong Sampah (⌘⌫)"
+            "value" : "Pindah ke Sampah (⌘⌫)"
           }
         },
         "nl" : {
@@ -92325,7 +92325,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "साइडकार फ़ाइलें (.xmp, .aae, .thm) उनकी छवि के साथ ले जाएँ, कॉपी करें और ट्रैश में डालें"
+            "value" : "साइडकार फ़ाइलें (.xmp, .aae, .thm) उनकी छवि के साथ ले जाएँ, कॉपी करें और रद्दी में डालें"
           }
         },
         "hu" : {
@@ -96356,7 +96356,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無閃光燈"
+            "value" : "沒有閃光燈"
           }
         }
       }
@@ -112265,7 +112265,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedømmelse"
+            "value" : "Vurdering"
           }
         },
         "de" : {
@@ -115158,7 +115158,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मौजूदा फ़ाइलें बदलें (वे ट्रैश में चली जाती हैं)"
+            "value" : "मौजूदा फ़ाइलें बदलें (वे रद्दी में चली जाती हैं)"
           }
         },
         "hu" : {
@@ -115194,7 +115194,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gantikan fail sedia ada (ia dipindahkan ke Tong Sampah)"
+            "value" : "Gantikan fail sedia ada (ia dipindahkan ke Sampah)"
           }
         },
         "nl" : {
@@ -117280,7 +117280,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä vasemmalle"
+            "value" : "Pyöritä vasemmalle"
           }
         },
         "fr" : {
@@ -117458,7 +117458,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä vasemmalle  (L)"
+            "value" : "Pyöritä vasemmalle  (L)"
           }
         },
         "fr" : {
@@ -117636,7 +117636,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä oikealle"
+            "value" : "Pyöritä oikealle"
           }
         },
         "fr" : {
@@ -117814,7 +117814,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä oikealle  (R)"
+            "value" : "Pyöritä oikealle  (R)"
           }
         },
         "fr" : {
@@ -117992,7 +117992,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä ja peilaa"
+            "value" : "Pyöritä ja peilaa"
           }
         },
         "fr" : {
@@ -118171,7 +118171,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä vasemmalle"
+            "value" : "Pyöritä vasemmalle"
           }
         },
         "fr" : {
@@ -118349,7 +118349,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä vasemmalle (L)"
+            "value" : "Pyöritä vasemmalle (L)"
           }
         },
         "fr" : {
@@ -118528,7 +118528,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä oikealle"
+            "value" : "Pyöritä oikealle"
           }
         },
         "fr" : {
@@ -118706,7 +118706,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä oikealle (R)"
+            "value" : "Pyöritä oikealle (R)"
           }
         },
         "fr" : {
@@ -118884,7 +118884,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käännä:"
+            "value" : "Pyöritä:"
           }
         },
         "fr" : {
@@ -123752,7 +123752,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keratan bayang"
+            "value" : "Bayang terpotong"
           }
         },
         "nl" : {
@@ -123812,7 +123812,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cắt ngưỡng vùng tối"
+            "value" : "Mất chi tiết vùng tối"
           }
         },
         "zh-Hans" : {
@@ -127996,7 +127996,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "किसी छवि को ले जाने या ट्रैश करने के बाद अगली छवि दिखाएँ"
+            "value" : "किसी छवि को ले जाने या रद्दी में डालने के बाद अगली छवि दिखाएँ"
           }
         },
         "hu" : {
@@ -143971,7 +143971,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合"
+            "value" : "缩放至窗口大小"
           }
         },
         "zh-Hant" : {
@@ -144149,7 +144149,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合  (0)"
+            "value" : "缩放至窗口大小  (0)"
           }
         },
         "zh-Hant" : {
@@ -144327,7 +144327,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合高度"
+            "value" : "缩放至窗口大小高度"
           }
         },
         "zh-Hant" : {
@@ -144505,7 +144505,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合高度  (3)"
+            "value" : "缩放至窗口大小高度  (3)"
           }
         },
         "zh-Hant" : {
@@ -144683,7 +144683,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合宽度"
+            "value" : "缩放至窗口大小宽度"
           }
         },
         "zh-Hant" : {
@@ -144861,7 +144861,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合宽度  (2)"
+            "value" : "缩放至窗口大小宽度  (2)"
           }
         },
         "zh-Hant" : {
@@ -145039,7 +145039,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合 (0)"
+            "value" : "缩放至窗口大小 (0)"
           }
         },
         "zh-Hant" : {
@@ -145217,7 +145217,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合高度 (3)"
+            "value" : "缩放至窗口大小高度 (3)"
           }
         },
         "zh-Hant" : {
@@ -145395,7 +145395,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩放以适合宽度 (2)"
+            "value" : "缩放至窗口大小宽度 (2)"
           }
         },
         "zh-Hant" : {
@@ -154754,7 +154754,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "stop ƒ"
+            "value" : "apertura ƒ"
           }
         },
         "ja" : {
@@ -154832,7 +154832,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "khẩu ƒ"
+            "value" : "khẩu độ ƒ"
           }
         },
         "zh-Hans" : {
