@@ -27,7 +27,7 @@ Terminal line there.
 Why the extra step
 ------------------
 
-Featherview is made in our spare time and given away for free. For macOS
+Featherview is made in my spare time and given away for free. For macOS
 to open it straight away, Apple has to notarize it, and that costs
 99 EUR / 99 USD every year. If Featherview turns out useful to you, a
 small contribution towards that fee would mean a lot:
