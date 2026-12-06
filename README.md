@@ -38,7 +38,9 @@ Or by hand:
 3. Open Featherview.
 
 Step 2 is needed because Featherview isn't notarized by Apple yet: that costs $99 a year.
-[Sponsoring](https://github.com/sponsors/mynetx) helps cover it.
+[Sponsoring](https://github.com/sponsors/mynetx) helps cover it. A company that pays the year in one
+go gets its logo and link in the About window, on the website and in every release's notes for a year
+(logo and link only: no code, SDK or tracking goes into the app).
 
 <details>
 <summary>More about the first launch</summary>
