@@ -34,7 +34,6 @@ BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Resources/Info.plist
 LOG=$(git log "$PREV_TAG"..HEAD --no-merges --format='- %s%n%b')
 [ -n "$LOG" ] || die "no commits since $PREV_TAG, nothing to release"
 NOW=$(awk '/^## Now/ { f = 1; next } /^Next:/ { f = 0 } f' ROADMAP.md)
-SPONSORS=$(sed -E 's/<[^>]+>//g' "$SITE/index.html" | grep -o 'So far [0-9]* of 99' || echo "So far 0 of 99")
 
 step "Release notes"
 BRIEF_TEXT=""
@@ -53,10 +52,9 @@ At most 8 bullets, most important first, one sentence each, under ~20 words: wha
 or what works better. Effect, not cause. No type, file or function names, no numbers from development.
 Keys and menu items are fine (⇧⌘S, File › Save As…). Small fixes go in one line ("Plus smaller fixes,
 among them …"). test:, docs:, chore: and refactors stay out unless a user notices them. Never name
-any other image viewer. The last bullet asks for help with the notarization fee; the website says
-"$SPONSORS" (dollars covered of the \$99 Apple charges a year). Word it like: "Still not notarized:
-Apple charges \$99 a year for that, and nobody has chipped in so far. Even \$5 once helps:
-github.com/sponsors/mynetx. Then the first-open step and the Photos question after each update go away."
+any other image viewer. The last bullet asks for help with the notarization fee, without saying how
+much is covered. Word it like: "Still not notarized: Apple charges \$99 a year for that. Even \$5 once
+helps: github.com/sponsors/mynetx. Then the first-open step and the Photos question after each update go away."
 
 Roadmap: below is the "Now" text of ROADMAP.md, written for people who use the app. Return it
 updated for this release in the same voice, Markdown, lines wrapped at 100 columns. A patch release
