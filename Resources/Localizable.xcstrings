@@ -304,7 +304,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "% of the side wey short pass"
+            "value" : "% of the side wey short pass"
           }
         },
         "pl" : {
@@ -1053,7 +1053,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Options"
+            "value" : "%@ options"
           }
         },
         "pl" : {
@@ -3147,7 +3147,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — All Metadata"
+            "value" : "%@ — all metadata"
           }
         },
         "pl" : {
@@ -11893,13 +11893,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld entry"
+                  "value" : "%lld item"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld entries"
+                  "value" : "%lld items"
                 }
               }
             }
@@ -13088,13 +13088,13 @@
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%arg entry"
+                      "value" : "%arg item"
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%arg entries"
+                      "value" : "%arg items"
                     }
                   }
                 }
@@ -13108,13 +13108,13 @@
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%arg internal entry no show"
+                      "value" : "%arg item no show"
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%arg internal entries no show"
+                      "value" : "%arg items no show"
                     }
                   }
                 }
@@ -17426,7 +17426,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview don convert %1$lld out of %#@total@ in %3$@. %4$@ go in, %5$@ come out. E don save-am near the originals."
+            "value" : "%1$lld out of %#@total@ don convert inside %3$@. %4$@ go in, %5$@ come out. Them dey beside the originals."
           },
           "substitutions" : {
             "total" : {
@@ -18335,7 +18335,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview don convert %1$lld out of %#@total@ in %3$@. %4$@ go in, %5$@ come out. E don save-am for %6$@."
+            "value" : "%1$lld out of %#@total@ don convert inside %3$@. %4$@ go in, %5$@ come out. Them dey for %6$@."
           },
           "substitutions" : {
             "total" : {
@@ -19244,7 +19244,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview don convert %1$lld out of %#@total@ in %3$@. %4$@ go in. E don add-am to Photos."
+            "value" : "%1$lld out of %#@total@ don convert inside %3$@. %4$@ go in. Them don enter Photos."
           },
           "substitutions" : {
             "total" : {
@@ -20551,7 +20551,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld out of %#@total@ don convert into %#@files@ for %4$@. %5$@ go in, %6$@ come out. Them dey beside the original ones."
+            "value" : "%1$lld out of %#@total@ don convert into %#@files@ inside %4$@. %5$@ go in, %6$@ come out. Them dey beside the originals."
           },
           "substitutions" : {
             "files" : {
@@ -22116,7 +22116,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld out of %#@total@ don convert into %#@files@ for %4$@. %5$@ go in, %6$@ come out. Them dey for %7$@."
+            "value" : "%1$lld out of %#@total@ don convert into %#@files@ inside %4$@. %5$@ go in, %6$@ come out. Them dey for %7$@."
           },
           "substitutions" : {
             "files" : {
@@ -23681,7 +23681,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld out of %#@total@ don convert into %#@files@ for %4$@. %5$@ go in. Them don enter Photos."
+            "value" : "%1$lld out of %#@total@ don convert into %#@files@ inside %4$@. %5$@ go in. Them don enter Photos."
           },
           "substitutions" : {
             "files" : {
@@ -27542,7 +27542,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acknowledgements"
+            "value" : "Thank you"
           }
         },
         "pl" : {
@@ -27726,7 +27726,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actual Size  (1)"
+            "value" : "Actual size  (1)"
           }
         },
         "pl" : {
@@ -28094,7 +28094,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Files…"
+            "value" : "Add files…"
           }
         },
         "pl" : {
@@ -28278,7 +28278,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Folder with Subfolders…"
+            "value" : "Add folder with subfolders…"
           }
         },
         "pl" : {
@@ -28462,7 +28462,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Folder…"
+            "value" : "Add folder…"
           }
         },
         "pl" : {
@@ -28646,7 +28646,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Step"
+            "value" : "Add step"
           }
         },
         "pl" : {
@@ -29014,7 +29014,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adjust Date Taken"
+            "value" : "Adjust date taken"
           }
         },
         "pl" : {
@@ -29198,7 +29198,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adjust Date Taken…"
+            "value" : "Adjust date taken…"
           }
         },
         "pl" : {
@@ -29566,7 +29566,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "After you move-am or use Move to Trash"
+            "value" : "After you move-am or troway-am"
           }
         },
         "pl" : {
@@ -29751,7 +29751,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All Metadata"
+            "value" : "All metadata"
           }
         },
         "pl" : {
@@ -29936,7 +29936,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All Metadata…"
+            "value" : "All metadata…"
           }
         },
         "pl" : {
@@ -30675,7 +30675,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Always Open .%@ Files with Featherview"
+            "value" : "Always open .%@ files with Featherview"
           }
         },
         "pl" : {
@@ -30859,7 +30859,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Always Open with Featherview"
+            "value" : "Always open with Featherview"
           }
         },
         "pl" : {
@@ -31043,7 +31043,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If the inner width na 0, you go get only one border."
+            "value" : "If the inner width na 0, you go get only one border."
           }
         },
         "pl" : {
@@ -32334,7 +32334,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You sure say you wan change the extension from “.%1$@” to “.%2$@”?"
+            "value" : "You sure say you want change the extension from “.%1$@” to “.%2$@”?"
           }
         },
         "pl" : {
@@ -32518,7 +32518,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You sure say you wan remove the extension “.%@”?"
+            "value" : "You sure say you want remove the extension “.%@”?"
           }
         },
         "pl" : {
@@ -32887,7 +32887,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ascending"
+            "value" : "Small to big"
           }
         },
         "pl" : {
@@ -33255,7 +33255,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aspect Ratio"
+            "value" : "Aspect ratio"
           }
         },
         "pl" : {
@@ -34548,7 +34548,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auto-crop uniform borders first"
+            "value" : "Auto-crop borders wey get one colour first"
           }
         },
         "pl" : {
@@ -35469,7 +35469,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Batch Convert"
+            "value" : "Batch convert"
           }
         },
         "pl" : {
@@ -35653,7 +35653,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Batch Convert…"
+            "value" : "Batch convert…"
           }
         },
         "pl" : {
@@ -35837,7 +35837,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Batch Convert…  (B)"
+            "value" : "Batch convert…  (B)"
           }
         },
         "pl" : {
@@ -36205,7 +36205,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Before you open-am the first time: double-click “Read Me First”. Apple never notarize Featherview yet, so macOS go block-am one time. Inside that file, you go see the one line wey you go paste for Terminal so e fit open, for any account."
+            "value" : "Before you open-am the first time, double-click “Read Me First”. Apple never notarize Featherview yet, so macOS go block-am one time. Inside that file na the one line wey you go paste for Terminal so e fit open, for any account."
           }
         },
         "pl" : {
@@ -38971,7 +38971,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "By Name"
+            "value" : "By name"
           }
         },
         "pl" : {
@@ -40265,7 +40265,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview no fit change the date wey them take %@"
+            "value" : "Featherview no fit change the date wey them take %@"
           }
         },
         "pl" : {
@@ -40634,7 +40634,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview no fit delete %@ from Photos."
+            "value" : "Featherview no fit troway %@ from Photos."
           }
         },
         "pl" : {
@@ -40818,7 +40818,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview no fit delete the preset %@"
+            "value" : "Featherview no fit troway the preset %@"
           }
         },
         "pl" : {
@@ -41003,7 +41003,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Photos no gree make Featherview delete these pictures."
+            "value" : "Photos no gree make Featherview troway these pictures."
           }
         },
         "pl" : {
@@ -41372,7 +41372,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview no fit move %@ go Trash"
+            "value" : "Featherview no fit troway %@ go Trash"
           }
         },
         "pl" : {
@@ -42528,7 +42528,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview no fit open the image wey dey for clipboard"
+            "value" : "Featherview no fit open the image wey dey for clipboard"
           }
         },
         "pl" : {
@@ -45665,7 +45665,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E de change only the converted files, no be the originals."
+            "value" : "E de change only the converted files, no be the originals."
           }
         },
         "pl" : {
@@ -45849,7 +45849,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check for Updates…"
+            "value" : "Check for updates…"
           }
         },
         "pl" : {
@@ -46401,7 +46401,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose Folder…"
+            "value" : "Choose folder…"
           }
         },
         "pl" : {
@@ -47139,7 +47139,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose the image wey you wan compare with %@"
+            "value" : "Choose the image wey you want compare with %@"
           }
         },
         "pl" : {
@@ -48061,7 +48061,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clear Menu"
+            "value" : "Clear menu"
           }
         },
         "pl" : {
@@ -48245,7 +48245,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Click-am make you copy the version, macOS version and Mac model"
+            "value" : "Click-am to copy the version, macOS version and Mac model"
           }
         },
         "pl" : {
@@ -50458,7 +50458,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compare With…"
+            "value" : "Compare with…"
           }
         },
         "pl" : {
@@ -51531,7 +51531,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convert ^[%lld Image](inflect: true)"
+            "value" : "Convert ^[%lld image](inflect: true)"
           }
         },
         "pl" : {
@@ -52192,7 +52192,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You wan copy %1$@ go %2$@?"
+            "value" : "You want copy %1$@ go %2$@?"
           }
         },
         "pl" : {
@@ -52632,13 +52632,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You wan copy %lld image go %@?"
+                  "value" : "You want copy %lld image go %@?"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You wan copy %lld images go %@?"
+                  "value" : "You want copy %lld images go %@?"
                 }
               }
             }
@@ -52976,7 +52976,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy All"
+            "value" : "Copy all"
           }
         },
         "pl" : {
@@ -53160,7 +53160,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy Log"
+            "value" : "Copy log"
           }
         },
         "pl" : {
@@ -53344,7 +53344,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy to Folder"
+            "value" : "Copy to folder"
           }
         },
         "pl" : {
@@ -53528,7 +53528,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy to Folder…"
+            "value" : "Copy to folder…"
           }
         },
         "pl" : {
@@ -53712,7 +53712,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy to Folder…  (F8)"
+            "value" : "Copy to folder…  (F8)"
           }
         },
         "pl" : {
@@ -57179,7 +57179,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview no fit rotate %@"
+            "value" : "Featherview no fit turn %@"
           }
         },
         "pl" : {
@@ -58468,7 +58468,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Customize Toolbar…"
+            "value" : "Customize toolbar…"
           }
         },
         "pl" : {
@@ -59204,7 +59204,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Date Modified"
+            "value" : "Date modified"
           }
         },
         "pl" : {
@@ -59388,7 +59388,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Date Taken"
+            "value" : "Date taken"
           }
         },
         "pl" : {
@@ -60864,7 +60864,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete"
+            "value" : "Troway-am"
           }
         },
         "pl" : {
@@ -61048,7 +61048,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Preset…"
+            "value" : "Troway preset…"
           }
         },
         "pl" : {
@@ -61232,7 +61232,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Profile"
+            "value" : "Troway profile"
           }
         },
         "pl" : {
@@ -61416,7 +61416,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You wan delete the preset %@?"
+            "value" : "You want troway the preset %@?"
           }
         },
         "pl" : {
@@ -62892,7 +62892,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You wan save the image wey dey for clipboard?"
+            "value" : "You want save the image wey dey for clipboard?"
           }
         },
         "pl" : {
@@ -63076,7 +63076,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Don't Save"
+            "value" : "Don't save"
           }
         },
         "pl" : {
@@ -63813,7 +63813,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E de download from iCloud…"
+            "value" : "E de download from iCloud…"
           }
         },
         "pl" : {
@@ -64366,7 +64366,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Every frame for animation and every page for document go turn separate file."
+            "value" : "Every frame for animation and every page for document go come out as separate file."
           }
         },
         "pl" : {
@@ -65105,7 +65105,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "End Slideshow"
+            "value" : "End slideshow"
           }
         },
         "pl" : {
@@ -65290,7 +65290,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "End Slideshow  (W)"
+            "value" : "End slideshow  (W)"
           }
         },
         "pl" : {
@@ -67138,7 +67138,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fast image viewer wey you fit control with keyboard"
+            "value" : "Fast image viewer wey you fit control with keyboard"
           }
         },
         "pl" : {
@@ -67691,7 +67691,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview Website"
+            "value" : "Featherview website"
           }
         },
         "pl" : {
@@ -67875,7 +67875,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview fit open-am instead of Preview. You fit add other image types for Settings › Browsing."
+            "value" : "Featherview fit open them instead of Preview. You fit add other image types for Settings › Browsing."
           }
         },
         "pl" : {
@@ -68244,7 +68244,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview na free. If you like-am, abeg help small with the $99 wey Apple de collect every year for notarization, so macOS no go warn you again when you open-am."
+            "value" : "Featherview na free. If you like-am, abeg help small with the $99 wey Apple de collect every year for notarization, so macOS no go warn you again when you open-am."
           }
         },
         "pl" : {
@@ -68428,7 +68428,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview just close by itself the last time."
+            "value" : "Featherview close by itself the last time."
           }
         },
         "pl" : {
@@ -68981,7 +68981,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The files wey never convert go stay as them be."
+            "value" : "The files wey never convert go stay as them be."
           }
         },
         "pl" : {
@@ -69165,7 +69165,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fill Screen"
+            "value" : "Fill screen"
           }
         },
         "pl" : {
@@ -69533,7 +69533,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fit to Screen"
+            "value" : "Fit to screen"
           }
         },
         "pl" : {
@@ -69902,7 +69902,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flip Horizontal"
+            "value" : "Flip horizontal"
           }
         },
         "pl" : {
@@ -70086,7 +70086,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flip Horizontal  (H)"
+            "value" : "Flip horizontal  (H)"
           }
         },
         "pl" : {
@@ -70270,7 +70270,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flip Vertical"
+            "value" : "Flip vertical"
           }
         },
         "pl" : {
@@ -70454,7 +70454,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flip Vertical  (V)"
+            "value" : "Flip vertical  (V)"
           }
         },
         "pl" : {
@@ -71560,7 +71560,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Float on Top"
+            "value" : "Float on top"
           }
         },
         "pl" : {
@@ -72306,7 +72306,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focal length %1$@ millimetres, %2$@ equivalent"
+            "value" : "Focal length %1$@ millimetres, same as %2$@"
           }
         },
         "pl" : {
@@ -73227,7 +73227,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Follow New Files"
+            "value" : "Follow new files"
           }
         },
         "pl" : {
@@ -73595,7 +73595,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For any other type, open one image of that type, then choose File › Always Open with Featherview."
+            "value" : "For any other type, open one image of that type, then choose File › Always open with Featherview."
           }
         },
         "pl" : {
@@ -74331,7 +74331,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Frames and Pages"
+            "value" : "Frames and pages"
           }
         },
         "pl" : {
@@ -74699,7 +74699,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Full Screen"
+            "value" : "Full screen"
           }
         },
         "pl" : {
@@ -76914,7 +76914,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Help Pay the Fee"
+            "value" : "Help pay the fee"
           }
         },
         "pl" : {
@@ -77098,7 +77098,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hide Status Bar"
+            "value" : "Hide status bar"
           }
         },
         "pl" : {
@@ -77282,7 +77282,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hide Toolbar"
+            "value" : "Hide toolbar"
           }
         },
         "pl" : {
@@ -77650,7 +77650,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hide toolbar and status bar when you de look image"
+            "value" : "Hide toolbar and status bar when you de look image"
           }
         },
         "pl" : {
@@ -77834,7 +77834,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Higher one go slow pass, but the files go small pass"
+            "value" : "Higher one go slow, but the files go small pass"
           }
         },
         "pl" : {
@@ -78019,7 +78019,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Highlights clipping"
+            "value" : "Bright parts wey don clip"
           }
         },
         "pl" : {
@@ -78204,7 +78204,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Highlights: %@ %% don clip"
+            "value" : "Bright parts: %@ %% don clip"
           }
         },
         "pl" : {
@@ -81349,7 +81349,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inside the Image"
+            "value" : "Inside the image"
           }
         },
         "pl" : {
@@ -82454,7 +82454,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All the settings wey e get go loss."
+            "value" : "All the settings wey e get go loss."
           }
         },
         "pl" : {
@@ -83374,7 +83374,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep Running"
+            "value" : "Keep running"
           }
         },
         "pl" : {
@@ -83558,7 +83558,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep Zoom"
+            "value" : "Keep zoom"
           }
         },
         "pl" : {
@@ -83742,7 +83742,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep Zoom  (⇧L)"
+            "value" : "Keep zoom  (⇧L)"
           }
         },
         "pl" : {
@@ -85769,7 +85769,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bigger Thumbnails  (+)"
+            "value" : "Bigger thumbnails  (+)"
           }
         },
         "pl" : {
@@ -87433,7 +87433,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lens specification"
+            "value" : "Lens details"
           }
         },
         "pl" : {
@@ -88171,7 +88171,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Load List…"
+            "value" : "Load list…"
           }
         },
         "pl" : {
@@ -88540,7 +88540,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Longest Side"
+            "value" : "Longest side"
           }
         },
         "pl" : {
@@ -89463,7 +89463,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lossless flip de work for JPEG, HEIC and TIFF only"
+            "value" : "Flip without spoiling the quality na only for JPEG, HEIC and TIFF"
           }
         },
         "pl" : {
@@ -89647,7 +89647,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lossless rotate de work for JPEG, HEIC and TIFF only"
+            "value" : "Turn without spoiling the quality na only for JPEG, HEIC and TIFF"
           }
         },
         "pl" : {
@@ -89832,7 +89832,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luminance"
+            "value" : "Brightness"
           }
         },
         "pl" : {
@@ -90017,7 +90017,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luminance histogram"
+            "value" : "Brightness histogram"
           }
         },
         "pl" : {
@@ -91124,7 +91124,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Media Types"
+            "value" : "Media types"
           }
         },
         "pl" : {
@@ -92788,7 +92788,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You wan move %1$@ go %2$@?"
+            "value" : "You want move %1$@ go %2$@?"
           }
         },
         "pl" : {
@@ -93228,13 +93228,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You wan move %lld image go %@?"
+                  "value" : "You want move %lld image go %@?"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You wan move %lld images go %@?"
+                  "value" : "You want move %lld images go %@?"
                 }
               }
             }
@@ -93755,7 +93755,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move Down"
+            "value" : "Move down"
           }
         },
         "pl" : {
@@ -93939,7 +93939,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move Up"
+            "value" : "Move up"
           }
         },
         "pl" : {
@@ -94123,7 +94123,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move the originals go Trash when the convert don finish"
+            "value" : "Troway the originals go Trash when the convert don finish"
           }
         },
         "pl" : {
@@ -94307,7 +94307,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to Folder"
+            "value" : "Move to folder"
           }
         },
         "pl" : {
@@ -94491,7 +94491,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to Folder…"
+            "value" : "Move to folder…"
           }
         },
         "pl" : {
@@ -94675,7 +94675,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to Folder…  (F7)"
+            "value" : "Move to folder…  (F7)"
           }
         },
         "pl" : {
@@ -94859,7 +94859,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to Trash"
+            "value" : "Troway-am"
           }
         },
         "pl" : {
@@ -95043,7 +95043,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to Trash  (⌘⌫ or ⌦)"
+            "value" : "Troway-am  (⌘⌫ or ⌦)"
           }
         },
         "pl" : {
@@ -95227,7 +95227,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to Trash (⌘⌫)"
+            "value" : "Troway-am (⌘⌫)"
           }
         },
         "pl" : {
@@ -95411,7 +95411,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Make sidecar files (.xmp, .aae, .thm) follow their image when you move, copy or trash-am"
+            "value" : "Make the small side files (.xmp, .aae, .thm) follow their image when you move, copy or troway-am"
           }
         },
         "pl" : {
@@ -95966,7 +95966,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "My Albums"
+            "value" : "My albums"
           }
         },
         "pl" : {
@@ -96519,7 +96519,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Negative values de cut enter the image"
+            "value" : "Minus numbers de cut inside the image"
           }
         },
         "pl" : {
@@ -96703,7 +96703,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Negative values de leave gap"
+            "value" : "Minus numbers de leave space"
           }
         },
         "pl" : {
@@ -96887,7 +96887,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New Batch"
+            "value" : "New batch"
           }
         },
         "pl" : {
@@ -97071,7 +97071,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New from Clipboard"
+            "value" : "New from clipboard"
           }
         },
         "pl" : {
@@ -97808,7 +97808,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Next Frame  (⌥→)"
+            "value" : "Next frame  (⌥→)"
           }
         },
         "pl" : {
@@ -97992,7 +97992,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Next Page"
+            "value" : "Next page"
           }
         },
         "pl" : {
@@ -98176,7 +98176,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Next Page  (⌥→)"
+            "value" : "Next page  (⌥→)"
           }
         },
         "pl" : {
@@ -99097,7 +99097,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Recent Files Dey"
+            "value" : "No recent files dey"
           }
         },
         "pl" : {
@@ -101310,7 +101310,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not Now"
+            "value" : "Not now"
           }
         },
         "pl" : {
@@ -102048,7 +102048,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On a Strip Above"
+            "value" : "For one strip on top"
           }
         },
         "pl" : {
@@ -102232,7 +102232,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On a Strip Below"
+            "value" : "For one strip under"
           }
         },
         "pl" : {
@@ -102416,7 +102416,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na only page 1 of %@ Featherview fit flip without losing quality"
+            "value" : "Na only page 1 of %@ Featherview fit flip without losing quality"
           }
         },
         "pl" : {
@@ -102600,7 +102600,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na only page 1 of %@ Featherview fit rotate without losing quality"
+            "value" : "Na only page 1 of %@ Featherview fit turn without losing quality"
           }
         },
         "pl" : {
@@ -103152,7 +103152,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You wan open JPEG images with Featherview?"
+            "value" : "You want open JPEG images with Featherview?"
           }
         },
         "pl" : {
@@ -103336,7 +103336,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Recent"
+            "value" : "Open recent"
           }
         },
         "pl" : {
@@ -103704,7 +103704,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open With"
+            "value" : "Open with"
           }
         },
         "pl" : {
@@ -104441,7 +104441,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open in Maps"
+            "value" : "Open for Maps"
           }
         },
         "pl" : {
@@ -108862,7 +108862,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause Animation  (G)"
+            "value" : "Pause animation  (G)"
           }
         },
         "pl" : {
@@ -109047,7 +109047,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause Slideshow"
+            "value" : "Pause slideshow"
           }
         },
         "pl" : {
@@ -109232,7 +109232,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause Slideshow  (Space)"
+            "value" : "Pause slideshow  (Space)"
           }
         },
         "pl" : {
@@ -110713,7 +110713,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Place at:"
+            "value" : "Put-am for:"
           }
         },
         "pl" : {
@@ -111643,7 +111643,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play Animation  (G)"
+            "value" : "Play animation  (G)"
           }
         },
         "pl" : {
@@ -111828,7 +111828,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play in Window  (⇧A)"
+            "value" : "Play in window  (⇧A)"
           }
         },
         "pl" : {
@@ -113485,7 +113485,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Previous Frame  (⌥←)"
+            "value" : "Previous frame  (⌥←)"
           }
         },
         "pl" : {
@@ -113669,7 +113669,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Previous Page"
+            "value" : "Previous page"
           }
         },
         "pl" : {
@@ -113853,7 +113853,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Previous Page  (⌥←)"
+            "value" : "Previous page  (⌥←)"
           }
         },
         "pl" : {
@@ -115509,7 +115509,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You wan quit while the batch still de run?"
+            "value" : "You want quit while the batch still de run?"
           }
         },
         "pl" : {
@@ -115878,7 +115878,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Random Image"
+            "value" : "Random image"
           }
         },
         "pl" : {
@@ -116800,7 +116800,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recreate subfolders"
+            "value" : "Make the subfolders again"
           }
         },
         "pl" : {
@@ -119010,7 +119010,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Replace files wey dey already (them go move go Trash)"
+            "value" : "Replace files wey dey there already (them go move go Trash)"
           }
         },
         "pl" : {
@@ -119194,7 +119194,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You wan replace the preset %@?"
+            "value" : "You want replace the preset %@?"
           }
         },
         "pl" : {
@@ -119378,7 +119378,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Report a Bug…"
+            "value" : "Report a bug…"
           }
         },
         "pl" : {
@@ -119562,7 +119562,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Report a Problem"
+            "value" : "Report a problem"
           }
         },
         "pl" : {
@@ -120484,7 +120484,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continue Slideshow"
+            "value" : "Continue slideshow"
           }
         },
         "pl" : {
@@ -120669,7 +120669,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continue Slideshow  (Space)"
+            "value" : "Continue slideshow  (Space)"
           }
         },
         "pl" : {
@@ -121222,7 +121222,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate Left"
+            "value" : "Turn left"
           }
         },
         "pl" : {
@@ -121406,7 +121406,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate Left  (L)"
+            "value" : "Turn left  (L)"
           }
         },
         "pl" : {
@@ -121590,7 +121590,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate Right"
+            "value" : "Turn right"
           }
         },
         "pl" : {
@@ -121774,7 +121774,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate Right  (R)"
+            "value" : "Turn right  (R)"
           }
         },
         "pl" : {
@@ -121958,7 +121958,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate and Flip"
+            "value" : "Turn and flip"
           }
         },
         "pl" : {
@@ -122143,7 +122143,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate left"
+            "value" : "Turn left"
           }
         },
         "pl" : {
@@ -122327,7 +122327,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate left (L)"
+            "value" : "Turn left (L)"
           }
         },
         "pl" : {
@@ -122512,7 +122512,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate right"
+            "value" : "Turn right"
           }
         },
         "pl" : {
@@ -122696,7 +122696,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate right (R)"
+            "value" : "Turn right (R)"
           }
         },
         "pl" : {
@@ -122880,7 +122880,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rotate:"
+            "value" : "Turn:"
           }
         },
         "pl" : {
@@ -124538,7 +124538,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save List…"
+            "value" : "Save list…"
           }
         },
         "pl" : {
@@ -124722,7 +124722,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save Preset"
+            "value" : "Save preset"
           }
         },
         "pl" : {
@@ -124906,7 +124906,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save Preset…"
+            "value" : "Save preset…"
           }
         },
         "pl" : {
@@ -125090,7 +125090,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save as Profile…"
+            "value" : "Save as profile…"
           }
         },
         "pl" : {
@@ -125828,7 +125828,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search"
+            "value" : "Find"
           }
         },
         "pl" : {
@@ -126196,7 +126196,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select All"
+            "value" : "Select all"
           }
         },
         "pl" : {
@@ -126749,7 +126749,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set as Desktop Picture"
+            "value" : "Set as desktop picture"
           }
         },
         "pl" : {
@@ -128225,7 +128225,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share-Am"
+            "value" : "Share-am"
           }
         },
         "pl" : {
@@ -129331,7 +129331,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shortest Side"
+            "value" : "Shortest side"
           }
         },
         "pl" : {
@@ -129701,7 +129701,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Difference  (D)"
+            "value" : "Show difference  (D)"
           }
         },
         "pl" : {
@@ -129886,7 +129886,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Each Image For"
+            "value" : "Show each image for"
           }
         },
         "pl" : {
@@ -130070,7 +130070,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Image"
+            "value" : "Show image"
           }
         },
         "pl" : {
@@ -130254,7 +130254,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Image  (T)"
+            "value" : "Show image  (T)"
           }
         },
         "pl" : {
@@ -130438,7 +130438,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Info  (I)"
+            "value" : "Show info  (I)"
           }
         },
         "pl" : {
@@ -130622,7 +130622,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Status Bar"
+            "value" : "Show status bar"
           }
         },
         "pl" : {
@@ -130806,7 +130806,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Thumbnails  (T)"
+            "value" : "Show thumbnails  (T)"
           }
         },
         "pl" : {
@@ -130990,7 +130990,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Toolbar"
+            "value" : "Show toolbar"
           }
         },
         "pl" : {
@@ -132280,7 +132280,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show the next image after you move one or send-am go Trash"
+            "value" : "Show the next image after you move one or troway-am"
           }
         },
         "pl" : {
@@ -133757,7 +133757,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slideshow Options"
+            "value" : "Slideshow options"
           }
         },
         "pl" : {
@@ -133941,7 +133941,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Smaller Thumbnails  (−)"
+            "value" : "Smaller thumbnails  (−)"
           }
         },
         "pl" : {
@@ -134494,7 +134494,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sort By"
+            "value" : "Sort by"
           }
         },
         "pl" : {
@@ -134678,7 +134678,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Source Code"
+            "value" : "Source code"
           }
         },
         "pl" : {
@@ -135048,7 +135048,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Slideshow  (W)"
+            "value" : "Start slideshow  (W)"
           }
         },
         "pl" : {
@@ -135786,7 +135786,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop Comparing"
+            "value" : "Stop comparing"
           }
         },
         "pl" : {
@@ -135971,7 +135971,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop Comparing (Esc)"
+            "value" : "Stop comparing (Esc)"
           }
         },
         "pl" : {
@@ -136156,7 +136156,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop Playing  (⇧A)"
+            "value" : "Stop playing  (⇧A)"
           }
         },
         "pl" : {
@@ -136340,7 +136340,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stretch to Fill Screen"
+            "value" : "Stretch to fill screen"
           }
         },
         "pl" : {
@@ -136524,7 +136524,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supported Formats"
+            "value" : "Formats wey e support"
           }
         },
         "pl" : {
@@ -136709,7 +136709,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Swap Images"
+            "value" : "Swap images"
           }
         },
         "pl" : {
@@ -136894,7 +136894,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Swap Images  (X)"
+            "value" : "Swap images  (X)"
           }
         },
         "pl" : {
@@ -137079,7 +137079,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Swap Images (X)"
+            "value" : "Swap images (X)"
           }
         },
         "pl" : {
@@ -137632,7 +137632,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Target file size:"
+            "value" : "File size wey you want:"
           }
         },
         "pl" : {
@@ -138552,7 +138552,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The counter de count only the files wey Featherview convert."
+            "value" : "The counter de count only the files wey Featherview convert."
           }
         },
         "pl" : {
@@ -141871,7 +141871,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Total Size"
+            "value" : "Total size"
           }
         },
         "pl" : {
@@ -142609,7 +142609,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Name"
+            "value" : "No name"
           }
         },
         "pl" : {
@@ -143345,7 +143345,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use the Viewer Folder"
+            "value" : "Use the viewer folder"
           }
         },
         "pl" : {
@@ -144266,7 +144266,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E de wait"
+            "value" : "E de wait"
           }
         },
         "pl" : {
@@ -145558,7 +145558,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Width and Height"
+            "value" : "Width and height"
           }
         },
         "pl" : {
@@ -145742,7 +145742,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Width for Each Side"
+            "value" : "Width for each side"
           }
         },
         "pl" : {
@@ -146294,7 +146294,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E de work"
+            "value" : "E de work"
           }
         },
         "pl" : {
@@ -147214,7 +147214,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom In"
+            "value" : "Zoom in"
           }
         },
         "pl" : {
@@ -147398,7 +147398,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom In  (+)"
+            "value" : "Zoom in  (+)"
           }
         },
         "pl" : {
@@ -147582,7 +147582,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom Out"
+            "value" : "Zoom out"
           }
         },
         "pl" : {
@@ -147766,7 +147766,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom Out  (−)"
+            "value" : "Zoom out  (−)"
           }
         },
         "pl" : {
@@ -147951,7 +147951,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom and Pan Together"
+            "value" : "Zoom and pan together"
           }
         },
         "pl" : {
@@ -148687,7 +148687,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom to Fit"
+            "value" : "Zoom to fit"
           }
         },
         "pl" : {
@@ -148871,7 +148871,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom to Fit  (0)"
+            "value" : "Zoom to fit  (0)"
           }
         },
         "pl" : {
@@ -149055,7 +149055,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom to Height"
+            "value" : "Zoom to height"
           }
         },
         "pl" : {
@@ -149239,7 +149239,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom to Height  (3)"
+            "value" : "Zoom to height  (3)"
           }
         },
         "pl" : {
@@ -149423,7 +149423,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom to Width"
+            "value" : "Zoom to width"
           }
         },
         "pl" : {
@@ -149607,7 +149607,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoom to Width  (2)"
+            "value" : "Zoom to width  (2)"
           }
         },
         "pl" : {
@@ -153038,7 +153038,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "de cancel"
+            "value" : "de cancel"
           }
         },
         "pl" : {
@@ -153408,7 +153408,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "collapsed"
+            "value" : "e close"
           }
         },
         "pl" : {
@@ -153593,7 +153593,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "collapsed, %@"
+            "value" : "e close, %@"
           }
         },
         "pl" : {
@@ -154332,7 +154332,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "date taken"
+            "value" : "date wey them snap-am"
           }
         },
         "pl" : {
@@ -155085,7 +155085,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "expanded"
+            "value" : "e open"
           }
         },
         "pl" : {
@@ -157515,7 +157515,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "only page 1 of %lld"
+            "value" : "page 1 of %lld"
           }
         },
         "pl" : {
@@ -157884,7 +157884,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "rotate and flip"
+            "value" : "turn and flip"
           }
         },
         "pl" : {
@@ -159176,7 +159176,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "e go use the one wey you highlight"
+            "value" : "e go use the one wey you highlight"
           }
         },
         "pl" : {
@@ -159545,7 +159545,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "{folder} for the path na the name of the folder wey each image dey."
+            "value" : "{folder} for the path na the name of the folder wey each image dey."
           }
         },
         "pl" : {
@@ -160288,7 +160288,7 @@
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” don already dey. Make you choose another name."
+            "value" : "“%@” don dey already. Abeg choose another name."
           }
         },
         "pl" : {
