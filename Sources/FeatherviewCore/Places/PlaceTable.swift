@@ -129,7 +129,8 @@ public struct PlaceTable: Sendable {
     /// has names in it, else as the data gives them.
     public func localized(to language: String?) -> PlaceTable {
         var table = self
-        let translation = language.flatMap { translations[$0] } ?? Translation()
+        // Pidgin has no place names of its own; its readers read English ones.
+        let translation = language.flatMap { translations[$0 == "pcm" ? "en" : $0] } ?? Translation()
         table.names = Dictionary(translation.names.map { (Int($0.0), $0.1) }, uniquingKeysWith: { a, _ in a })
         table.admin1Names = Dictionary(translation.admin1.map { ($0.0, $0.1) }, uniquingKeysWith: { a, _ in a })
         return table

@@ -32,7 +32,7 @@ struct StringCatalog: Decodable {
     /// The app's languages (spec order), "en" first; Info.plist's CFBundleLocalizations.
     static let languages = [
         "en", "zh-Hans", "zh-Hant", "hi", "es", "ar", "fr", "pt-BR", "ru", "id", "de", "ja", "tr", "vi", "ko",
-        "it", "th", "pl", "uk", "ms", "nl", "ro", "el", "hu", "sv", "cs", "ca", "he", "da", "fi",
+        "it", "th", "pl", "uk", "ms", "nl", "ro", "el", "hu", "sv", "cs", "ca", "he", "da", "fi", "pcm",
     ]
 
     static let shippedURL = Fixtures.repo.appending(path: "Resources/Localizable.xcstrings")

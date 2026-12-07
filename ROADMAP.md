@@ -7,7 +7,7 @@ Where Featherview is going. Ideas and wishes are welcome in
 
 0.14 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
 conversion, the extra formats with Finder previews, the info panel with histogram and place names,
-30 languages and automatic updates. New in 0.14:
+31 languages and automatic updates. New in 0.14:
 
 - Photoshop PSB: Finder thumbnails and Quick Look (Space) previews for large Photoshop files, which
   macOS's own thumbnailer never draws; if macOS already tried a PSB before, its thumbnails appear

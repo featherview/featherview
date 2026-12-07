@@ -72,7 +72,7 @@ I may decline a company and refund the payment.
   ([watch it](https://featherview.mynetx.net/#huge))
 - **Lossless turning** of JPEG, HEIC and TIFF
 - **Follow New Files:** shows each photo as it arrives, for tethered shooting
-- **30 languages**, right to left in Arabic and Hebrew
+- **31 languages**, Pidgin (West Africa) among them; right to left in Arabic and Hebrew
 
 ### Batch convert
 

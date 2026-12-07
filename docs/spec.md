@@ -974,11 +974,15 @@ can set it per app (no setting of our own).
 English (source), Chinese Simplified, Chinese Traditional, Hindi, Spanish, Arabic, French,
 Portuguese (Brazil), Russian, Indonesian, German, Japanese, Turkish, Vietnamese, Korean, Italian,
 Thai, Polish, Ukrainian, Malay, Dutch, Romanian, Greek, Hungarian, Swedish, Czech, Catalan,
-Hebrew, Danish, Finnish.
+Hebrew, Danish, Finnish, Pidgin (West Africa).
 
 "Offers" means a macOS system language (checked against Finder's localizations on macOS 27):
 of the Indian languages only Hindi qualifies; Bengali, Urdu, Marathi, Telugu, Tamil, Gujarati,
 Kannada and Malayalam are iOS-only.
+
+Pidgin (West Africa) (`pcm`) is the one exception: macOS has no system localization for it, so
+Featherview speaks Pidgin inside an English macOS (Apple's names stay English), in the style of
+`docs/pidgin-style.md`. System Settings lists it under macOS's own name, Nigerian Pidgin.
 
 - One String Catalog (`Localizable.xcstrings`); every user-facing string goes through it,
   including error messages and the batch log.

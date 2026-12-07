@@ -112,6 +112,12 @@
             "value": "Amiga IFF-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amiga IFF image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -289,6 +295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "BPG-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BPG image"
           }
         },
         "pl": {
@@ -470,6 +482,12 @@
             "value": "DCX-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DCX image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -647,6 +665,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "FITS-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FITS image"
           }
         },
         "pl": {
@@ -828,6 +852,12 @@
             "value": "GIMP-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIMP image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -1005,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
           }
         },
         "pl": {
@@ -1186,6 +1222,12 @@
             "value": "JPEG XR-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG XR image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -1363,6 +1405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "JPEG-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG image"
           }
         },
         "pl": {
@@ -1544,6 +1592,12 @@
             "value": "Kodak Photo CD-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodak Photo CD image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -1723,6 +1777,12 @@
             "value": "Krita-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krita image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -1900,6 +1960,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "MacPaint-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacPaint image"
           }
         },
         "pl": {
@@ -2087,6 +2153,12 @@
             "value": "Featherview voegt geconverteerde afbeeldingen toe aan je Foto's-bibliotheek."
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Featherview de add the pictures wey e convert to your Photos library."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -2272,6 +2344,12 @@
             "value": "Featherview toont en converteert afbeeldingen uit je Foto's-bibliotheek."
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Featherview de show pictures from your Photos library and e fit convert-am."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -2449,6 +2527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OpenRaster-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRaster image"
           }
         },
         "pl": {
@@ -2630,6 +2714,12 @@
             "value": "PAM-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PAM image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -2807,6 +2897,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "PCX-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PCX image"
           }
         },
         "pl": {
@@ -2988,6 +3084,12 @@
             "value": "PDF-document"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF document"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -3165,6 +3267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "PNG-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PNG image"
           }
         },
         "pl": {
@@ -3346,6 +3454,12 @@
             "value": "Paint.NET-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paint.NET image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -3523,6 +3637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "PaintShop Pro-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PaintShop Pro image"
           }
         },
         "pl": {
@@ -3704,6 +3824,12 @@
             "value": "Procreate-kunstwerk"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procreate artwork"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -3881,6 +4007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "QOI-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QOI image"
           }
         },
         "pl": {
@@ -4062,6 +4194,12 @@
             "value": "SVG-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SVG image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -4239,6 +4377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sun Raster-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun Raster image"
           }
         },
         "pl": {
@@ -4420,6 +4564,12 @@
             "value": "WBMP-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WBMP image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -4597,6 +4747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geanimeerde Windows-cursor"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows animated cursor"
           }
         },
         "pl": {
@@ -4778,6 +4934,12 @@
             "value": "X Window Dump-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X Window Dump image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -4955,6 +5117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "XBM-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XBM image"
           }
         },
         "pl": {
@@ -5136,6 +5304,12 @@
             "value": "XPM-afbeelding"
           }
         },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XPM image"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -5313,6 +5487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "farbfeld-afbeelding"
+          }
+        },
+        "pcm": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "farbfeld image"
           }
         },
         "pl": {

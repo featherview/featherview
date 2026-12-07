@@ -383,6 +383,7 @@
 		<string>he</string>
 		<string>da</string>
 		<string>fi</string>
+		<string>pcm</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>Featherview</string>

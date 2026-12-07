@@ -69,6 +69,13 @@ enum PlaceFixtures {
         #expect(decoded.nearest(latitude: 49.45, longitude: 11.08, within: 25)?.0.admin1 == "Bavaria")
     }
 
+    @Test func pidginReadsEnglishNames() throws {
+        var cologne = PlaceRecord(name: "Köln", admin1: "North Rhine-Westphalia", country: "DE", latitude: 50.933, longitude: 6.95)
+        cologne.names = ["en": "Cologne"]
+        let decoded = try PlaceTable(data: PlaceTable(places: [cologne], regions: []).encoded())
+        #expect(decoded.localized(to: "pcm").nearest(latitude: 50.93, longitude: 6.95, within: 25)?.0.name == "Cologne")
+    }
+
     @Test func nothingWithinRadius() {
         #expect(table.nearest(latitude: -40, longitude: 60, within: 25) == nil)
     }
