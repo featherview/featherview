@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.1 – 2026-12-09
+
+- Fixed: a damaged JPEG XR file could crash Featherview, also in Finder thumbnails and Quick Look previews (advisory GHSA-q62j-h5pj-6328: https://github.com/mircomir/jxrlib/security/advisories/GHSA-q62j-h5pj-6328).
+- iPhone photos open about twice as fast, and HDR iPhone photos about four times as fast.
+- Raw files from Fujifilm, Sony, Panasonic, Olympus, Leica and Hasselblad open faster and use a third of the memory.
+- TIFFs from old scanners now open.
+- Featherview now speaks Pidgin, its 31st language.
+- Translations corrected in all languages, including Apple's own terms for Trash, Rotate, Rating and Zoom to Fit.
+- Plus smaller fixes, among them All Metadata keeping a group's header in view and showing unusual exposure times as seconds.
+- Still not notarized: Apple charges $99 a year for that. Even $5 once helps: github.com/sponsors/mynetx. Then the first-open step and the Photos question after each update go away.
+
 ## 0.14.0 – 2026-11-23
 
 - Photoshop PSB files now get Finder thumbnails and Quick Look (Space) previews, which macOS never draws on its own.
