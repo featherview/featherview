@@ -20,7 +20,7 @@ let package = Package(
         // libwebp (BSD), compiled from Google's C sources by SwiftPM; only WebPEncoder uses it.
         .package(url: "https://github.com/SDWebImage/libwebp-Xcode.git", exact: "1.6.0"),
         // Sparkle (MIT): automatic updates (spec "Updates"). Its package ships a prebuilt framework, which the maintainer allowed.
-        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.10.0"),
+        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.11.1"),
     ],
     targets: [
         // Everything testable without a window: scanning, decoding, caching, metadata, rotation, batch.
@@ -28,7 +28,7 @@ let package = Package(
         // JPEG XL writing (libjxl). Only the app links it, so the Finder and Quick Look extensions stay without libjxl:
         // every public and async symbol of FeatherviewCore survives dead-stripping. The app hands it to ImageEncoder.jxlEncoder.
         .target(name: "FeatherviewJXL", dependencies: ["FeatherviewCore", "CJPEGXL"]),
-        // jxrlib (BSD-2-Clause, Microsoft), vendored from github.com/mircomir/jxrlib 1.4.7 (0e9a584), without its
+        // jxrlib (BSD-2-Clause, Microsoft), vendored from github.com/mircomir/jxrlib 1.5.0 (2eacf72), without its
         // unmaintained x86 files, plus our fixes for damaged files, each marked `featherview patch:` and offered upstream;
         // only JPEGXRDecoder uses it. The encoder sources are there because the glue links them.
         .target(name: "CJPEGXR", exclude: ["jxrlib/LICENSE"],
@@ -39,7 +39,7 @@ let package = Package(
                     .headerSearchPath("jxrlib/jxrgluelib"),
                     .unsafeFlags(["-w", "-O2"]),  // third-party code: no warnings; optimised in debug too, for the tests
                 ]),
-        // libjxl 0.12.0 (BSD-3-Clause + patent grant) with highway (Apache-2.0 or BSD-3-Clause), brotli (MIT) and
+        // libjxl 0.13.0 (BSD-3-Clause + patent grant) with highway (Apache-2.0 or BSD-3-Clause), brotli (MIT) and
         // skcms (BSD-3-Clause), vendored from github.com/libjxl/libjxl at v0.12.0 (a7a9c787; highway 457c8917,
         // brotli 028fb5a2, skcms 96d9171c), only what the encoder needs; only JXLEncoder uses it. Our own files
         // are the four headers CMake would generate (include/jxl/{jxl,jxl_cms,jxl_threads}_export.h, version.h).

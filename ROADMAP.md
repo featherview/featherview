@@ -5,9 +5,9 @@ Where Featherview is going. Ideas and wishes are welcome in
 
 ## Now: beta, on the way to 1.0
 
-0.15 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
+0.14.1 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
 conversion, the extra formats with Finder previews, the info panel with histogram and place names,
-31 languages and automatic updates. New in 0.15:
+31 languages and automatic updates. New in 0.14.1:
 
 - Sturdier JPEG XR: a damaged file could crash the app, also in Finder thumbnails and Quick Look
   previews; now it fails to open with a short message
@@ -20,8 +20,8 @@ Next:
 
 - Fix what beta testers find. Please tell us in
   [Beta feedback](https://github.com/featherview/featherview/discussions/categories/beta-feedback).
-- Signed and notarized releases, so the first launch needs no extra step, once
-  [sponsorships](https://github.com/sponsors/mynetx) cover Apple's $99/year developer membership.
+- Signed and notarized releases, so the first launch needs no extra step. The first year of Apple's
+  $99/year developer membership is sponsored; the account is being set up.
 
 ## Planned
 
@@ -29,7 +29,7 @@ Next:
   simplify pass over the older code (done), checks for stability, memory and speed on more real-world
   files, and translations checked by a second AI (corrections from native speakers are welcome in
   [Discussions](https://github.com/featherview/featherview/discussions)). A notarized download follows
-  once sponsors cover Apple's fee; 1.0 doesn't wait for it.
+  once the developer account is set up.
 - **After 1.0: your requests.** Missing something? Ask in
   [Discussions](https://github.com/featherview/featherview/discussions); the most-wanted ideas go here.
   First candidate: [select and copy text in pictures](https://github.com/featherview/featherview/discussions/7),

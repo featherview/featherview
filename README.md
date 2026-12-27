@@ -152,14 +152,14 @@ Disk image: `scripts/dmg.sh` writes `build/Featherview-<version>.dmg`.
 
 - [libwebp](https://chromium.googlesource.com/webm/libwebp) 1.6.0 (BSD-3-Clause), for writing WebP,
   built from source through [libwebp-Xcode](https://github.com/SDWebImage/libwebp-Xcode).
-- [jxrlib](https://github.com/mircomir/jxrlib) 1.4.8 (BSD-2-Clause, Microsoft), for reading JPEG XR,
+- [jxrlib](https://github.com/mircomir/jxrlib) 1.5.0 (BSD-2-Clause, Microsoft), for reading JPEG XR,
   vendored in `Sources/CJPEGXR` and built from source by SwiftPM. Thanks to Mirco Miranda, whose
   maintained fork carries years of fixes for damaged files.
-- [libjxl](https://github.com/libjxl/libjxl) 0.12.0 (BSD-3-Clause), with
+- [libjxl](https://github.com/libjxl/libjxl) 0.13.0 (BSD-3-Clause), with
   [highway](https://github.com/google/highway) (Apache-2.0 or BSD-3-Clause),
   [brotli](https://github.com/google/brotli) (MIT) and [skcms](https://skia.googlesource.com/skcms)
   (BSD-3-Clause), for writing JPEG XL, vendored in `Sources/CJPEGXL` and built from source by SwiftPM.
-- [Sparkle](https://sparkle-project.org) 2.10.0 (MIT), for automatic updates, from its Swift package
+- [Sparkle](https://sparkle-project.org) 2.11.1 (MIT), for automatic updates, from its Swift package
   (a prebuilt framework).
 - Place names from [GeoNames](https://www.geonames.org) (CC BY 4.0) and sea, desert and mountain
   outlines from [Natural Earth](https://www.naturalearthdata.com) (public domain), simplified, for the
