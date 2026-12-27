@@ -14,7 +14,9 @@ extension ViewerModel {
         panel.canChooseDirectories = true
         panel.directoryURL = folder
         panel.prompt = String(localized: "Allow")
-        panel.message = String(localized: "Allow Featherview to use this folder, to browse and change its pictures. Allow a folder above it to include all folders inside.")
+        // Above the buttons: a line at the panel's top is easily missed.
+        panel.accessoryView = Self.folderQuestion(folder.lastPathComponent)
+        panel.isAccessoryViewDisclosed = true
         guard panel.runModal() == .OK, let allowed = panel.url else { return true }
         FolderAccess.remember(allowed)
         // Another folder than this picture's: kept for later, this one stays closed.
@@ -25,5 +27,20 @@ extension ViewerModel {
             if list.current == url { action() }
         }
         return true
+    }
+
+    private static func folderQuestion(_ name: String) -> NSView {
+        let title = NSTextField(labelWithString: String(localized: "Allow Featherview to use the folder “\(name)”?"))
+        title.font = .boldSystemFont(ofSize: NSFont.systemFontSize)
+        title.lineBreakMode = .byTruncatingMiddle
+        let detail = NSTextField(wrappingLabelWithString: String(localized: "macOS needs your permission before Featherview can browse and change its pictures. Allow a folder above it to include all folders inside."))
+        detail.isSelectable = false
+        let stack = NSStackView(views: [title, detail])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 4
+        stack.edgeInsets = NSEdgeInsets(top: 12, left: 20, bottom: 12, right: 20)
+        stack.widthAnchor.constraint(equalToConstant: 460).isActive = true
+        return stack
     }
 }
