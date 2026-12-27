@@ -63,7 +63,6 @@ Int initPostProc(struct tagPostProcInfo * strPostProcInfo[MAX_CHANNELS][2], size
                 if((((mbWidth + 2) >> 16) * sizeof(struct tagPostProcInfo)) & 0xffff0000)
                     return ICERR_ERROR;
             strPostProcInfo[j][i] = (struct tagPostProcInfo *)malloc_lim((mbWidth + 2) * sizeof(struct tagPostProcInfo));
-            assert(strPostProcInfo[j][i] != NULL);
             if(strPostProcInfo[j][i] == NULL){
                 return ICERR_ERROR;
             }
@@ -92,6 +91,10 @@ Void termPostProc(struct tagPostProcInfo * strPostProcInfo[MAX_CHANNELS][2], siz
     for(j = 0; j < iNumChannels; j ++){
         for(i = 0; i < 2; i ++){
             if(strPostProcInfo[j][i] != NULL){
+                // initPostProc() allocated mbWidth+2 elements and advanced the
+                // stored pointer by one, so that p[-1] and p[mbWidth] are valid
+                // sentinel slots and the post-processors need no boundary
+                // checks; free() requires the original block start.
                 free(strPostProcInfo[j][i] - 1);
             }
         }
