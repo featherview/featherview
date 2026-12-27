@@ -11,6 +11,21 @@ public enum FolderAccess {
         isSandboxed && folder.isFileURL && access(folder.path, R_OK | W_OK) != 0 && errno == EPERM
     }
 
+    /// True when macOS refuses to list `folder`, in or out of the sandbox: "Don't Allow" was chosen in its prompt for
+    /// Desktop, Documents, Downloads or a disk. Choosing the folder in an open panel allows it again.
+    public static func isRefused(_ folder: URL) -> Bool {
+        guard folder.isFileURL else { return false }
+        guard let listing = opendir(folder.path) else { return errno == EPERM }
+        closedir(listing)
+        return false
+    }
+
+    /// The part of a batch output path that has to be allowed: up to the first folder named by a placeholder.
+    public static func fixedPart(ofOutput path: String) -> URL {
+        let parts = (path as NSString).expandingTildeInPath.split(separator: "/").prefix { !$0.contains("{") }
+        return URL(filePath: "/" + parts.joined(separator: "/"), directoryHint: .isDirectory)
+    }
+
     /// Reopens the allowed folders, once per run; later calls return at once.
     public static func restore() { _ = restored }
 

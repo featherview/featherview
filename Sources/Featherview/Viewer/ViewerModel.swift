@@ -1214,6 +1214,8 @@ final class ViewerModel {
     func showDestinations(_ operation: FileOperation) {
         // A library picture is copied (F8), never moved out of Photos.
         guard !operationTargets.isEmpty, operation == .copy || !isLibrary else { return }
+        // A move takes the file out of its folder; a copy only reads it.
+        if operation == .move, asksForFolder(then: { [weak self] in self?.showDestinations(operation) }) { return }
         slots = DestinationSlots(defaults: .standard)  // Settings or another window may have changed them
         destinationPanel = operation
     }
@@ -1226,6 +1228,7 @@ final class ViewerModel {
         slots = DestinationSlots.update(in: .standard) { $0.lastUsed = slot }
         guard let folder = slots[slot] else { return }
         destinationPanel = nil
+        if FolderAccess.isNeeded(for: folder), !Self.allowsFolder(folder) { return }
         if AppSettings.askBeforeMoveCopy.value(), !confirm(operation, urls, folder) { return }
         let withSidecars = AppSettings.moveSidecars.value()
         let previous = rotateTask
@@ -1918,6 +1921,7 @@ final class ViewerModel {
 
     /// W (full screen) and ⇧A (in the window): plays the list from the current image; in the grid, from its focused cell.
     func startSlideshow(fullScreen: Bool) {
+        if slideshow == nil, asksForFolder(then: { [weak self] in self?.startSlideshow(fullScreen: fullScreen) }) { return }
         if isGrid { viewFromGrid(gridFocus) }
         leaveCompare()
         guard slideshow == nil, Slideshow.mayStart(hasCurrent: list.current != nil, isOpening: isOpening),

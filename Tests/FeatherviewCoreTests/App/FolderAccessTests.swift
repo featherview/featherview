@@ -23,4 +23,17 @@ struct FolderAccessTests {
     @Test func outsideTheSandboxNothingIsNeeded() {
         #expect(!FolderAccess.isNeeded(for: URL(fileURLWithPath: "/private/var/root")))
     }
+
+    @Test func onlyAFolderMacOSRefusesAsks() {
+        #expect(!FolderAccess.isRefused(FileManager.default.temporaryDirectory))
+        #expect(!FolderAccess.isRefused(URL(fileURLWithPath: "/does/not/exist")))
+        #expect(!FolderAccess.isRefused(URL(fileURLWithPath: "/private/var/root")))  // another user's, not a refusal
+    }
+
+    @Test func theOutputFolderIsAskedForUpToItsPlaceholder() {
+        #expect(FolderAccess.fixedPart(ofOutput: "/a/b").path == "/a/b")
+        #expect(FolderAccess.fixedPart(ofOutput: "/a/b/{folder}/c").path == "/a/b")
+        #expect(FolderAccess.fixedPart(ofOutput: "/a/small {folder}").path == "/a")
+        #expect(FolderAccess.fixedPart(ofOutput: "~/Pictures").path == NSHomeDirectory() + "/Pictures")
+    }
 }
