@@ -25,7 +25,7 @@ struct FolderChooserView: View {
                 }
                 .frame(height: Theme.sheetHeaderHeight)
                 if chooser.entries.count <= 8 {
-                    VStack(spacing: 0) { rows(chooser) }
+                    FittingRows(selection: chooser.selection) { rows(chooser) }
                 } else {
                     // Long lists (1,000 subfolders) scroll, built lazily, keeping the selection in view.
                     ScrollViewReader { proxy in
@@ -37,7 +37,7 @@ struct FolderChooserView: View {
                 footer
             }
             .padding(Theme.panelPadding)
-            .frame(width: Theme.chooserWidth)
+            .frame(maxWidth: Theme.chooserWidth)
             .glass(.sheet, cornerRadius: Theme.Radius.panel)
         }
     }
