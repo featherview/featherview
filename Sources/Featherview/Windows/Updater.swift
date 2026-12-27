@@ -1,4 +1,5 @@
 import FeatherviewCore
+#if !STORE
 import Sparkle
 
 /// Spec "Updates": Sparkle checks the appcast, shows its update window, downloads, verifies and installs.
@@ -34,3 +35,4 @@ enum Updater {
         controller.startUpdater()
     }
 }
+#endif

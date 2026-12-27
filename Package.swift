@@ -7,6 +7,9 @@ let cjpegxlDefines = [("JPEGXL_ENABLE_SKCMS", "1"), ("JPEGXL_ENABLE_TRANSCODE_JP
                       ("SKCMS_DISABLE_SKX", "1"), ("SKCMS_DISABLE_HSW", "1")]
 let cjpegxlHeaderPaths = ["libjxl", "libjxl/lib", "highway", "brotli/include", "skcms"]
 
+// FV_STORE=1 builds the sandboxed variant (scripts/bundle.sh): without Sparkle, with STORE defined.
+let isStore = Context.environment["FV_STORE"] == "1"
+
 let package = Package(
     name: "Featherview",
     platforms: [.macOS(.v14)],
@@ -57,8 +60,9 @@ let package = Package(
                 linkerSettings: [.linkedFramework("Photos"), .linkedFramework("AppKit")]),
         // The SwiftUI app. Thin: wires FeatherviewCore to windows, menus and keys.
         .executableTarget(name: "Featherview",
-                          dependencies: ["FeatherviewCore", "FeatherviewJXL", "FeatherviewPhotos",
-                                         .product(name: "Sparkle", package: "Sparkle")],
+                          dependencies: ["FeatherviewCore", "FeatherviewJXL", "FeatherviewPhotos"]
+                              + (isStore ? [] : [.product(name: "Sparkle", package: "Sparkle")]),
+                          swiftSettings: isStore ? [.define("STORE")] : [],
                           linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
         // Finder thumbnails. SwiftPM can't make app extensions: scripts/bundle.sh wraps this binary in an .appex.
         .executableTarget(name: "FeatherviewThumbnail", dependencies: ["FeatherviewCore"],

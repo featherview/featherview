@@ -194,8 +194,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if !STORE
         Updater.startLater()
-        offerCrashReport()
+        offerCrashReport()  // the sandbox can't read the crash reports folder
+        #endif
         // Open Recent also when no viewer window comes back (showOnce reads it sooner when one does).
         // The last run's fetched and dropped pictures go after the first image, off the main thread; folders this run
         // already uses stay (PhotosFetch.use). Its clipboard copies go too once the clipboard holds something else.

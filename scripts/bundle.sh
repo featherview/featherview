@@ -1,5 +1,7 @@
 #!/bin/sh
 # Builds build/Featherview.app from the SwiftPM executable. Usage: scripts/bundle.sh [debug|release]
+# FV_STORE=1: build/store/Featherview.app instead, sandboxed and without Sparkle. It has its own bundle ID, so the
+# installed app keeps its settings, file types and permissions.
 set -eu
 CONFIG="${1:-release}"
 cd "$(dirname "$0")/.."
@@ -9,16 +11,27 @@ SDK="$(xcrun --show-sdk-version)"
 LINK="-Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker $SDK"
 # Releases are universal (Apple Silicon and Intel); debug builds stay native for speed.
 [ "$CONFIG" = release ] && LINK="$LINK --arch arm64 --arch x86_64"
+[ "${FV_STORE:-}" = 1 ] && LINK="$LINK --scratch-path .build/store"
 swift build -c "$CONFIG" --product Featherview $LINK
 BINDIR="$(swift build -c "$CONFIG" --show-bin-path $LINK)"
 APP=build/Featherview.app
+[ "${FV_STORE:-}" = 1 ] && APP=build/store/Featherview.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
 cp "$BINDIR/Featherview" "$APP/Contents/MacOS/Featherview"
 # Sparkle (spec "Updates"): its helpers (Autoupdate, Updater.app, XPC services) are signed with the framework.
-ditto "$BINDIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
-codesign --force --deep --sign - "$APP/Contents/Frameworks/Sparkle.framework"
+if [ "${FV_STORE:-}" != 1 ]; then
+  ditto "$BINDIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
+  codesign --force --deep --sign - "$APP/Contents/Frameworks/Sparkle.framework"
+fi
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+STORE_ID=net.mynetx.featherview-sandbox
+if [ "${FV_STORE:-}" = 1 ]; then
+  plutil -replace CFBundleIdentifier -string "$STORE_ID" "$APP/Contents/Info.plist"
+  for key in SUEnableAutomaticChecks SUEnableSystemProfiling SUFeedURL SUPublicEDKey; do
+    plutil -remove "$key" "$APP/Contents/Info.plist"
+  done
+fi
 # The copyright year is the build's year (About and Finder's Get Info show it).
 plutil -replace NSHumanReadableCopyright -string "© $(date +%Y) Joachim Rütter" "$APP/Contents/Info.plist"
 # AppIcon.icns is rendered from AppIcon.svg (rsvg-convert per size, then iconutil).
@@ -57,6 +70,7 @@ appex() {
   for key in CFBundleShortVersionString CFBundleVersion; do
     plutil -replace "$key" -string "$(plutil -extract "$key" raw Resources/Info.plist)" "$dir/Info.plist"
   done
+  [ "${FV_STORE:-}" = 1 ] && plutil -replace CFBundleIdentifier -string "$STORE_ID.$1" "$dir/Info.plist"
   codesign --force --sign - --entitlements Resources/QuickLook/QuickLook.entitlements "$APP/Contents/PlugIns/$1.appex"
 }
 appex FeatherviewThumbnail Resources/QuickLook/Thumbnail-Info.plist
@@ -71,5 +85,9 @@ if [ "$CONFIG" = release ]; then
   done
 fi
 # Ad-hoc signature: runs on this Mac. Public releases need a Developer ID signature + notarization.
-codesign --force --sign - "$APP"
+if [ "${FV_STORE:-}" = 1 ]; then
+  codesign --force --sign - --entitlements Resources/Store.entitlements "$APP"
+else
+  codesign --force --sign - "$APP"
+fi
 echo "$APP"

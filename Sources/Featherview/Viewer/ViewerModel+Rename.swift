@@ -6,6 +6,7 @@ import FeatherviewCore
 extension ViewerModel {
     func beginRename() {
         guard availability.canEditFile, !renaming, let url = list.current else { return }
+        if asksForFolder(then: { [weak self] in self?.beginRename() }) { return }
         renamingURL = url
         errorMessage = nil
         renamingInSheet = isFullScreen || UserDefaults.standard.bool(forKey: toolbarHiddenKey)

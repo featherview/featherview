@@ -349,6 +349,7 @@ final class ViewerModel {
         }
         // The folder's images, unsorted, with their values for the sort key.
         let scanFolder: @Sendable () throws -> (urls: [URL], values: [URL: SortValue]) = {
+            FolderAccess.restore()
             let scanned = try Signposts.poster.withIntervalSignpost("Scan") {
                 try FolderScanner.images(around: url, includeHidden: includeHidden, sorted: false)
             }
@@ -507,6 +508,7 @@ final class ViewerModel {
     func next() {
         if guardUnsaved(then: { [weak self] in self?.show() }) { return }
         guard !isGrid else { return }
+        if asksForFolder(then: { [weak self] in self?.next() }) { return }
         forward = true
         if slideshow != nil { return slideshowStep(forward: true) }
         if list.next() { show() } else { pastEnd(forward: true) }
@@ -515,6 +517,7 @@ final class ViewerModel {
     func previous() {
         if guardUnsaved(then: { [weak self] in self?.show() }) { return }
         guard !isGrid else { return }
+        if asksForFolder(then: { [weak self] in self?.previous() }) { return }
         forward = false
         if slideshow != nil { return slideshowStep(forward: false) }
         if list.previous() { show() } else { pastEnd(forward: false) }
@@ -1093,7 +1096,10 @@ final class ViewerModel {
     }
 
     /// ⌘⌫ / ⌦: the viewed image, or the grid's selection.
-    func moveCurrentToTrash() { trash(operationTargets) }
+    func moveCurrentToTrash() {
+        if asksForFolder(then: { [weak self] in self?.moveCurrentToTrash() }) { return }
+        trash(operationTargets)
+    }
 
     /// Queued behind rotations: one still running would write a file back after it was trashed. Each file on its own:
     /// one that can't be trashed doesn't stop the rest.
@@ -1322,6 +1328,7 @@ final class ViewerModel {
         panel.canCreateDirectories = true
         panel.directoryURL = slots[slot]
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
+        FolderAccess.remember(url)
         return DestinationSlots.update(in: .standard) { $0[slot] = url }
     }
 
@@ -1341,6 +1348,7 @@ final class ViewerModel {
     func change(_ change: OrientationChange) {
         // A held image is already gone; a library picture changes only in Photos.
         guard let url = list.current, !list.isHolding, !isLibrary else { return }
+        if asksForFolder(then: { [weak self] in self?.change(change) }) { return }
         let page = page
         let isRotation = if case .rotate = change { true } else { false }
         pendingChanges.add(change)
@@ -1505,6 +1513,7 @@ final class ViewerModel {
     func toggleGrid() {
         if isGrid { return viewFromGrid(gridFocus) }
         guard availability.canShowGrid else { return }
+        if asksForFolder(then: { [weak self] in self?.toggleGrid() }) { return }
         endSlideshow()
         leaveCompare()
         gridShow = Signposts.poster.beginInterval("GridShow", id: Signposts.poster.makeSignpostID())
@@ -2045,7 +2054,10 @@ final class ViewerModel {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.image, .folder]
         panel.canChooseDirectories = true
-        if panel.runModal() == .OK, let url = panel.url { open(url) }
+        if panel.runModal() == .OK, let url = panel.url {
+            if url.hasDirectoryPath { FolderAccess.remember(url) }
+            open(url)
+        }
     }
 
     /// The window showing this model; set by the view. A reopened main window takes the model's Float on Top.
