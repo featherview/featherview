@@ -78,11 +78,13 @@ struct AboutView: View {
                 Text(verbatim: Self.info["NSHumanReadableCopyright"] as? String ?? "© Joachim Rütter")
                     .foregroundStyle(Theme.aboutCaption)
                 links
-                Text("Featherview is free. If you like it, chip in towards the $99 a year Apple charges for notarization, so macOS stops warning when you open it.")
-                    .foregroundStyle(Theme.aboutCaption)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                link("Help Pay the Fee") { openURL(AboutInfo.sponsor) }
+                if Edition.current.asksForSponsors {
+                    Text("Featherview is free. If you like it, chip in towards the $99 a year Apple charges for notarization, so macOS stops warning when you open it.")
+                        .foregroundStyle(Theme.aboutCaption)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    link("Help Pay the Fee") { openURL(AboutInfo.sponsor) }
+                }
             }
             .font(Theme.aboutSmall)
             .padding(.top, Theme.aboutFooterTop)

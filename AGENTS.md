@@ -40,7 +40,7 @@ It must never derive from another product's code or assets. Its *behaviour* may 
 | Build | Swift Package Manager + `scripts/bundle.sh` (no .xcodeproj) |
 | Tests | Swift Testing (`import Testing`, `@Test`, `#expect`) in `Tests/FeatherviewCoreTests` |
 | Min macOS | 14.0 (Sonoma) |
-| Bundle ID | `net.mynetx.featherview` — never change it: macOS keys settings and permissions to it |
+| Bundle ID | `net.mynetx.featherview` — never change it: macOS keys settings and permissions to it. The App Store edition: `net.mynetx.featherview-store` |
 | Public URL | `featherview.mynetx.net` — the update feed (`appcast.xml`, Sparkle format) lives here, never on github.io |
 | Repo | github.com/featherview/featherview |
 | License | MIT, see `LICENSE` |
@@ -56,6 +56,7 @@ swift build                      # debug build of everything
 swift test                       # all tests
 swift test --filter ImageListTests   # one suite
 scripts/bundle.sh debug          # build/Featherview.app (ad-hoc signed)
+scripts/bundle.sh debug store    # another edition (Resources/Editions/*.conf), or `all`; each build is checked by scripts/check-bundle.sh
 swift build --build-tests --triple x86_64-apple-macosx14.0 --scratch-path .build/x86   # Intel tests, then run under Rosetta:
 arch -x86_64 xcrun xctest .build/x86/out/Products/Debug/FeatherviewCoreTests.xctest   # (arch -x86_64 swift test runs arm64; firstEncodesInAFreshProcess… needs swift test's runner, fails here only)
 scripts/strings.sh               # after changing UI text: extract strings into Resources/Localizable.xcstrings, then translate the new keys
@@ -79,8 +80,11 @@ Sources/FeatherviewCore/   pure logic, no SwiftUI/AppKit — everything here is 
   Viewer/                  image list, folders, move/copy, keys, zoom, status bar
   Batch/                   batch settings, steps, render pipeline, converter
   App/                     settings, appearance, About, default viewer, disk image art
-Sources/Featherview/       the app: views, menus, keyboard, windows (thin, manually tested)
+Sources/Featherview/       the app, shared by all editions: views, menus, keyboard, windows (thin, manually tested)
   Viewer/ Batch/ Windows/ Design/
+  Edition.swift            what differs per edition; no `#if` for it anywhere
+Sources/FeatherviewDirect/, Sources/FeatherviewStore/
+                           one small executable per edition: the download (with Sparkle) and the sandboxed App Store app
 Sources/FeatherviewThumbnail/, Sources/FeatherviewPreview/
                            Finder thumbnail and Quick Look preview extensions (scripts/bundle.sh
                            wraps each into an .appex; Info.plists and entitlements in Resources/QuickLook/)
@@ -91,6 +95,7 @@ Sources/FeatherviewBench/  featherview-bench (timings without a window); Feather
 Tests/FeatherviewCoreTests/ Swift Testing suites, same folders as FeatherviewCore; Fixtures.swift
                            generates test images
 Resources/Info.plist       bundle metadata, copied by scripts/bundle.sh
+Resources/Editions/        bundle ID, executable and entitlements per edition
 docs/spec.md               product spec
 docs/parity.md             behaviour observed in the reference viewer (not requirements)
 docs/roadmap.md            milestones and which plan implements each

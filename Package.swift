@@ -7,9 +7,6 @@ let cjpegxlDefines = [("JPEGXL_ENABLE_SKCMS", "1"), ("JPEGXL_ENABLE_TRANSCODE_JP
                       ("SKCMS_DISABLE_SKX", "1"), ("SKCMS_DISABLE_HSW", "1")]
 let cjpegxlHeaderPaths = ["libjxl", "libjxl/lib", "highway", "brotli/include", "skcms"]
 
-// FV_STORE=1 builds the sandboxed variant (scripts/bundle.sh): without Sparkle, with STORE defined.
-let isStore = Context.environment["FV_STORE"] == "1"
-
 let package = Package(
     name: "Featherview",
     platforms: [.macOS(.v14)],
@@ -58,12 +55,13 @@ let package = Package(
         // AppKit too: Photos hands pictures over as NSImage, and returns nil without one when nothing else loads AppKit (the bench).
         .target(name: "FeatherviewPhotos", dependencies: ["FeatherviewCore"],
                 linkerSettings: [.linkedFramework("Photos"), .linkedFramework("AppKit")]),
-        // The SwiftUI app. Thin: wires FeatherviewCore to windows, menus and keys.
-        .executableTarget(name: "Featherview",
-                          dependencies: ["FeatherviewCore", "FeatherviewJXL", "FeatherviewPhotos"]
-                              + (isStore ? [] : [.product(name: "Sparkle", package: "Sparkle")]),
-                          swiftSettings: isStore ? [.define("STORE")] : [],
+        // The SwiftUI app, shared by all editions. Thin: wires FeatherviewCore to windows, menus and keys.
+        .target(name: "Featherview", dependencies: ["FeatherviewCore", "FeatherviewJXL", "FeatherviewPhotos"]),
+        // One small executable per edition (Edition.swift); scripts/bundle.sh makes the apps. Only the direct one has Sparkle.
+        .executableTarget(name: "FeatherviewDirect",
+                          dependencies: ["Featherview", "FeatherviewCore", .product(name: "Sparkle", package: "Sparkle")],
                           linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
+        .executableTarget(name: "FeatherviewStore", dependencies: ["Featherview"]),
         // Finder thumbnails. SwiftPM can't make app extensions: scripts/bundle.sh wraps this binary in an .appex.
         .executableTarget(name: "FeatherviewThumbnail", dependencies: ["FeatherviewCore"],
                           linkerSettings: [.unsafeFlags(["-Xlinker", "-e", "-Xlinker", "_NSExtensionMain"])]),

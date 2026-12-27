@@ -11,7 +11,7 @@ OUT=.build/strings
 [ -d "$OUT/build" ] && swift package --scratch-path "$OUT/build" clean
 rm -rf "$OUT/data"
 mkdir -p "$OUT/data"                            # the compiler doesn't create it
-swift build --product Featherview --scratch-path "$OUT/build" \
+swift build --product FeatherviewDirect --scratch-path "$OUT/build" \
   -Xswiftc -emit-localized-strings -Xswiftc -emit-localized-strings-path -Xswiftc "$PWD/$OUT/data"
 [ -f Resources/Localizable.xcstrings ] ||
   printf '{"sourceLanguage":"en","strings":{},"version":"1.0"}\n' > Resources/Localizable.xcstrings
