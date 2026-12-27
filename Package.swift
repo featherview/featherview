@@ -40,8 +40,8 @@ let package = Package(
                     .unsafeFlags(["-w", "-O2"]),  // third-party code: no warnings; optimised in debug too, for the tests
                 ]),
         // libjxl 0.13.0 (BSD-3-Clause + patent grant) with highway (Apache-2.0 or BSD-3-Clause), brotli (MIT) and
-        // skcms (BSD-3-Clause), vendored from github.com/libjxl/libjxl at v0.12.0 (a7a9c787; highway 457c8917,
-        // brotli 028fb5a2, skcms 96d9171c), only what the encoder needs; only JXLEncoder uses it. Our own files
+        // skcms (BSD-3-Clause), vendored from github.com/libjxl/libjxl at v0.13.0 (5a7da834; highway 457c8917,
+        // brotli db24a98a, skcms 96d9171c), only what the encoder needs; only JXLEncoder uses it. Our own files
         // are the four headers CMake would generate (include/jxl/{jxl,jxl_cms,jxl_threads}_export.h, version.h).
         .target(name: "CJPEGXL",
                 exclude: ["libjxl/LICENSE", "libjxl/PATENTS", "highway/LICENSE", "highway/LICENSE-BSD3",

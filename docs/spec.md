@@ -1188,8 +1188,8 @@ to GitHub Sponsors. A background picture's text can't be copied, hence the file.
 the icon's tile colour with faint feather lines; drawn by code at 1× and 2×, no copied artwork. One
 disk image for every language, built by `scripts/dmg.sh`, which stops if Finder hasn't stored the
 background in the image's `.DS_Store`; its help text is English (a background holds one language),
-the app inside follows the Mac's language. Revisit if someone sponsors the $99/year Apple Developer
-Program; then sign with Developer ID and notarize.
+the app inside follows the Mac's language. The first year of the $99/year Apple Developer
+Program is sponsored: once the account exists, sign with Developer ID and notarize.
 
 Every release builds the place data (Info panel, "Place names") fresh from GeoNames and Natural
 Earth (`scripts/places.sh`), so it never goes stale; the file is not committed. A build without

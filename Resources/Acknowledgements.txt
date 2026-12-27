@@ -60,7 +60,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-Featherview includes libjxl 0.12.0
+Featherview includes libjxl 0.13.0
 (https://github.com/libjxl/libjxl), under this licence:
 
 Copyright (c) the JPEG XL Project Authors.
@@ -207,7 +207,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
 
-Featherview includes Sparkle 2.10.0
+Featherview includes Sparkle 2.11.1
 (https://sparkle-project.org), under this licence:
 
 Copyright (c) 2006-2013 Andy Matuschak.
