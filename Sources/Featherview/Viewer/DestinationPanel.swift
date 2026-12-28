@@ -19,23 +19,33 @@ struct DestinationPanel: View {
                     .foregroundStyle(Theme.labelTertiary)
             }
             .frame(height: Theme.sheetHeaderHeight)
-            VStack(spacing: 0) {
+            FittingRows(selection: model.slots.lastUsed) {
                 ForEach(0..<DestinationSlots.count, id: \.self) { slot in row(slot) }
             }
-            HStack(spacing: Theme.footerGap) {
-                Text("Press a key to pick a folder")
-                FooterSeparator()
-                FooterHint(key: "↩", verb: "uses the highlighted one")
-                FooterSeparator()
-                FooterHint(key: "esc", verb: "cancels")
+            // Where a language is too long for all three, the key caps say the first one.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.footerGap) {
+                    Text("Press a key to pick a folder")
+                    FooterSeparator()
+                    keyHints
+                }
+                keyHints
             }
             .font(Theme.hint)
             .foregroundStyle(Theme.labelTertiary)
             .lineLimit(1)
         }
         .padding(Theme.panelPadding)
-        .frame(width: Theme.moveSheetWidth)
+        .frame(maxWidth: Theme.moveSheetWidth)
         .glass(.sheet, cornerRadius: Theme.Radius.panel)
+    }
+
+    private var keyHints: some View {
+        HStack(spacing: Theme.footerGap) {
+            FooterHint(key: "↩", verb: "uses the highlighted one")
+            FooterSeparator()
+            FooterHint(key: "esc", verb: "cancels")
+        }
     }
 
     private func row(_ slot: Int) -> some View {
@@ -78,5 +88,21 @@ struct DestinationPanel: View {
         .padding(.trailing, Theme.moveRowTrailing)
         .frame(height: Theme.moveRowHeight)
         .background(selected ? Theme.accent : .clear, in: .rect(cornerRadius: Theme.Radius.moveRow))
+    }
+}
+
+/// A sheet's rows: all of them where the window is tall enough, else scrolling with the selected one in view.
+struct FittingRows<Rows: View>: View {
+    let selection: Int
+    @ViewBuilder let rows: Rows
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            VStack(spacing: 0) { rows }
+            ScrollViewReader { proxy in
+                ScrollView { VStack(spacing: 0) { rows } }
+                    .onChange(of: selection, initial: true) { proxy.scrollTo(selection) }
+            }
+        }
     }
 }

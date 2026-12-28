@@ -132,6 +132,7 @@ private struct SaveToRow: View {
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        FolderAccess.remember(url)
         folder.wrappedValue = url.path
     }
 }
@@ -530,6 +531,7 @@ private struct WatermarkStepView: View {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.image]
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        FolderAccess.remember(url)  // a bookmark of the file
         s.path = url.path
     }
 }

@@ -25,7 +25,7 @@ struct FolderChooserView: View {
                 }
                 .frame(height: Theme.sheetHeaderHeight)
                 if chooser.entries.count <= 8 {
-                    VStack(spacing: 0) { rows(chooser) }
+                    FittingRows(selection: chooser.selection) { rows(chooser) }
                 } else {
                     // Long lists (1,000 subfolders) scroll, built lazily, keeping the selection in view.
                     ScrollViewReader { proxy in
@@ -37,7 +37,7 @@ struct FolderChooserView: View {
                 footer
             }
             .padding(Theme.panelPadding)
-            .frame(width: Theme.chooserWidth)
+            .frame(maxWidth: Theme.chooserWidth)
             .glass(.sheet, cornerRadius: Theme.Radius.panel)
         }
     }
@@ -74,14 +74,27 @@ struct FolderChooserView: View {
     /// The keys and what they do; the arrows swap in right-to-left layouts, as the keys do (ViewerView).
     private var footer: some View {
         let rtl = layoutDirection == .rightToLeft
-        return HStack(spacing: Theme.footerGap) {
+        let folders = HStack(spacing: Theme.footerGap) {
             FooterHint(key: rtl ? "←" : "→", verb: "open folder")
             FooterSeparator()
             FooterHint(key: rtl ? "→" : "←", verb: "up")
-            FooterSeparator()
+        }
+        let others = HStack(spacing: Theme.footerGap) {
             FooterHint(key: "↩", verb: "show images")
             FooterSeparator()
             FooterHint(key: "esc", verb: "cancel")
+        }
+        // Two lines where a language is too long for one.
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: Theme.footerGap) {
+                folders
+                FooterSeparator()
+                others
+            }
+            VStack(alignment: .leading, spacing: Theme.footerGap) {
+                folders
+                others
+            }
         }
         .font(Theme.hint)
         .foregroundStyle(Theme.labelTertiary)

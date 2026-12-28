@@ -1191,6 +1191,14 @@ background in the image's `.DS_Store`; its help text is English (a background ho
 the app inside follows the Mac's language. The first year of the $99/year Apple Developer
 Program is sponsored: once the account exists, sign with Developer ID and notarize.
 
+The app is built in editions from the same code and version: the free download, and a sandboxed one for
+the Mac App Store (not published yet) without Sparkle, the update settings and the sponsor link. In the
+sandbox a picture opened from Finder shows without a question; the first action that needs its folder
+(next picture, grid, slideshow, rename, move, Trash, a batch writing there) asks for it once in an open
+panel, and the permission stays. Cancel changes nothing; the next such action asks again. Pictures and
+Downloads need no question. The download asks the same way only for a folder macOS was told to refuse
+(Desktop, Documents, Downloads, other disks).
+
 Every release builds the place data (Info panel, "Place names") fresh from GeoNames and Natural
 Earth (`scripts/places.sh`), so it never goes stale; the file is not committed. A build without
 network uses the last file in the local cache and says so; a build with no file at all ships without

@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 # Two runners side by side: the tests need only Core and the test targets, the app build catches what only
-# the app's code breaks. The release bundle is built by the release itself (disk image), not here.
+# the app's code breaks, in every edition. The release bundle is built by the release itself (disk image), not here.
 jobs:
   build:
     name: ${{ matrix.job }}
@@ -40,6 +40,7 @@ jobs:
             test: swift test --skip-build
           - job: app
             build: swift build
+            bundle: scripts/bundle.sh debug all
     steps:
       - uses: actions/checkout@v7
       # The C libraries (libjxl, jxrlib, libwebp) take most of a cold build and never change between pushes: the
@@ -58,6 +59,10 @@ jobs:
       - name: Test
         if: matrix.test
         run: ${{ matrix.test }}
+      # Every edition as an app, checked by scripts/check-bundle.sh.
+      - name: Bundles
+        if: matrix.bundle
+        run: ${{ matrix.bundle }}
 
   # The whole suite under AddressSanitizer and ThreadSanitizer (scripts/sanitize.sh). Too slow for every push.
   sanitize:

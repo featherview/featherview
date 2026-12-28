@@ -115,9 +115,11 @@ private struct BrowsingSettings: View {
                 Toggle("Show the next image after moving or trashing one", isOn: $showNext)
                 Toggle("Move, copy and trash sidecar files (.xmp, .aae, .thm) with their image", isOn: $sidecars)
             }
-            Section("Updates") {
-                Toggle("Check for updates automatically", isOn: $checkForUpdates)
-                    .onChange(of: checkForUpdates) { Updater.automaticChecks(checkForUpdates) }
+            if let updates = Edition.current.updates {
+                Section("Updates") {
+                    Toggle("Check for updates automatically", isOn: $checkForUpdates)
+                        .onChange(of: checkForUpdates) { updates.automaticChecks(checkForUpdates) }
+                }
             }
         }
         .onAppear(perform: refresh)

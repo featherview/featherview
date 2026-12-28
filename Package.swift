@@ -55,11 +55,13 @@ let package = Package(
         // AppKit too: Photos hands pictures over as NSImage, and returns nil without one when nothing else loads AppKit (the bench).
         .target(name: "FeatherviewPhotos", dependencies: ["FeatherviewCore"],
                 linkerSettings: [.linkedFramework("Photos"), .linkedFramework("AppKit")]),
-        // The SwiftUI app. Thin: wires FeatherviewCore to windows, menus and keys.
-        .executableTarget(name: "Featherview",
-                          dependencies: ["FeatherviewCore", "FeatherviewJXL", "FeatherviewPhotos",
-                                         .product(name: "Sparkle", package: "Sparkle")],
+        // The SwiftUI app, shared by all editions. Thin: wires FeatherviewCore to windows, menus and keys.
+        .target(name: "Featherview", dependencies: ["FeatherviewCore", "FeatherviewJXL", "FeatherviewPhotos"]),
+        // One small executable per edition (Edition.swift); scripts/bundle.sh makes the apps. Only the direct one has Sparkle.
+        .executableTarget(name: "FeatherviewDirect",
+                          dependencies: ["Featherview", "FeatherviewCore", .product(name: "Sparkle", package: "Sparkle")],
                           linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
+        .executableTarget(name: "FeatherviewStore", dependencies: ["Featherview"]),
         // Finder thumbnails. SwiftPM can't make app extensions: scripts/bundle.sh wraps this binary in an .appex.
         .executableTarget(name: "FeatherviewThumbnail", dependencies: ["FeatherviewCore"],
                           linkerSettings: [.unsafeFlags(["-Xlinker", "-e", "-Xlinker", "_NSExtensionMain"])]),

@@ -155,7 +155,12 @@ final class BatchModel {
             notice = problem
             return
         }
-        guard settings.toPhotos else { return run() }
+        guard settings.toPhotos else {
+            // Cancelled: nothing starts, instead of a run whose every file fails.
+            let missing = outputFolders.filter(FolderAccess.isNeeded)
+            guard missing.allSatisfy({ !FolderAccess.isNeeded(for: $0) || ViewerModel.allowsFolder($0) }) else { return }
+            return run()
+        }
         isAuthorizing = true
         Task {
             let allowed = await PhotosLibrary.shared.authorizeAdding()
@@ -168,6 +173,12 @@ final class BatchModel {
             // The list or settings may have changed while the prompt showed.
             if canStart, settings.toPhotos, settings.problem(inputs: inputs.items.map(\.url)) == nil { run() }
         }
+    }
+
+    /// The folders a run writes into: the chosen one, else those of the originals.
+    private var outputFolders: [URL] {
+        guard settings.outputFolder.isEmpty else { return [FolderAccess.fixedPart(ofOutput: settings.outputFolder)] }
+        return Set(inputs.items.map { $0.url.deletingLastPathComponent() }).sorted { $0.path < $1.path }
     }
 
     private func run() {
@@ -405,6 +416,7 @@ final class BatchModel {
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        FolderAccess.remember(url)
         add(folder: url, subfolders: subfolders)
     }
 
