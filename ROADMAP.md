@@ -20,8 +20,8 @@ Next:
 
 - Fix what beta testers find. Please tell us in
   [Beta feedback](https://github.com/featherview/featherview/discussions/categories/beta-feedback).
-- Signed and notarized releases, so the first launch needs no extra step. The first year of Apple's
-  $99/year developer membership is sponsored; the account is being set up.
+- Signed and notarized releases, so the first launch needs no extra step. George Saadé sponsors the first
+  year of Apple's $99/year developer membership; the account is being set up.
 
 ## Planned
 
