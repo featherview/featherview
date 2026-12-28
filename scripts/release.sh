@@ -48,13 +48,11 @@ Bump: MAJOR when something people rely on goes away or works differently (remove
 that don't carry over, higher minimum macOS); MINOR for any feat:; PATCH for only fixes and polish.
 
 Notes rules: the reader uses Featherview and has never seen its code. English, Markdown bullets.
-At most 8 bullets, most important first, one sentence each, under ~20 words: what people can do now
+At most 7 bullets, most important first, one sentence each, under ~20 words: what people can do now
 or what works better. Effect, not cause. No type, file or function names, no numbers from development.
 Keys and menu items are fine (⇧⌘S, File › Save As…). Small fixes go in one line ("Plus smaller fixes,
 among them …"). test:, docs:, chore: and refactors stay out unless a user notices them. Never name
-any other image viewer. The last bullet asks for help with the notarization fee, without saying how
-much is covered. Word it like: "Still not notarized: Apple charges \$99 a year for that. Even \$5 once
-helps: github.com/sponsors/mynetx. Then the first-open step and the Photos question after each update go away."
+any other image viewer. Leave out notarization, its fee and the sponsor: a fixed bullet about them is added after yours.
 
 Roadmap: below is the "Now" text of ROADMAP.md, written for people who use the app. Return it
 updated for this release in the same voice, Markdown, lines wrapped at 100 columns. A patch release
@@ -73,7 +71,7 @@ jq -e .structured_output.title "$WORK/out.json" >/dev/null || die "Claude return
 field() { jq -r ".structured_output.$1" "$WORK/out.json"; }
 BUMP=$(field bump) WHY=$(field why) TITLE=$(field title) NOTES=$(field notes) ROADMAP=$(field roadmap)
 # Fixed text, never the model's: the sponsor's name goes into every release of the sponsored year.
-NOTES+=$'\n- George Saadé sponsors the first year of the Apple fee. Thank you!'
+NOTES+=$'\n- Notarized releases are on the way; then the first-open step and the Photos question after each update go away. George Saadé sponsors the first year of the Apple fee, thank you! Even $5 once helps with the years after: github.com/sponsors/mynetx.'
 IFS=. read -r MA MI PA <<<"$PREV"
 case $BUMP in
   MAJOR) NEW=$((MA + 1)).0.0 ;;
