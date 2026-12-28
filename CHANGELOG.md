@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 – 2026-12-28
+
+- Security fixes: the bundled JPEG XL, JPEG XR and automatic update components are now up to date.
+- Move to Folder, Copy to Folder and the folder chooser now fit small windows, with scrolling rows.
+- Their text stays readable over any picture, and key hints are no longer cut off.
+- Notarized releases are on the way; then the first-open step and the Photos question after each update go away. George Saadé sponsors the first year of the Apple fee, thank you! Even $5 once helps with the years after: github.com/sponsors/mynetx.
+
 ## 0.14.1 – 2026-12-09
 
 - Fixed: a damaged JPEG XR file could crash Featherview, also in Finder thumbnails and Quick Look previews (advisory GHSA-q62j-h5pj-6328: https://github.com/mircomir/jxrlib/security/advisories/GHSA-q62j-h5pj-6328).

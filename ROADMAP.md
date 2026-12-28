@@ -5,16 +5,13 @@ Where Featherview is going. Ideas and wishes are welcome in
 
 ## Now: beta, on the way to 1.0
 
-0.14.1 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
+0.15 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
 conversion, the extra formats with Finder previews, the info panel with histogram and place names,
-31 languages and automatic updates. New in 0.14.1:
+31 languages and automatic updates. New in 0.15:
 
-- Sturdier JPEG XR: a damaged file could crash the app, also in Finder thumbnails and Quick Look
-  previews; now it fails to open with a short message
-- Faster photos: iPhone photos open about twice as fast, HDR ones about four times, and raw files
-  from Fujifilm, Sony, Panasonic, Olympus, Leica and Hasselblad open faster with less memory
-- TIFFs from old scanners open
-- Pidgin as the 31st language, and corrected translations in all the others
+- Security updates for the bundled JPEG XL, JPEG XR and automatic update components
+- Move to Folder, Copy to Folder and the folder chooser fit small windows and are easier to read
+  over any picture
 
 Next:
 
