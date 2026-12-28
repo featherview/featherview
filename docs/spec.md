@@ -955,7 +955,8 @@ window, nothing to configure.
   Bug…), all opening the browser.
 - Last, a short note that Featherview is free and that a contribution helps pay the $99 a year Apple asks
   for notarization (so macOS stops warning on the first open), with a "Help Pay the Fee" link to
-  GitHub Sponsors (the same account as `.github/FUNDING.yml`).
+  GitHub Sponsors (the same account as `.github/FUNDING.yml`), and a thank-you to George Saadé, who sponsors the
+  first year (name only, no link or logo; also on the website, in Read Me First and in every release's notes).
 - "Supported formats": two lists, read and write, built at runtime from ImageIO plus our own
   encoders (see "Formats"), with the macOS version they come from.
 - "MIT License" and "Acknowledgements": the licence text of every bundled library (libwebp, jxrlib, libjxl with
@@ -1189,7 +1190,7 @@ the icon's tile colour with faint feather lines; drawn by code at 1× and 2×, n
 disk image for every language, built by `scripts/dmg.sh`, which stops if Finder hasn't stored the
 background in the image's `.DS_Store`; its help text is English (a background holds one language),
 the app inside follows the Mac's language. The first year of the $99/year Apple Developer
-Program is sponsored: once the account exists, sign with Developer ID and notarize.
+Program is sponsored by George Saadé: once the account exists, sign with Developer ID and notarize.
 
 The app is built in editions from the same code and version: the free download, and a sandboxed one for
 the Mac App Store (not published yet) without Sparkle, the update settings and the sponsor link. In the

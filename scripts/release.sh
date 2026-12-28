@@ -72,6 +72,8 @@ claude -p --model sonnet --tools "" --output-format json --json-schema "$SCHEMA"
 jq -e .structured_output.title "$WORK/out.json" >/dev/null || die "Claude returned no release notes: $(jq -r .result "$WORK/out.json")"
 field() { jq -r ".structured_output.$1" "$WORK/out.json"; }
 BUMP=$(field bump) WHY=$(field why) TITLE=$(field title) NOTES=$(field notes) ROADMAP=$(field roadmap)
+# Fixed text, never the model's: the sponsor's name goes into every release of the sponsored year.
+NOTES+=$'\n- George Saadé sponsors the first year of the Apple fee. Thank you!'
 IFS=. read -r MA MI PA <<<"$PREV"
 case $BUMP in
   MAJOR) NEW=$((MA + 1)).0.0 ;;
