@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.security.files.user-selected.read-write</key>
 	<true/>
-	<!-- No question for the two folders most pictures are in. -->
+	<!-- Pictures: no question; Downloads: only macOS's own Allow / Don't Allow. -->
 	<key>com.apple.security.assets.pictures.read-write</key>
 	<true/>
 	<key>com.apple.security.files.downloads.read-write</key>

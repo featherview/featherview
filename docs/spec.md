@@ -1195,8 +1195,8 @@ The app is built in editions from the same code and version: the free download, 
 the Mac App Store (not published yet) without Sparkle, the update settings and the sponsor link. In the
 sandbox a picture opened from Finder shows without a question; the first action that needs its folder
 (next picture, grid, slideshow, rename, move, Trash, a batch writing there) asks for it once in an open
-panel, and the permission stays. Cancel changes nothing; the next such action asks again. Pictures and
-Downloads need no question. The download asks the same way only for a folder macOS was told to refuse
+panel, and the permission stays. Cancel changes nothing; the next such action asks again. Pictures
+needs no question, Downloads only macOS's own Allow / Don't Allow. The download asks the same way only for a folder macOS was told to refuse
 (Desktop, Documents, Downloads, other disks).
 
 Every release builds the place data (Info panel, "Place names") fresh from GeoNames and Natural
