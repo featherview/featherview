@@ -47,7 +47,7 @@ extension ViewerModel {
         stack.alignment = .leading
         stack.spacing = 4
         stack.edgeInsets = NSEdgeInsets(top: 12, left: 20, bottom: 12, right: 20)
-        stack.widthAnchor.constraint(equalToConstant: 460).isActive = true
+        for line in [title, detail] { line.widthAnchor.constraint(equalToConstant: 460).isActive = true }
         return stack
     }
 }

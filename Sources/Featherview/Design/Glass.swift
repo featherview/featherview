@@ -11,7 +11,7 @@ enum GlassSurface {
     case card
     /// The info panel: E3, panel fill at 25 %.
     case panel
-    /// Folder chooser, Move/Copy to Folder: E4, sheet fill at 35 %.
+    /// Folder chooser, Move/Copy to Folder: E4, sheet fill, so text reads over any picture.
     case sheet
 
     var elevation: Theme.Elevation {
@@ -26,7 +26,7 @@ enum GlassSurface {
         switch self {
         case .chrome, .card: nil
         case .panel: Theme.panelFill.opacity(Theme.panelFillOpacity)
-        case .sheet: Theme.sheetFill.opacity(Theme.sheetFillOpacity)
+        case .sheet: Theme.sheetFill
         }
     }
 }

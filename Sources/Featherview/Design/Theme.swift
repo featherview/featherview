@@ -44,10 +44,9 @@ enum Theme {
     static let glassFill = colour(dark: rgb(52, 52, 58, 0.55), light: white(0.60))
     /// Glass fill · panel: the info panel, laid over the material at `panelFillOpacity`.
     static let panelFill = colour(dark: rgb(44, 44, 50, 0.62), light: white(0.66))
-    /// Glass fill · sheet: folder chooser, Move/Copy to Folder, laid over the material at `sheetFillOpacity`.
+    /// Glass fill · sheet: folder chooser, Move/Copy to Folder, laid over the material.
     static let sheetFill = colour(dark: rgb(36, 36, 42, 0.66), light: white(0.72))
     static let panelFillOpacity = 0.25
-    static let sheetFillOpacity = 0.35
     /// Glass highlight: 1 pt light along the top edge, inset (macOS 14/15 only; the glass draws its own on 26).
     static let glassHighlight = colour(dark: white(0.12), light: white(0.70))
     /// Glass hairline: 1 pt inset outline of the shape (macOS 14/15 only).

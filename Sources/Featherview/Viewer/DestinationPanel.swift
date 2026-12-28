@@ -22,12 +22,14 @@ struct DestinationPanel: View {
             FittingRows(selection: model.slots.lastUsed) {
                 ForEach(0..<DestinationSlots.count, id: \.self) { slot in row(slot) }
             }
-            HStack(spacing: Theme.footerGap) {
-                Text("Press a key to pick a folder")
-                FooterSeparator()
-                FooterHint(key: "↩", verb: "uses the highlighted one")
-                FooterSeparator()
-                FooterHint(key: "esc", verb: "cancels")
+            // Where a language is too long for all three, the key caps say the first one.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.footerGap) {
+                    Text("Press a key to pick a folder")
+                    FooterSeparator()
+                    keyHints
+                }
+                keyHints
             }
             .font(Theme.hint)
             .foregroundStyle(Theme.labelTertiary)
@@ -36,6 +38,14 @@ struct DestinationPanel: View {
         .padding(Theme.panelPadding)
         .frame(maxWidth: Theme.moveSheetWidth)
         .glass(.sheet, cornerRadius: Theme.Radius.panel)
+    }
+
+    private var keyHints: some View {
+        HStack(spacing: Theme.footerGap) {
+            FooterHint(key: "↩", verb: "uses the highlighted one")
+            FooterSeparator()
+            FooterHint(key: "esc", verb: "cancels")
+        }
     }
 
     private func row(_ slot: Int) -> some View {
