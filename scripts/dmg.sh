@@ -25,13 +25,22 @@ attach_rw() {
         return 1
     fi
 }
+# Sends a file to Apple and waits (minutes). notarytool succeeds even when Apple says Invalid, so read the answer.
+notarize() {
+    local answer
+    answer="$(xcrun notarytool submit "$1" --keychain-profile featherview --wait --output-format json)"
+    [ "$(jq -r .status <<<"$answer")" = Accepted ] && return
+    echo "Apple didn't notarize $1: $answer" >&2
+    xcrun notarytool log "$(jq -r .id <<<"$answer")" --keychain-profile featherview >&2 || true
+    return 1
+}
 [ "${BASH_SOURCE[0]}" != "$0" ] && return 0  # sourced by scripts/test-dmg.sh
 
 LANGS=(en)
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
 
 scripts/bundle.sh release
-APP="build/Featherview.app"
+. Resources/Editions/direct.conf
 swift build -c release --product featherview-dmg
 DMGTOOL="$(swift build -c release --show-bin-path)/featherview-dmg"
 
@@ -42,6 +51,13 @@ cleanup() {
     rm -rf "$WORK"
 }
 trap cleanup EXIT
+
+# The app gets its own ticket, so it opens offline too once it's out of the disk image.
+if [ "$SIGN" != - ]; then
+    ditto -c -k --keepParent "$APP" "$WORK/app.zip"
+    notarize "$WORK/app.zip"
+    xcrun stapler staple "$APP"
+fi
 
 for LANG_CODE in "${LANGS[@]}"; do
     OUT="build/Featherview-$VERSION.dmg"
@@ -105,5 +121,11 @@ EOF
 
     rm -f "$OUT"
     hdiutil convert -quiet "$RW" -format UDZO -imagekey zlib-level=9 -o "$OUT"
+    if [ "$SIGN" != - ]; then
+        codesign --sign "$SIGN" --timestamp "$OUT"
+        notarize "$OUT"
+        xcrun stapler staple "$OUT"
+        spctl --assess --type open --context context:primary-signature "$OUT"
+    fi
     echo "$OUT"
 done

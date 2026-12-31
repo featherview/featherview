@@ -17,6 +17,11 @@ BINDIR="$(swift build -c "$CONFIG" --show-bin-path $LINK)"
 
 # Quick Look extensions (Finder thumbnails and previews): each SwiftPM binary wrapped in an .appex
 # with the app's version, sandboxed (Quick Look requires it), signed before the app.
+# Signs with the edition's certificate; the hardened runtime and Apple's timestamp are what notarization asks for.
+# An ad-hoc signature has no team, so under the hardened runtime the app couldn't load Sparkle: neither there.
+sign() {
+  if [ "$SIGN" = - ]; then codesign --force --sign - "$@"; else codesign --force --sign "$SIGN" --options runtime --timestamp "$@"; fi
+}
 appex() {
   swift build -c "$CONFIG" --product "$1" $LINK
   dir="$APP/Contents/PlugIns/$1.appex/Contents"
@@ -29,19 +34,24 @@ appex() {
     plutil -replace "$key" -string "$(plutil -extract "$key" raw Resources/Info.plist)" "$dir/Info.plist"
   done
   plutil -replace CFBundleIdentifier -string "$ID.$3" "$dir/Info.plist"
-  codesign --force --sign - --entitlements Resources/QuickLook/QuickLook.entitlements "$APP/Contents/PlugIns/$1.appex"
+  sign --entitlements Resources/QuickLook/QuickLook.entitlements "$APP/Contents/PlugIns/$1.appex"
 }
 
 bundle() {
   . "Resources/Editions/$1.conf"
+  [ "$CONFIG" = release ] || SIGN=-
   swift build -c "$CONFIG" --product "$PRODUCT" $LINK
   rm -rf "$APP"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
   cp "$BINDIR/$PRODUCT" "$APP/Contents/MacOS/Featherview"
-  # Sparkle (spec "Updates"): its helpers (Autoupdate, Updater.app, XPC services) are signed with the framework.
+  # Sparkle (spec "Updates"): its helpers are signed before the framework, each on its own (not --deep: it would
+  # give the app's options to all of them and drop the Downloader's entitlements).
   if [ -n "$SPARKLE" ]; then
     ditto "$BINDIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
-    codesign --force --deep --sign - "$APP/Contents/Frameworks/Sparkle.framework"
+    for part in XPCServices/Installer.xpc XPCServices/Downloader.xpc Autoupdate Updater.app; do
+      sign --preserve-metadata=entitlements "$APP/Contents/Frameworks/Sparkle.framework/Versions/B/$part"
+    done
+    sign "$APP/Contents/Frameworks/Sparkle.framework"
   fi
   cp Resources/Info.plist "$APP/Contents/Info.plist"
   plutil -replace CFBundleIdentifier -string "$ID" "$APP/Contents/Info.plist"
@@ -86,8 +96,7 @@ bundle() {
       case " $archs " in *" x86_64 "*) ;; *) echo "error: $bin lacks x86_64 ($archs)" >&2; exit 1;; esac
     done
   fi
-  # Ad-hoc signature: runs on this Mac. Public releases need a Developer ID signature + notarization.
-  codesign --force --sign - ${ENTITLEMENTS:+--entitlements "$ENTITLEMENTS"} "$APP"
+  sign --entitlements "$ENTITLEMENTS" "$APP"
   scripts/check-bundle.sh "$1"
   echo "$APP"
 }

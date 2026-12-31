@@ -1,0 +1,42 @@
+# Signing, notarization and the App Store upload
+
+Release builds are signed with the certificate named by `SIGN` in `Resources/Editions/<edition>.conf`. While it is `-`,
+everything works as without an Apple account. Debug builds are never signed with a certificate.
+
+## The download: Developer ID
+
+Once, by the maintainer:
+
+1. Xcode › Settings › Accounts: add the Apple Account, then Manage Certificates… › + › **Developer ID Application**.
+   Back up the certificate with its key (Keychain Access › Export).
+2. On account.apple.com › Sign-In and Security, make an app-specific password for the notarization, then run in Terminal
+   (it asks for the Apple Account, the password and the team ID, and keeps them in the Keychain):
+   `xcrun notarytool store-credentials featherview`
+
+Then, in the repo:
+
+3. `Resources/Editions/direct.conf`: `SIGN="Developer ID Application"`. From here on `make release` signs, notarizes and
+   staples the app and the disk image, and stops before writing anything when the certificate or the access is missing.
+4. Before the first signed release, on screen:
+   - `scripts/dmg.sh`, then open the disk image with its download mark (`xattr -w com.apple.quarantine "0081;0;Safari;" …`):
+     the app opens without the Terminal line
+   - update from the last unsigned version; the settings are kept, macOS asks for Photos once more and never again
+   - Photos library, Finder thumbnails, Quick Look, Trash, batch into another folder
+   - launch time and next/previous against the budgets in AGENTS.md
+5. Change every text that says the app isn't notarized: README (Install), ROADMAP, docs/spec.md (About, Distribution),
+   `Resources/DiskImage/Read Me First.txt` and the help text in the disk image (`DiskImageText.swift`, `scripts/dmg.sh`),
+   About (`AboutView.swift`), the fixed bullet in `scripts/release.sh`, the website's first-open dialog, the Homebrew
+   cask's postflight.
+
+The signed release stays below 1.0 (`make release VERSION=0.x.0`).
+
+## The App Store edition
+
+1. developer.apple.com › Identifiers: `net.mynetx.featherview-store`, and one each for its `.thumbnail` and `.preview`.
+2. Xcode › Manage Certificates…: **Apple Distribution** and **Mac Installer Distribution**.
+3. `Resources/Editions/store.conf`: `SIGN="Apple Distribution"`, then `scripts/store.sh`: it leaves a `.pkg` in
+   `build/store`, to send with Apple's Transporter app. A build number (`CFBundleVersion`) can be uploaded only once.
+4. App Store Connect: agreements, tax and bank, trader details, price, texts, screenshots, privacy
+   (<https://featherview.mynetx.net/privacy.html>, "Data Not Collected").
+
+No provisioning profile: a Mac app without special entitlements doesn't need one, only TestFlight does.

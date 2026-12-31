@@ -33,9 +33,17 @@ fi
 
 signed="$(codesign -d --entitlements - --xml "$APP" 2>/dev/null)"
 case "$signed" in *com.apple.security.app-sandbox*) sandboxed=1;; *) sandboxed=;; esac
-if [ -n "$ENTITLEMENTS" ]; then
+if grep -q com.apple.security.app-sandbox "$ENTITLEMENTS"; then
   [ -n "$sandboxed" ] || fail "$1" "isn't sandboxed"
 else
   [ -z "$sandboxed" ] || fail "$1" "is sandboxed"
 fi
 codesign --verify --deep --strict "$APP" || fail "$1" "signature invalid"
+
+# Signed with a certificate: notarization turns down any program inside without the hardened runtime.
+if ! codesign -dv "$APP" 2>&1 | grep -q '^Signature=adhoc'; then
+  find "$APP" -type f -perm -u+x | while read -r bin; do
+    file -b "$bin" | grep -q Mach-O || continue
+    codesign -dv "$bin" 2>&1 | grep -q 'flags=.*runtime' || fail "$1" "$bin lacks the hardened runtime"
+  done
+fi

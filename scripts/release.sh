@@ -25,6 +25,11 @@ esac
 [ "$(gh repo view $REPO --json visibility -q .visibility)" = PUBLIC ] || die "the repo isn't public"
 [ -z "$(git -C "$SITE" status --porcelain)" ] || die "the website repo has changes"
 git -C "$SITE" pull -q --ff-only
+. Resources/Editions/direct.conf
+if [ "$SIGN" != - ]; then
+  security find-identity -v -p codesigning | grep -q "$SIGN" || die "no $SIGN certificate in the Keychain"
+  xcrun notarytool history --keychain-profile featherview >/dev/null || die "no access to Apple's notarization (docs/signing.md)"
+fi
 
 step "Commits since the last release"
 # shortcut: no first-release path (0.9.0 shipped long ago), add one if the repo is ever restarted

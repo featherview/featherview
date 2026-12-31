@@ -62,6 +62,7 @@ arch -x86_64 xcrun xctest .build/x86/out/Products/Debug/FeatherviewCoreTests.xct
 scripts/strings.sh               # after changing UI text: extract strings into Resources/Localizable.xcstrings, then translate the new keys
 scripts/merge-strings.py         # catalog merge conflict: resolves it, then git add Resources/Localizable.xcstrings
 make release                     # publish: notes + bump from one claude -p call, the rest scripts/release.sh (DRY=1, VERSION=x.y.z, BRIEF="wishes for the notes")
+scripts/store.sh                 # the App Store upload (.pkg); certificates and notarization: docs/signing.md
 open build/Featherview.app
 open -a build/Featherview.app ~/Pictures/some.jpg   # open a file with it
 swift run -c release featherview-bench corpus /tmp/fv   # generated test images, then: decode /tmp/fv, browse /tmp/fv/browse
