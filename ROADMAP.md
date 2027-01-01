@@ -5,7 +5,7 @@ Where Featherview is going. Ideas and wishes are welcome in
 
 ## Now: beta, on the way to 1.0
 
-0.15 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
+0.16 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
 conversion, the extra formats with Finder previews, the info panel with histogram and place names,
 31 languages and automatic updates. New in 0.16:
 
