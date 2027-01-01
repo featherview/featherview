@@ -56,6 +56,7 @@ struct ComparePanes<First: View>: View {
                         checkerboard: checkerboard, transform: shown == nil ? PictureTransform() : model.pendingTransform,
                         panController: secondPan, onDoubleClick: model.toggleFullScreen, onPinch: model.zoom(by:),
                         onSwipe: onSwipe, onClick: onClick, onCommit: model.secondCommitted, animatesZoom: false,
+                        enlarges: model.enlargesSmall,
                         compareLink: model.compareLink, pane: .second)
                 .contextMenu {
                     Button("Swap Images") { model.swapCompared() }
@@ -85,7 +86,7 @@ struct ComparePanes<First: View>: View {
     private func drawSize(_ image: CGImage) -> CGSize {
         let factor: Double? = if case .factor(let factor) = model.secondZoom { factor } else { nil }
         return ZoomSteps.drawSize(decoded: CGSize(width: image.width, height: image.height), full: session.info?.pixelSize,
-                                  factor: factor, view: fitArea, displayScale: displayScale)
+                                  factor: factor, view: fitArea, displayScale: displayScale, enlarge: model.enlargesSmall)
     }
 
     private func pixelSize(_ image: CGImage) -> CGSize {

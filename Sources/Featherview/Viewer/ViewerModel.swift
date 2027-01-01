@@ -57,6 +57,8 @@ final class ViewerModel {
     private(set) var isOpening = false { didSet { updateAvailability() } }
     var showInfo = false
     private(set) var zoom = Zoom(ViewerModel.fitMode)
+    /// View › Enlarge Small Images to Fit; the view keeps it in step with the setting.
+    var enlargesSmall = AppSettings.enlargeSmall.value()
     /// The zoom the canvas draws `image` at: a new file's reset to the fit mode reaches it with that file's image,
     /// so the picture being left doesn't zoom (or animate) on its way out.
     private(set) var shownZoom = Zoom(ViewerModel.fitMode)
@@ -87,8 +89,13 @@ final class ViewerModel {
     var zoomPercent: Int? {
         if case .factor(let factor) = zoom { return ZoomSteps.percent(factor) }
         guard let size = fileInfo?.pixelSize ?? unsavedSize else { return nil }
-        let factor = self.factor(for: size) ?? ZoomSteps.fitFactor(image: size, view: viewSize, displayScale: displayScale)
+        let factor = self.factor(for: size) ?? fitFactor(for: size)
         return ZoomSteps.percent(factor)
+    }
+
+    /// The factor fit mode shows an image of `size` (its full pixel size) at.
+    private func fitFactor(for size: CGSize) -> Double {
+        ZoomSteps.fitFactor(image: size, view: viewSize, displayScale: displayScale, enlarge: enlargesSmall)
     }
 
     /// The zoom factor an image of `size` (its full pixel size) shows at; nil at fit, which decodes at fit size.
@@ -651,7 +658,7 @@ final class ViewerModel {
     func zoom(by multiplier: Double) {
         if let session = secondLeads {
             let shown: Double? = if case .factor(let factor) = session.ownZoom { factor } else {
-                session.info?.pixelSize.map { ZoomSteps.fitFactor(image: $0, view: viewSize, displayScale: displayScale) }
+                session.info?.pixelSize.map { fitFactor(for: $0) }
             }
             if let shown { setSecondZoom(.factor(ZoomSteps.step(shown, by: multiplier)), session) }
             return
@@ -661,12 +668,12 @@ final class ViewerModel {
             return
         }
         if let unsavedSize {
-            let shown = factor(for: unsavedSize) ?? ZoomSteps.fitFactor(image: unsavedSize, view: viewSize, displayScale: displayScale)
+            let shown = factor(for: unsavedSize) ?? fitFactor(for: unsavedSize)
             return setZoom(.factor(ZoomSteps.step(shown, by: multiplier)))
         }
         guard let url = list.current else { return }
         func step(from size: CGSize?) {
-            let shown = size.map { factor(for: $0) ?? ZoomSteps.fitFactor(image: $0, view: viewSize, displayScale: displayScale) } ?? 1
+            let shown = size.map { factor(for: $0) ?? fitFactor(for: $0) } ?? 1
             setZoom(.factor(ZoomSteps.step(shown, by: multiplier)))
         }
         // Page 0's prefetched read; while a rotation or flip is pending it still has the old orientation.
@@ -1736,7 +1743,7 @@ final class ViewerModel {
             // Pane 1's details are the previous file's until its decode lands: pane 2 keeps its zoom meanwhile.
             return compareSession.info?.url == compareSession.url ? compareSession.lastMatched.map { .factor($0) } ?? .fit : .fit
         }
-        let factor = self.factor(for: first) ?? ZoomSteps.fitFactor(image: first, view: viewSize, displayScale: displayScale)
+        let factor = self.factor(for: first) ?? fitFactor(for: first)
         let matched = CompareSync.matchedFactor(factor, first: first, second: second)
         compareSession.lastMatched = matched
         return .factor(matched)
@@ -1772,7 +1779,7 @@ final class ViewerModel {
         case .factor(let factor): return ZoomSteps.percent(factor)
         case .fit, .fillWidth, .fillHeight:
             guard let size = compareSession?.info?.pixelSize else { return nil }
-            return ZoomSteps.percent(ZoomSteps.fitFactor(image: size, view: viewSize, displayScale: displayScale))
+            return ZoomSteps.percent(fitFactor(for: size))
         }
     }
 

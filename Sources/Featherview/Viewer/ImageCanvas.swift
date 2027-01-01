@@ -93,6 +93,8 @@ struct ImageCanvas: NSViewRepresentable {
     var onCommit: @MainActor (CGImage) -> Void = { _ in }
     /// False in compare: two panes animating apart would drift, so zoom steps are cuts there.
     var animatesZoom = true
+    /// Fit also enlarges small pictures, so one turned a quarter may grow.
+    var enlarges = false
     /// In compare: pans this pane in step with the other one.
     var compareLink: CompareLink? = nil
     var pane: CompareSession.Pane = .first
@@ -211,7 +213,8 @@ struct ImageCanvas: NSViewRepresentable {
         let clearSize = CGSize(width: scrollView.contentView.bounds.width - contentInsets.left - contentInsets.right,
                                height: scrollView.contentView.bounds.height - contentInsets.top - contentInsets.bottom)
         let turnScale = zoom == .fit && transform.turns % 2 != 0 && size.width > 0 && size.height > 0
-            ? min(1, clearSize.width / size.height, clearSize.height / size.width) : 1
+            ? min(enlarges ? ZoomSteps.range.upperBound * pixelWidth / (size.width * displayScale) : 1,
+                  clearSize.width / size.height, clearSize.height / size.width) : 1
         // A flip shows at once, also the half turn a vertical one carries.
         let flipped = view.mirror(transform.mirrored)
         view.turn(to: transform.turns, scale: turnScale, animated: sameImage && !reduceMotion && !flipped)

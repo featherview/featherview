@@ -18,15 +18,16 @@ Next:
 - Fix what beta testers find. Please tell us in
   [Beta feedback](https://github.com/featherview/featherview/discussions/categories/beta-feedback).
 - Signed and notarized releases, so the first launch needs no extra step. George Saadé sponsors the first
-  year of Apple's $99/year developer membership; the account is being set up.
+  year of Apple's $99/year developer membership; the account is set up and signing is being tested.
+- View › Enlarge Small Images to Fit: an option to show small pictures as large as the window (done).
 
 ## Planned
 
 - **1.0: polish and hardening.** No new features until 1.0: fixing what early users report, a
   simplify pass over the older code (done), checks for stability, memory and speed on more real-world
   files, and translations checked by a second AI (corrections from native speakers are welcome in
-  [Discussions](https://github.com/featherview/featherview/discussions)). A notarized download follows
-  once the developer account is set up.
+  [Discussions](https://github.com/featherview/featherview/discussions)). A notarized download comes
+  before that.
 - **After 1.0: your requests.** Missing something? Ask in
   [Discussions](https://github.com/featherview/featherview/discussions); the most-wanted ideas go here.
   First candidate: [select and copy text in pictures](https://github.com/featherview/featherview/discussions/7),

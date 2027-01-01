@@ -35,7 +35,8 @@ keepers. Especially people coming from Windows, where a fast viewer was one doub
   A multi-page file always opens on page 1.
 - The whole app is light or dark: Appearance in Settings is System (the default), Light or Dark.
   The background is Graphite (#1c1c20, the app icon's tile) in dark and Grey (#e7e7ec) in light; no
-  other colours. Fit mode shrinks large images to the window and never enlarges small ones.
+  other colours. Fit mode shrinks large images to the window and doesn't enlarge small ones (unless
+  Enlarge Small Images to Fit is on).
 - The canvas fills the whole window, under the toolbar and the status strip. Fit mode keeps the
   image clear of both (it fits the area between them); a zoomed or panned image slides under them,
   so the glass takes its colour from the picture. The system's scroll edge effect dims the picture
@@ -54,6 +55,9 @@ keepers. Especially people coming from Windows, where a fast viewer was one doub
   remembered). Actual Size (1), + / − and pinch zoom only the image shown. With Keep Zoom off, every new
   image (next, previous, first, last, after Trash or a move, a page, opening a file or folder, a new
   window) starts in the fit mode at its start edge.
+- Enlarge Small Images to Fit (View menu, ticked while on; default off, remembered): Zoom to Fit also enlarges
+  images smaller than the fit area to it, up to 1600 %. It changes the image shown at once, in every window, and
+  applies wherever Zoom to Fit does (slideshow and compare too). The other fit modes enlarge anyway; no key.
 - Keep Zoom (View › Keep Zoom, ⇧L, ticked while on; default off, remembered): a new image keeps the
   zoom of the one before, factor or fit mode, and its scroll position: the point at the centre of the
   clear area keeps its fraction of the picture's width and height, so a same-sized series shows the
@@ -165,7 +169,7 @@ Like Finder and Preview, File holds what acts on the file (Open, Open Recent, Sa
 Copy to Folder…, Move to Trash, Show in Finder, Open With, Always Open with Featherview, Batch Convert…) and Image
 what moves through or changes the picture (Next / Previous, pages and frames, rotate and flip, Adjust Date
 Taken…, Set as Desktop Picture, Show Info, All Metadata…). View lists "Zoom to Fit  (0)", "Actual Size  (1)", "Zoom to
-Width  (2)", "Zoom to Height  (3)", Zoom In, Zoom Out, then "Keep Zoom  (⇧L)"; Image has "Flip Horizontal  (H)"
+Width  (2)", "Zoom to Height  (3)", Zoom In, Zoom Out, then "Enlarge Small Images to Fit", "Keep Zoom  (⇧L)"; Image has "Flip Horizontal  (H)"
 and "Flip Vertical  (V)" after the rotate items. File starts with New from Clipboard, Open…, Open Recent, Compare With… (and Stop Comparing while
 comparing); Rename…
 and Share follow Save As…. View has Sort By, then "Refresh  (F5)" (⌘R), then Follow New Files, then the slideshow items; Image ›

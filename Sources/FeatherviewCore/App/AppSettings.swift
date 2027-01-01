@@ -47,6 +47,8 @@ public enum AppSettings {
     public static let thumbnailSize = Setting(key: "thumbnailSize", defaultValue: ThumbnailSize.standard)
     /// Where every new image starts: a `FitMode` raw value, set by Zoom to Fit / Width / Height.
     public static let fitMode = Setting(key: "fitMode", defaultValue: FitMode.fit.rawValue)
+    /// View › Enlarge Small Images to Fit: Zoom to Fit also enlarges images smaller than the window.
+    public static let enlargeSmall = Setting(key: "enlargeSmall", defaultValue: false)
     /// View › Keep Zoom: a new image keeps the zoom and scroll position of the one before.
     public static let keepZoom = Setting(key: "keepZoom", defaultValue: false)
     /// View › Zoom and Pan in Step while comparing two images.
@@ -108,6 +110,7 @@ public enum AppSettings {
             zoomStepPercent.key: zoomStepPercent.defaultValue,
             thumbnailSize.key: thumbnailSize.defaultValue,
             fitMode.key: fitMode.defaultValue,
+            enlargeSmall.key: enlargeSmall.defaultValue,
             keepZoom.key: keepZoom.defaultValue,
             compareInStep.key: compareInStep.defaultValue,
             sortKey.key: sortKey.defaultValue,

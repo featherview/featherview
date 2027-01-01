@@ -27,6 +27,7 @@ struct ViewerView: View {
             || (!model.isOpening && model.list.current == nil)
     }
     @AppStorage(AppSettings.checkerboard.key) private var checkerboard = AppSettings.checkerboard.defaultValue
+    @AppStorage(AppSettings.enlargeSmall.key) private var enlargeSmall = AppSettings.enlargeSmall.defaultValue
     @AppStorage(AppSettings.showOverlay.key) private var showOverlay = AppSettings.showOverlay.defaultValue
     @AppStorage(AppSettings.overlayTemplate.key) private var overlayTemplate = AppSettings.overlayTemplate.defaultValue
     @AppStorage(AppSettings.hidePointer.key) private var hidePointer = AppSettings.hidePointer.defaultValue
@@ -136,7 +137,8 @@ struct ViewerView: View {
                     onDoubleClick: model.toggleFullScreen, onPinch: model.zoom(by:), onSwipe: swiped,
                     onClick: clickedImage,
                     onFirstDraw: { toolbarReady = true; model.firstImageDrawn() },
-                    onCommit: model.imageCommitted, animatesZoom: animatesZoom, compareLink: model.compareLink,
+                    onCommit: model.imageCommitted, animatesZoom: animatesZoom,
+                    enlarges: model.enlargesSmall, compareLink: model.compareLink,
                     region: model.region, byParts: model.regionStep != nil, fullPixelSize: fullSize, onVisibleRect: model.visibleRectChanged)
             .contextMenu { ImageContextMenu(model: model) }
             // Under the glass toolbar and the status strip; `insets` keeps a fit image clear of them.
@@ -171,6 +173,7 @@ struct ViewerView: View {
         .onChange(of: displayScale, initial: true) { model.displayScale = displayScale }
         .onChange(of: model.unsaved != nil) { model.window?.isDocumentEdited = $1 }
         // An album keeps its own order.
+        .onChange(of: enlargeSmall, initial: true) { model.enlargesSmall = $1 }
         .onChange(of: sortKey) { model.applySortOrder() }
         .onChange(of: sortAscending) { model.applySortOrder() }
         // Not set on the window directly: SwiftUI puts the scene's title back on its next update.
@@ -344,7 +347,7 @@ struct ViewerView: View {
         .onChange(of: model.slideshowState != nil) { if $1 { hidePointerInFullScreen() } }
     }
 
-    /// Fit shrinks large images to the view; a zoom factor (or a fill mode's, from the fit area) scales the file's
+    /// Fit shrinks large images to the view and enlarges small ones only when asked; a zoom factor (or a fill mode's, from the fit area) scales the file's
     /// full pixel size, so a smaller decode shown while the full one loads already has its final size (never
     /// another file's size).
     private func drawSize(_ image: CGImage) -> CGSize {
@@ -355,7 +358,7 @@ struct ViewerView: View {
         case .fillHeight: ZoomSteps.fillFactor(image: pixelSize(image), view: fitArea, displayScale: displayScale, mode: .height)
         }
         return ZoomSteps.drawSize(decoded: CGSize(width: image.width, height: image.height), full: fullSize,
-                                  factor: factor, view: fitArea, displayScale: displayScale)
+                                  factor: factor, view: fitArea, displayScale: displayScale, enlarge: model.enlargesSmall)
     }
 
     /// The strip ends 16 pt before an open info panel.
@@ -938,6 +941,7 @@ struct ViewerCommands: Commands {
     @Environment(\.openWindow) private var openWindow
     @AppStorage(toolbarHiddenKey) private var toolbarHidden = false
     @AppStorage(statusBarHiddenKey) private var statusBarHidden = false
+    @AppStorage(AppSettings.enlargeSmall.key) private var enlargeSmall = AppSettings.enlargeSmall.defaultValue
     @AppStorage(AppSettings.keepZoom.key) private var keepZoom = AppSettings.keepZoom.defaultValue
     /// Bumped after a claim, so the menu asks LaunchServices again for the current file's type.
     @State private var claims = 0
@@ -1137,6 +1141,7 @@ struct ViewerCommands: Commands {
                 .disabled(model?.availability.canZoom != true)
             }
             Divider()
+            Toggle("Enlarge Small Images to Fit", isOn: $enlargeSmall)
             Toggle("Keep Zoom  (⇧L)", isOn: $keepZoom)
             Divider()
             SortMenu()

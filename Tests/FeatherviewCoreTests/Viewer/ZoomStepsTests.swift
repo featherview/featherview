@@ -5,9 +5,9 @@ import Testing
 @Suite struct ZoomStepsTests {
     @Test func fitFactorIsTheScaleOnScreen() {
         #expect(ZoomSteps.fitFactor(image: CGSize(width: 6000, height: 4000),
-                                    view: CGSize(width: 1200, height: 900), displayScale: 1) == 0.2)
+                                    view: CGSize(width: 1200, height: 900), displayScale: 1, enlarge: false) == 0.2)
         #expect(ZoomSteps.fitFactor(image: CGSize(width: 4000, height: 3000),
-                                    view: CGSize(width: 1000, height: 1000), displayScale: 2) == 0.5)
+                                    view: CGSize(width: 1000, height: 1000), displayScale: 2, enlarge: false) == 0.5)
     }
 
     @Test func clampedKeepsTheRange() {
@@ -20,12 +20,12 @@ import Testing
 
     @Test func fitNeverEnlarges() {
         #expect(ZoomSteps.fitFactor(image: CGSize(width: 100, height: 100),
-                                    view: CGSize(width: 1000, height: 1000), displayScale: 2) == 1)
+                                    view: CGSize(width: 1000, height: 1000), displayScale: 2, enlarge: false) == 1)
     }
 
     @Test func zoomOutFromFitShrinks() {
         let fit = ZoomSteps.fitFactor(image: CGSize(width: 6000, height: 4000),
-                                      view: CGSize(width: 1200, height: 900), displayScale: 1)
+                                      view: CGSize(width: 1200, height: 900), displayScale: 1, enlarge: false)
         #expect(abs(ZoomSteps.step(fit, by: 1 / 1.1) - 0.2 / 1.1) < 1e-9)
         #expect(abs(ZoomSteps.step(fit, by: 1.1) - 0.22) < 1e-9)
     }
@@ -49,25 +49,43 @@ import Testing
 
     @Test func zoomDrawSizeUsesFullPixels() {
         let size = ZoomSteps.drawSize(decoded: CGSize(width: 4344, height: 2896), full: CGSize(width: 8688, height: 5792),
-                                      factor: 0.44, view: CGSize(width: 1500, height: 900), displayScale: 2)
+                                      factor: 0.44, view: CGSize(width: 1500, height: 900), displayScale: 2, enlarge: false)
         #expect(near(size, CGSize(width: 1911.36, height: 1274.24)))
     }
 
     @Test func zoomDrawSizeWithoutFullUsesDecoded() {
         let size = ZoomSteps.drawSize(decoded: CGSize(width: 4344, height: 2896), full: nil,
-                                      factor: 0.44, view: CGSize(width: 1500, height: 900), displayScale: 2)
+                                      factor: 0.44, view: CGSize(width: 1500, height: 900), displayScale: 2, enlarge: false)
         #expect(near(size, CGSize(width: 955.68, height: 637.12)))
     }
 
     @Test func fitDrawSizeNeverEnlargesAndShrinksToTheView() {
         // Small image: never enlarged.
         #expect(ZoomSteps.drawSize(decoded: CGSize(width: 400, height: 300), full: CGSize(width: 400, height: 300),
-                                   factor: nil, view: CGSize(width: 1500, height: 900), displayScale: 2)
+                                   factor: nil, view: CGSize(width: 1500, height: 900), displayScale: 2, enlarge: false)
                 == CGSize(width: 200, height: 150))
         // Large image: shrunk to the view, from the decoded pixels, rounded.
         #expect(ZoomSteps.drawSize(decoded: CGSize(width: 4344, height: 2896), full: CGSize(width: 8688, height: 5792),
-                                   factor: nil, view: CGSize(width: 1500, height: 900), displayScale: 2)
+                                   factor: nil, view: CGSize(width: 1500, height: 900), displayScale: 2, enlarge: false)
                 == CGSize(width: 1350, height: 900))
+    }
+
+    @Test func fitEnlargesSmallImagesWhenAsked() {
+        let view = CGSize(width: 1500, height: 900)
+        func factor(_ image: CGSize) -> Double { ZoomSteps.fitFactor(image: image, view: view, displayScale: 2, enlarge: true) }
+        func size(_ image: CGSize) -> CGSize {
+            ZoomSteps.drawSize(decoded: image, full: image, factor: nil, view: view, displayScale: 2, enlarge: true)
+        }
+        // Fills the side that is reached first; the percentage shown matches the size drawn.
+        #expect(factor(CGSize(width: 400, height: 300)) == 6)
+        #expect(size(CGSize(width: 400, height: 300)) == CGSize(width: 1200, height: 900))
+        // An icon stops at the largest zoom.
+        #expect(factor(CGSize(width: 16, height: 16)) == 16)
+        #expect(size(CGSize(width: 16, height: 16)) == CGSize(width: 128, height: 128))
+        // Large images shrink as without it.
+        let large = CGSize(width: 8688, height: 5792)
+        #expect(factor(large) == ZoomSteps.fitFactor(image: large, view: view, displayScale: 2, enlarge: false))
+        #expect(size(large) == CGSize(width: 1350, height: 900))
     }
 
     @Test func placeholderSmoothsAtActualSizeOfTheFullFile() {
@@ -82,7 +100,7 @@ import Testing
         #expect(ZoomSteps.pixelSize(decoded: CGSize(width: 2896, height: 4344), full: CGSize(width: 4344, height: 2896))
                 == CGSize(width: 2896, height: 4344))
         #expect(ZoomSteps.drawSize(decoded: CGSize(width: 2896, height: 4344), full: CGSize(width: 4344, height: 2896),
-                                   factor: 1, view: CGSize(width: 1500, height: 900), displayScale: 2)
+                                   factor: 1, view: CGSize(width: 1500, height: 900), displayScale: 2, enlarge: false)
                 == CGSize(width: 1448, height: 2172))
         // A decode step rounds each side; that still counts as the same file.
         #expect(ZoomSteps.pixelSize(decoded: CGSize(width: 543, height: 362), full: CGSize(width: 4345, height: 2897))
@@ -112,7 +130,7 @@ import Testing
     @Test func fitModeFitIsFitFactor() {
         let image = CGSize(width: 8688, height: 5792)
         #expect(ZoomSteps.fillFactor(image: image, view: view, displayScale: 2, mode: .fit)
-                == ZoomSteps.fitFactor(image: image, view: view, displayScale: 2))
+                == ZoomSteps.fitFactor(image: image, view: view, displayScale: 2, enlarge: false))
     }
 
     @Test func startOriginTop() {

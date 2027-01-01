@@ -17,19 +17,19 @@ public enum ZoomSteps {
     /// `factor` as a whole percentage, the way the viewer shows it.
     public static func percent(_ factor: Double) -> Int { Int((factor * 100).rounded()) }
 
-    /// The factor fit mode shows an image at. Fit shrinks to the view and never enlarges.
-    public static func fitFactor(image: CGSize, view: CGSize, displayScale: Double) -> Double {
+    /// The factor fit mode shows an image at: shrunk to the view, and with `enlarge` also enlarged to it, within `range`.
+    public static func fitFactor(image: CGSize, view: CGSize, displayScale: Double, enlarge: Bool) -> Double {
         guard image.width > 0, image.height > 0 else { return 1 }
-        return min(1, view.width * displayScale / image.width, view.height * displayScale / image.height)
+        return min(enlarge ? range.upperBound : 1, view.width * displayScale / image.width, view.height * displayScale / image.height)
     }
 
     /// The factor that makes one side of the image fill `view` (enlarging small images), within `range`.
-    /// `.fit` is `fitFactor`.
+    /// `.fit` is `fitFactor` without enlarging.
     public static func fillFactor(image: CGSize, view: CGSize, displayScale: Double, mode: FitMode) -> Double {
         guard image.width > 0, image.height > 0, view.width > 0, view.height > 0 else { return 1 }
         let factor: Double
         switch mode {
-        case .fit: return fitFactor(image: image, view: view, displayScale: displayScale)
+        case .fit: return fitFactor(image: image, view: view, displayScale: displayScale, enlarge: false)
         case .width: factor = view.width * displayScale / image.width
         case .height: factor = view.height * displayScale / image.height
         }
@@ -74,14 +74,14 @@ public enum ZoomSteps {
         return sameShape ? full : decoded
     }
 
-    /// Points to draw `decoded` at. Fit: from `decoded`, shrunk to `view`, never enlarged.
+    /// Points to draw `decoded` at. Fit: from `decoded`, shrunk to `view`, enlarged to it only with `enlarge`.
     /// Factor: from `full` (the file's displayed pixel size) when known, so a smaller decode shown
     /// while the full one loads already has its final size; from `decoded` when `full` is nil.
     public static func drawSize(decoded: CGSize, full: CGSize?, factor: Double?, view: CGSize,
-                                displayScale: Double) -> CGSize {
+                                displayScale: Double, enlarge: Bool) -> CGSize {
         guard let factor else {
             let points = CGSize(width: decoded.width / displayScale, height: decoded.height / displayScale)
-            let scale = min(1, view.width / max(points.width, 1), view.height / max(points.height, 1))
+            let scale = min(enlarge ? range.upperBound : 1, view.width / max(points.width, 1), view.height / max(points.height, 1))
             return CGSize(width: (points.width * scale).rounded(), height: (points.height * scale).rounded())
         }
         let pixels = pixelSize(decoded: decoded, full: full)
