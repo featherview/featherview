@@ -20,9 +20,6 @@ Next:
 
 - Fix what beta testers find. Please tell us in
   [Beta feedback](https://github.com/featherview/featherview/discussions/categories/beta-feedback).
-- Signed and notarized releases, so the first launch needs no extra step (done). George Saadé sponsors
-  the first year of Apple's $99/year developer membership.
-- View › Enlarge Small Images to Fit: an option to show small pictures as large as the window (done).
 
 ## Planned
 
