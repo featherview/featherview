@@ -66,7 +66,7 @@ toolbar, title bar and glass with it. Use system dynamic colours where one exist
 | Toolbar groups, strip | `.glassEffect(.regular, in: .capsule)`, groups in one `GlassEffectContainer` | `NSVisualEffectView` `.hudWindow` (dark) / `.popover` (light), `.withinWindow`, masked to the capsule | Hairline on 14/15 only (glass draws its own edge on 26); E2 shadow on both. |
 | Info panel | `.glassEffect(.regular, in: .rect(cornerRadius: 16))` | same material, 16 pt mask | Panel fill token on top of the material at 25 % to steady text over the picture edge. |
 | Folder chooser, F7 sheet | `.glassEffect(.regular, in: .rect(cornerRadius: 16))` | `.hudWindow` / `.sheet` | Sheet fill token on top: small grey text has to read over any picture. No dimming scrim behind: the picture stays readable. |
-| Selected rows, key caps | Plain fills from the tokens (no glass inside glass). | same | Selection: accent at 100 %, on-accent text, 8–9 pt radius, as in system lists. |
+| Selected rows, key caps | Plain fills from the tokens (no glass inside glass). | same | Selection: accent at 100 %, on-accent text, secondary text too in system lists, 8–9 pt radius, as in system lists. |
 
 ## Elevation
 

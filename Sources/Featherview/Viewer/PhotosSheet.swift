@@ -72,12 +72,12 @@ struct PhotosAlbumSheet: View {
             VStack(alignment: .leading) {
                 Text(verbatim: row.name).font(Theme.row).lineLimit(1)
                 if let subtitle = PhotosSheet.subtitle(row) {
-                    Text(verbatim: subtitle).font(Theme.hint).foregroundStyle(Theme.labelSecondary).lineLimit(1)
+                    Text(verbatim: subtitle).font(Theme.hint).foregroundStyle(ListRowSecondary()).lineLimit(1)
                 }
             }
             Spacer(minLength: 0)
             if let count = counts[row.id] {
-                Text(count, format: .number).font(Theme.rowValue).foregroundStyle(Theme.labelSecondary)
+                Text(count, format: .number).font(Theme.rowValue).foregroundStyle(ListRowSecondary())
             }
         }
         .tag(row.id)

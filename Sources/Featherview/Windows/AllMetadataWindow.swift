@@ -209,7 +209,7 @@ private struct MetadataRow: View {
                 Text(verbatim: entry.label)
                 Text(verbatim: entry.tag)
                     .font(.caption.monospaced())
-                    .foregroundStyle(Theme.labelSecondary)
+                    .foregroundStyle(ListRowSecondary())
             }
             Spacer(minLength: Theme.panelGap)
             Text(verbatim: entry.value)

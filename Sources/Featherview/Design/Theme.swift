@@ -474,3 +474,11 @@ private struct ElevationShadow: ViewModifier {
         }
     }
 }
+
+/// Secondary text in a system `List` row: on the accent of a selected row it takes the row's own text colour,
+/// which the system keeps readable there.
+struct ListRowSecondary: ShapeStyle {
+    func resolve(in environment: EnvironmentValues) -> AnyShapeStyle {
+        environment.backgroundProminence == .increased ? AnyShapeStyle(.primary) : AnyShapeStyle(Theme.labelSecondary)
+    }
+}
