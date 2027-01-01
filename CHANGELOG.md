@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0 – 2027-01-01
+
+- Featherview now opens like any other app: no Terminal line and no Open Anyway after downloading.
+- After this update, Open from Photos users may be asked about the library once more, then never again.
+- New View › Enlarge Small Images to Fit fills the window; selected-row counts and tags are easier to read.
+- Signed and notarized by Apple. George Saadé sponsors the first year of the Apple fee, thank you! Even $5 once helps with the years after: github.com/sponsors/mynetx.
+
 ## 0.15.0 – 2026-12-28
 
 - Security fixes: the bundled JPEG XL, JPEG XR and automatic update components are now up to date.

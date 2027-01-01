@@ -7,11 +7,14 @@ Where Featherview is going. Ideas and wishes are welcome in
 
 0.15 has everything planned for 1.0: the viewer, thumbnail grid, slideshow, compare, batch
 conversion, the extra formats with Finder previews, the info panel with histogram and place names,
-31 languages and automatic updates. New in 0.15:
+31 languages and automatic updates. New in 0.16:
 
-- Security updates for the bundled JPEG XL, JPEG XR and automatic update components
-- Move to Folder, Copy to Folder and the folder chooser fit small windows and are easier to read
-  over any picture
+- Featherview now opens like any other app: after the download, you need neither a Terminal line nor
+  Open Anyway.
+- After this one update, macOS may ask about your Photos library once more if you use Open from
+  Photos, and from then on it remembers your answer across updates.
+- View › Enlarge Small Images to Fit shows small pictures as large as the window, and the counts and
+  tags on selected rows in Open from Photos and All Metadata are easier to read.
 
 Next:
 
