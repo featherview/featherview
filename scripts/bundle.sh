@@ -20,7 +20,12 @@ BINDIR="$(swift build -c "$CONFIG" --show-bin-path $LINK)"
 # Signs with the edition's certificate; the hardened runtime and Apple's timestamp are what notarization asks for.
 # An ad-hoc signature has no team, so under the hardened runtime the app couldn't load Sparkle: neither there.
 sign() {
-  if [ "$SIGN" = - ]; then codesign --force --sign - "$@"; else codesign --force --sign "$SIGN" --options runtime --timestamp "$@"; fi
+  if [ "$SIGN" = - ]; then codesign --force --sign - "$@"; return; fi
+  for try in 1 2 3; do  # Apple's timestamp server now and then doesn't answer
+    codesign --force --sign "$SIGN" --options runtime --timestamp "$@" && return
+    sleep 5
+  done
+  return 1
 }
 appex() {
   swift build -c "$CONFIG" --product "$1" $LINK
@@ -40,6 +45,8 @@ appex() {
 bundle() {
   . "Resources/Editions/$1.conf"
   [ "$CONFIG" = release ] || SIGN=-
+  # Anyone can build from source: without the maintainer's certificate the app is signed for this Mac.
+  [ "$SIGN" = - ] || security find-identity -v | grep -q "\"$SIGN: " || { echo "No \"$SIGN\" certificate: signed for this Mac only"; SIGN=-; }
   swift build -c "$CONFIG" --product "$PRODUCT" $LINK
   rm -rf "$APP"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
