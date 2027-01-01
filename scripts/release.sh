@@ -76,7 +76,7 @@ jq -e .structured_output.title "$WORK/out.json" >/dev/null || die "Claude return
 field() { jq -r ".structured_output.$1" "$WORK/out.json"; }
 BUMP=$(field bump) WHY=$(field why) TITLE=$(field title) NOTES=$(field notes) ROADMAP=$(field roadmap)
 # Fixed text, never the model's: the sponsor's name goes into every release of the sponsored year.
-NOTES+=$'\n- Notarized releases are on the way; then the first-open step and the Photos question after each update go away. George Saadé sponsors the first year of the Apple fee, thank you! Even $5 once helps with the years after: github.com/sponsors/mynetx.'
+NOTES+=$'\n- Signed and notarized by Apple. George Saadé sponsors the first year of the Apple fee, thank you! Even $5 once helps with the years after: github.com/sponsors/mynetx.'
 IFS=. read -r MA MI PA <<<"$PREV"
 case $BUMP in
   MAJOR) NEW=$((MA + 1)).0.0 ;;

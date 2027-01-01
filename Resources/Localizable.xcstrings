@@ -36092,190 +36092,6 @@
         }
       }
     },
-    "Before the first open: double-click “Read Me First”. Featherview isn’t notarized by Apple yet, so macOS blocks it once. The file has the one line to paste into Terminal that lets it open, on any account." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قبل أول فتح: انقر نقرًا مزدوجًا على «Read Me First». ‏Featherview غير موثّق من Apple بعد، لذا يحظره macOS مرة واحدة. يحتوي الملف على السطر الذي تلصقه في Terminal ليُفتح، على أي حساب."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abans d’obrir-lo per primer cop: fes doble clic a «Read Me First». El Featherview encara no està notaritzat per Apple, i el macOS el bloqueja una vegada. El fitxer té la línia per enganxar al Terminal perquè s’obri, en qualsevol compte."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Před prvním otevřením: dvakrát klikněte na „Read Me First“. Featherview zatím není notarizován Applem, takže ho macOS jednou zablokuje. Soubor obsahuje jediný řádek, který stačí vložit do Terminálu, abyste mohli Featherview otevřít z libovolného účtu."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Før du åbner appen første gang: Dobbeltklik på “Read Me First”. Featherview er endnu ikke notarbekræftet af Apple, så macOS blokerer det én gang. Filen indeholder den kommando, du skal indsætte i Terminal for at kunne åbne appen på enhver konto."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vor dem ersten Öffnen: Doppelklicke auf „Read Me First“. Featherview ist noch nicht von Apple notarisiert, darum blockiert macOS es einmal. Die Datei enthält die Zeile, die du ins Terminal einfügen musst, damit sich Featherview in jedem Benutzerkonto öffnen lässt."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Πριν από το πρώτο άνοιγμα: κάντε διπλό κλικ στο «Read Me First». Το Featherview δεν έχει ακόμη επικυρωθεί από την Apple, γι’ αυτό το macOS το μπλοκάρει μία φορά. Το αρχείο περιέχει τη γραμμή που πρέπει να επικολλήσετε στο Τερματικό για να ανοίξει το Featherview, σε οποιονδήποτε λογαριασμό."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Antes de abrirlo por primera vez: haz doble clic en «Read Me First». Featherview aún no está notarizado por Apple, así que macOS lo bloquea una vez. El archivo tiene la línea para pegar en Terminal que permite abrirlo, en cualquier cuenta."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ennen ensimmäistä avausta: kaksoisosoita ”Read Me First”. Apple ei ole vielä notarisoinut Featherview’ta, joten macOS estää sen kerran. Tiedostossa on rivi, jonka liität Päätteeseen, jotta appi avautuu millä tahansa tilillä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avant la première ouverture : double-cliquez sur « Read Me First ». Featherview n’est pas encore notarisé par Apple, donc macOS le bloque une fois. Le fichier contient la ligne à coller dans Terminal pour l’ouvrir, sur n’importe quel compte."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "לפני הפתיחה הראשונה: לחצו פעמיים על ״Read Me First״. ‏Featherview עדיין לא קיבל אישור אבטחה מ־Apple, ולכן macOS חוסם אותו פעם אחת. בקובץ מופיעה השורה שיש להדביק ב־Terminal כדי לאפשר את פתיחת היישום בכל חשבון."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पहली बार खोलने से पहले: “Read Me First” पर डबल-क्लिक करें। Featherview अभी Apple से नोटराइज़ नहीं है, इसलिए macOS इसे एक बार रोकता है। फ़ाइल में टर्मिनल में चिपकाने वाली वह पंक्ति है जिससे यह किसी भी खाते पर खुल जाता है।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az első megnyitás előtt: kattints duplán a „Read Me First” fájlra. Az Apple még nem hitelesítette a Featherview-t, ezért a macOS egyszer letiltja. A fájlban van a Terminálba beillesztendő sor, amellyel bármely fiókon megnyílik."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sebelum pertama kali membuka app: klik dua kali “Read Me First”. Featherview belum dinotarisasi Apple, jadi macOS memblokirnya sekali. File itu berisi baris untuk ditempel di Terminal agar bisa dibuka, di akun apa pun."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prima della prima apertura: fai doppio clic su “Read Me First”. Featherview non è ancora notarizzato da Apple, quindi macOS lo blocca una volta. Il file contiene la riga da incollare nel Terminale per aprirlo, su qualsiasi account."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初めて開く前に：“Read Me First”をダブルクリックしてください。Featherview はまだ Apple の公証を受けていないため、macOS が一度ブロックします。このファイルに、どのアカウントでも開けるようにする“ターミナル”用の 1 行があります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Featherview를 처음 열기 전에 'Read Me First'를 이중 클릭하십시오. Featherview는 아직 Apple 공증을 받지 않아 macOS가 한 번 차단합니다. 이 파일에는 어느 계정에서나 앱을 열 수 있도록 터미널에 붙여 넣을 한 줄의 명령어가 들어 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sebelum dibuka kali pertama: dwiklik “Read Me First”. Featherview belum dinotarikan oleh Apple, jadi macOS menyekatnya sekali. Fail itu mengandungi baris untuk ditampal dalam Terminal supaya ia dibuka, pada mana-mana akaun."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voordat je de app voor het eerst opent: dubbelklik op ‘Read Me First’. Featherview is nog niet door Apple genotariseerd, dus macOS blokkeert de app één keer. Het bestand bevat de regel die je in Terminal moet plakken om de app met elk account te kunnen openen."
-          }
-        },
-        "pcm" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Before you open-am the first time, double-click “Read Me First”. Apple never notarize Featherview yet, so macOS go block-am one time. Inside that file na the one line wey you go paste for Terminal so e fit open, for any account."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przed pierwszym otwarciem: kliknij dwukrotnie „Read Me First”. Featherview nie jest jeszcze notaryzowany przez Apple, więc macOS raz go blokuje. Plik zawiera wiersz do wklejenia w Terminalu, który pozwala go otworzyć na każdym koncie."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Antes de abrir pela primeira vez: clique duas vezes em “Read Me First”. O Featherview ainda não foi notarizado pela Apple, então o macOS o bloqueia uma vez. O arquivo tem a linha para colar no Terminal que permite abri-lo, em qualquer conta."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Înainte de prima deschidere: fă dublu clic pe „Read Me First”. Featherview nu este încă notarizat de Apple, așa că macOS îl blochează o dată. Fișierul conține linia de lipit în Terminal care îl lasă să se deschidă, pe orice cont."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Перед первым открытием дважды нажмите «Read Me First». Приложение Featherview пока не заверено Apple, поэтому macOS один раз блокирует его запуск. В файле есть строка, которую нужно вставить в Терминал, чтобы приложение открывалось в любой учётной записи."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Innan du öppnar första gången: dubbelklicka på ”Read Me First”. Featherview är ännu inte notariserad av Apple, så macOS blockerar den en gång. Filen innehåller en kommandorad som du kan klistra in i Terminal för att kunna öppna appen, oavsett vilket konto du använder."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ก่อนเปิดครั้งแรก: คลิกสองครั้งที่ “Read Me First” Featherview ยังไม่ได้รับการรับรองจาก Apple macOS จึงบล็อกไว้หนึ่งครั้ง ในไฟล์มีบรรทัดสำหรับวางใน Terminal ที่ทำให้เปิดได้ในทุกบัญชี"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İlk açılıştan önce: “Read Me First” dosyasını çift tıklayın. Featherview henüz Apple tarafından onaylanmadığı için macOS onu bir kez engeller. Dosyada, her hesapta açılmasını sağlayan ve Terminal'e yapıştırılacak satır var."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Перед першим відкриттям: двічі клацніть «Read Me First». Featherview ще не нотаризований Apple, тому macOS один раз його блокує. У файлі є рядок для Термінала, після якого програма відкриється в будь-якому обліковому записі."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trước lần mở đầu tiên: bấm đúp vào “Read Me First”. Featherview chưa được Apple xác thực nên macOS chặn nó một lần. Tệp có dòng để dán vào Terminal giúp ứng dụng mở được, trên mọi tài khoản."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "首次打开前：请连按“Read Me First”。Featherview 尚未经过 Apple 公证，macOS 会拦截它一次。该文件里有一行可粘贴到“终端”的命令，在任何账户上都能让它打开。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一次打開前：請按兩下「Read Me First」。Featherview 尚未經過 Apple 公證，macOS 會阻擋它一次。該檔案裡有一行可貼到「終端機」的指令，在任何帳號上都能讓它打開。"
-          }
-        }
-      }
-    },
     "Bit depth" : {
       "localizations" : {
         "ar" : {
@@ -68131,186 +67947,186 @@
         }
       }
     },
-    "Featherview is free. If you like it, chip in towards the $99 a year Apple charges for notarization, so macOS stops warning when you open it." : {
+    "Featherview is free. If you like it, chip in towards the $99 a year Apple charges for notarization, so it keeps opening without a warning." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview مجاني. إن أعجبك، ساهم في الـ 99 دولارًا سنويًا التي تطلبها Apple للتوثيق، فيتوقف macOS عن التحذير عند فتحه."
+            "value" : "Featherview مجاني. إن أعجبك، ساهم في الـ 99 دولارًا سنويًا التي تطلبها Apple للتوثيق، ليظل يُفتح دون تحذير."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview és gratuït. Si t'agrada, contribueix als 99 € l'any que Apple cobra per la notarització, i el macOS deixarà d'avisar en obrir-lo."
+            "value" : "Featherview és gratuït. Si t'agrada, contribueix als 99 € l'any que Apple cobra per la notarització, perquè es continuï obrint sense cap avís."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview je zdarma. Pokud se vám líbí, přispějte na roční poplatek 99 USD, který Apple účtuje za notarizaci, aby macOS přestal při otevření varovat."
+            "value" : "Featherview je zdarma. Pokud se vám líbí, přispějte na roční poplatek 99 USD, který Apple účtuje za notarizaci, aby se dál otevíral bez varování."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview er gratis. Hvis du kan lide det, så giv et bidrag til de 99 USD om året, Apple tager for notarbekræftelse, så macOS holder op med at advare, når du åbner det."
+            "value" : "Featherview er gratis. Hvis du kan lide det, så giv et bidrag til de 99 USD om året, Apple tager for notarbekræftelse, så det fortsat åbner uden advarsel."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview ist gratis. Wenn es dir gefällt, gib etwas zu den 99 € im Jahr dazu, die Apple für die Notarisierung verlangt, damit macOS beim Öffnen nicht mehr warnt."
+            "value" : "Featherview ist gratis. Wenn es dir gefällt, gib etwas zu den 99 € im Jahr dazu, die Apple für die Notarisierung verlangt, damit es sich auch weiterhin ohne Warnung öffnet."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Featherview είναι δωρεάν. Αν σας αρέσει, συνεισφέρετε στα 99 € τον χρόνο που ζητά η Apple για την επικύρωση, ώστε το macOS να μην προειδοποιεί πια στο άνοιγμα."
+            "value" : "Το Featherview είναι δωρεάν. Αν σας αρέσει, συνεισφέρετε στα 99 € τον χρόνο που ζητά η Apple για την επικύρωση, ώστε να συνεχίσει να ανοίγει χωρίς προειδοποίηση."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview es gratis. Si te gusta, contribuye a los 99 € al año que Apple cobra por la notarización, y macOS dejará de avisar al abrirlo."
+            "value" : "Featherview es gratis. Si te gusta, contribuye a los 99 € al año que Apple cobra por la notarización, para que siga abriéndose sin avisos."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview on ilmainen. Jos pidät siitä, osallistu Applen notarisoinnin 99 € vuosimaksuun, niin macOS lakkaa varoittamasta avattaessa."
+            "value" : "Featherview on ilmainen. Jos pidät siitä, osallistu Applen notarisoinnin 99 € vuosimaksuun, jotta se avautuu jatkossakin ilman varoitusta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview est gratuit. Si vous l’appréciez, contribuez aux 99 € par an qu’Apple facture pour la notarisation, afin que macOS n’affiche plus d’avertissement à l’ouverture."
+            "value" : "Featherview est gratuit. Si vous l’appréciez, contribuez aux 99 € par an qu’Apple facture pour la notarisation, afin qu’il continue de s’ouvrir sans avertissement."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview חינמי. אם הוא מוצא חן בעיניכם, תרמו לכיסוי העלות השנתית בסך 99 דולר ש־Apple גובה לצורך אישור האבטחה של היישום, כדי ש־macOS יפסיק להציג אזהרה כשפותחים אותו."
+            "value" : "Featherview חינמי. אם הוא מוצא חן בעיניכם, תרמו לכיסוי העלות השנתית בסך 99 דולר ש־Apple גובה לצורך אישור האבטחה של היישום, כדי שימשיך להיפתח בלי אזהרה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview मुफ़्त है। अगर पसंद आए, तो नोटराइज़ेशन के लिए Apple के सालाना $99 में योगदान दें, ताकि खोलते समय macOS चेतावनी देना बंद कर दे।"
+            "value" : "Featherview मुफ़्त है। अगर पसंद आए, तो नोटराइज़ेशन के लिए Apple के सालाना $99 में योगदान दें, ताकि यह आगे भी बिना चेतावनी के खुलता रहे।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Featherview ingyenes. Ha tetszik, járulj hozzá az Apple évi 99 dolláros hitelesítési díjához, hogy a macOS ne figyelmeztessen megnyitáskor."
+            "value" : "A Featherview ingyenes. Ha tetszik, járulj hozzá az Apple évi 99 dolláros hitelesítési díjához, hogy továbbra is figyelmeztetés nélkül nyíljon meg."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview gratis. Jika Anda suka, bantu membayar biaya notarisasi sebesar $99 per tahun yang dikenakan Apple, agar macOS berhenti menampilkan peringatan saat Anda membukanya."
+            "value" : "Featherview gratis. Jika Anda suka, bantu membayar biaya notarisasi sebesar $99 per tahun yang dikenakan Apple, agar tetap terbuka tanpa peringatan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview è gratuito. Se ti piace, contribuisci ai 99 € l'anno che Apple chiede per la notarizzazione, così macOS smetterà di avvisare all'apertura."
+            "value" : "Featherview è gratuito. Se ti piace, contribuisci ai 99 € l'anno che Apple chiede per la notarizzazione, così continuerà ad aprirsi senza avvisi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview は無料です。気に入ったら、Apple の公証に必要な年間 99 ドルを少しご支援ください。開くときに macOS が警告しなくなります。"
+            "value" : "Featherview は無料です。気に入ったら、Apple の公証に必要な年間 99 ドルを少しご支援ください。これからも警告なしで開けるようになります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview는 무료입니다. 마음에 드신다면 Apple 공증에 드는 연 99달러를 조금 보태 주세요. 열 때 macOS가 더 이상 경고하지 않습니다."
+            "value" : "Featherview는 무료입니다. 마음에 드신다면 Apple 공증에 드는 연 99달러를 조금 보태 주세요. 앞으로도 경고 없이 열 수 있습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview percuma. Jika anda suka, sumbanglah untuk menampung yuran $99 setahun yang dikenakan Apple bagi pengesahan notari, supaya macOS berhenti memberi amaran semasa anda membukanya."
+            "value" : "Featherview percuma. Jika anda suka, sumbanglah untuk menampung yuran $99 setahun yang dikenakan Apple bagi pengesahan notari, supaya ia terus dibuka tanpa amaran."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview is gratis. Vind je het goed, draag dan bij aan de € 99 per jaar die Apple vraagt voor notarisatie, zodat macOS niet meer waarschuwt bij het openen."
+            "value" : "Featherview is gratis. Vind je het goed, draag dan bij aan de € 99 per jaar die Apple vraagt voor notarisatie, zodat het zonder waarschuwing blijft openen."
           }
         },
         "pcm" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview na free. If you like-am, abeg help small with the $99 wey Apple de collect every year for notarization, so macOS no go warn you again when you open-am."
+            "value" : "Featherview na free. If you like-am, abeg help small with the $99 wey Apple de collect every year for notarization, so e go still de open without any warning."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview jest darmowy. Jeśli ci się podoba, dorzuć się do 99 USD rocznie, których Apple wymaga za notaryzację, a macOS przestanie ostrzegać przy otwieraniu."
+            "value" : "Featherview jest darmowy. Jeśli ci się podoba, dorzuć się do 99 USD rocznie, których Apple wymaga za notaryzację, aby nadal otwierał się bez ostrzeżenia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Featherview é gratuito. Se você gostar, contribua com os US$ 99 por ano que a Apple cobra pela notarização, para o macOS parar de avisar ao abrir."
+            "value" : "O Featherview é gratuito. Se você gostar, contribua com os US$ 99 por ano que a Apple cobra pela notarização, para que ele continue abrindo sem avisos."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview este gratuit. Dacă îți place, contribuie la cei 99 USD pe an ceruți de Apple pentru notarizare, iar macOS nu va mai avertiza la deschidere."
+            "value" : "Featherview este gratuit. Dacă îți place, contribuie la cei 99 USD pe an ceruți de Apple pentru notarizare, ca să se deschidă în continuare fără avertisment."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview бесплатен. Если он вам нравится, помогите оплатить 99 $ в год, которые Apple берёт за заверение, и macOS перестанет предупреждать при открытии."
+            "value" : "Featherview бесплатен. Если он вам нравится, помогите оплатить 99 $ в год, которые Apple берёт за заверение, чтобы он и дальше открывался без предупреждений."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview är gratis. Om du gillar appen, bidra till de 99 USD om året som Apple tar för notarisering, så slutar macOS varna när du öppnar den."
+            "value" : "Featherview är gratis. Om du gillar appen, bidra till de 99 USD om året som Apple tar för notarisering, så att den även i fortsättningen öppnas utan varning."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview ใช้ฟรี ถ้าชอบ ช่วยสมทบค่ารับรองของ Apple ปีละ 99 ดอลลาร์ แล้ว macOS จะเลิกเตือนเมื่อเปิดแอป"
+            "value" : "Featherview ใช้ฟรี ถ้าชอบ ช่วยสมทบค่ารับรองของ Apple ปีละ 99 ดอลลาร์ เพื่อให้เปิดได้โดยไม่มีคำเตือนต่อไป"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview ücretsizdir. Beğendiysen, Apple'ın uygulama onayı için yılda istediği 99 dolara katkıda bulun; böylece macOS açılışta uyarmayı bırakır."
+            "value" : "Featherview ücretsizdir. Beğendiysen, Apple'ın uygulama onayı için yılda istediği 99 dolara katkıda bulun; böylece uyarı olmadan açılmaya devam eder."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview безкоштовний. Якщо він вам подобається, допоможіть сплатити 99 $ на рік, які Apple бере за нотаризацію, і macOS перестане попереджати під час відкриття."
+            "value" : "Featherview безкоштовний. Якщо він вам подобається, допоможіть сплатити 99 $ на рік, які Apple бере за нотаризацію, щоб він і далі відкривався без попереджень."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview miễn phí. Nếu bạn thích, hãy góp vào 99 USD mỗi năm Apple thu cho việc xác thực, để macOS thôi cảnh báo khi mở ứng dụng."
+            "value" : "Featherview miễn phí. Nếu bạn thích, hãy góp vào 99 USD mỗi năm Apple thu cho việc xác thực, để ứng dụng tiếp tục mở mà không có cảnh báo."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview 是免费的。如果你喜欢，请帮忙分担 Apple 每年 99 美元的公证费用，这样打开 Featherview 时 macOS 就不会再发出警告。"
+            "value" : "Featherview 是免费的。如果你喜欢，请帮忙分担 Apple 每年 99 美元的公证费用，让它今后也能在没有警告的情况下打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Featherview 是免費的。如果你喜歡，請協助分擔 Apple 每年 99 美元的公證費用，這樣在打開 Featherview 時，macOS 就不會再發出警告。"
+            "value" : "Featherview 是免費的。如果你喜歡，請協助分擔 Apple 每年 99 美元的公證費用，讓它今後也能在沒有警告的情況下打開。"
           }
         }
       }

@@ -724,9 +724,8 @@ the library is ever changed, except a delete the person confirms in the system's
   Photos… is chosen, never at launch, and nothing calls Photos before then (linking the framework costs
   launch nothing measurable). With access denied the sheet says "Featherview can't see your Photos
   library." and "Allow it in System Settings › Privacy & Security › Photos." with a button that opens
-  that page. With limited access the sheet lists what the person shared, under "Library". Because
-  releases are ad-hoc signed, macOS may ask again after an update (its permission is tied to the
-  build); with Developer ID signing it would remember (see "Distribution").
+  that page. With limited access the sheet lists what the person shared, under "Library". Releases are
+  signed with a Developer ID, so macOS keeps the answer across updates.
 - **Budgets:** as for folders (AGENTS.md): an album of 10,000 pictures shows its first picture in
   < 500 ms, prefetched next / previous ≈ 20 ms, not prefetched < 150 ms for local originals. Fit and
   grid pictures come from Photos' image manager at the size the screen or the cell needs, with the
@@ -958,9 +957,9 @@ window, nothing to configure.
 - Links: website, source code on GitHub, report a problem (the bug report form, as Help › Report a
   Bug…), all opening the browser.
 - Last, a short note that Featherview is free and that a contribution helps pay the $99 a year Apple asks
-  for notarization (so macOS stops warning on the first open), with a "Help Pay the Fee" link to
+  for notarization (so it keeps opening without a warning), with a "Help Pay the Fee" link to
   GitHub Sponsors (the same account as `.github/FUNDING.yml`), and a thank-you to George Saadé, who sponsors the
-  first year (name only, no link or logo; also on the website, in Read Me First and in every release's notes).
+  first year (name only, no link or logo; also on the website and in every release's notes).
 - "Supported formats": two lists, read and write, built at runtime from ImageIO plus our own
   encoders (see "Formats"), with the macOS version they come from.
 - "MIT License" and "Acknowledgements": the licence text of every bundled library (libwebp, jxrlib, libjxl with
@@ -1179,22 +1178,14 @@ See "Out of scope for v1" in `AGENTS.md`.
 
 ## Distribution
 
-Releases are ad-hoc signed and not notarized (no paid Apple Developer
-account). README.md tells users how to open the app the first time.
+Releases are signed with a Developer ID and notarized by Apple, the app and the disk image each with
+its ticket stapled, so both open on any account, offline too. The first year of the $99/year Apple
+Developer Program is sponsored by George Saadé.
 
-The app ships in a disk image whose window shows the app, an arrow to an Applications link, and
-along the bottom a help box holding a "Read Me First" text file (English, its extension hidden) and
-the tip to double-click it before the first open. The file gives the steps, with the Terminal line
-to copy (`xattr -dr com.apple.quarantine /Applications/Featherview.app`), which works on any account:
-Open Anyway in System Settings › Privacy & Security needs an administrator, and on macOS 26.4 and
-later it can fail on a standard account (the app then bounces in the Dock without starting, or the
-administrator's password is refused). It also explains why (notarization costs $99 a year) and links
-to GitHub Sponsors. A background picture's text can't be copied, hence the file. Dark background in
-the icon's tile colour with faint feather lines; drawn by code at 1× and 2×, no copied artwork. One
-disk image for every language, built by `scripts/dmg.sh`, which stops if Finder hasn't stored the
-background in the image's `.DS_Store`; its help text is English (a background holds one language),
-the app inside follows the Mac's language. The first year of the $99/year Apple Developer
-Program is sponsored by George Saadé: once the account exists, sign with Developer ID and notarize.
+The app ships in a disk image whose window shows the app and an arrow to an Applications link, without
+text, so one disk image serves every language. Dark background in the icon's tile colour with faint
+feather lines; drawn by code at 1× and 2×, no copied artwork. Built by `scripts/dmg.sh`, which stops if
+Finder hasn't stored the background in the image's `.DS_Store`.
 
 The app is built in editions from the same code and version: the free download, and a sandboxed one for
 the Mac App Store (not published yet) without Sparkle, the update settings and the sponsor link. In the

@@ -5,11 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VOLUME="Featherview"
-# Finder's window bounds include the title bar; the content below it must be the 920 x 408 background,
+# Finder's window bounds include the title bar; the content below it must be the 920 x 280 background,
 # the size macOS 27's Finder opens a disk image's window at whatever the image stores.
 # shortcut: 28 pt is the title bar without a toolbar on macOS 14 and later, measure again if a macOS changes it.
 TITLE_BAR=28
-WINDOW_BOUNDS="200, 120, 1120, $((120 + 408 + TITLE_BAR))"
+WINDOW_BOUNDS="200, 120, 1120, $((120 + 280 + TITLE_BAR))"
 
 # Attaches a read-write image and sets DEVICE. Finder addresses the disk by name, so it stops when
 # another volume called $VOLUME is mounted (the new one would land at "/Volumes/$VOLUME 1").
@@ -65,11 +65,10 @@ for LANG_CODE in "${LANGS[@]}"; do
     RW="$WORK/$LANG_CODE/rw.dmg"
     mkdir -p "$STAGE/.background"
 
-    "$DMGTOOL" --app "$APP" --lang "$LANG_CODE" --out "$WORK/$LANG_CODE"
+    "$DMGTOOL" "$WORK/$LANG_CODE"
     tiffutil -cathidpicheck "$WORK/$LANG_CODE/background.png" "$WORK/$LANG_CODE/background@2x.png" \
         -out "$STAGE/.background/background.tiff"
     cp -R "$APP" "$STAGE/Featherview.app"
-    cp "Resources/DiskImage/Read Me First.txt" "$STAGE/"
     ln -s /Applications "$STAGE/Applications"
 
     # Room for Finder's .DS_Store on top of the app.
@@ -84,7 +83,7 @@ for LANG_CODE in "${LANGS[@]}"; do
     [ "$(osascript -e "tell application \"Finder\" to exists disk \"$VOLUME\"")" = true ] ||
         { echo "Finder doesn't see the disk $VOLUME." >&2; exit 1; }
 
-    # Window: 920 x 408 content, icon view, the icons where DiskImageArt draws the arrow and the help box.
+    # Window: 920 x 280 content, icon view, the icons where DiskImageArt draws the arrow.
     osascript <<EOF
 tell application "Finder"
     tell disk "$VOLUME"
@@ -99,8 +98,6 @@ tell application "Finder"
         set background picture of viewOptions to file ".background:background.tiff"
         set position of item "Featherview.app" of container window to {300, 130}
         set position of item "Applications" of container window to {620, 130}
-        set position of item "Read Me First.txt" of container window to {96, 290}
-        set extension hidden of item "Read Me First.txt" to true
         update without registering applications
         delay 1
         close

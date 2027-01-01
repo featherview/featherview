@@ -19,16 +19,12 @@ Then, in the repo:
    staples the app and the disk image, and stops before writing anything when the certificate or the access is missing.
 4. Before the first signed release, on screen:
    - `scripts/dmg.sh`, then open the disk image with its download mark (`xattr -w com.apple.quarantine "0081;0;Safari;" …`):
-     the app opens without the Terminal line
+     the app opens after macOS's usual question about downloaded apps
    - update from the last unsigned version; the settings are kept, macOS asks for Photos once more and never again
    - Photos library, Finder thumbnails, Quick Look, Trash, batch into another folder
      (after an update from an unsigned version no "differs from previously used versions" question; a debug build is
      ad-hoc signed and does get it once a signed version's extensions have run on the same Mac)
    - launch time and next/previous against the budgets in AGENTS.md
-5. Change every text that says the app isn't notarized: README (Install), ROADMAP, docs/spec.md (About, Distribution),
-   `Resources/DiskImage/Read Me First.txt` and the help text in the disk image (`DiskImageText.swift`, `scripts/dmg.sh`),
-   About (`AboutView.swift`), the fixed bullet in `scripts/release.sh`, the website's first-open dialog, the Homebrew
-   cask's postflight.
 
 The signed release stays below 1.0 (`make release VERSION=0.x.0`).
 

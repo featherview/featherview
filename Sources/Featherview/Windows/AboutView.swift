@@ -79,7 +79,7 @@ struct AboutView: View {
                     .foregroundStyle(Theme.aboutCaption)
                 links
                 if Edition.current.asksForSponsors {
-                    Text("Featherview is free. If you like it, chip in towards the $99 a year Apple charges for notarization, so macOS stops warning when you open it.")
+                    Text("Featherview is free. If you like it, chip in towards the $99 a year Apple charges for notarization, so it keeps opening without a warning.")
                         .foregroundStyle(Theme.aboutCaption)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)

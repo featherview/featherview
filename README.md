@@ -25,37 +25,16 @@ With [Homebrew](https://brew.sh):
 brew install --cask featherview/tap/featherview
 ```
 
-Or by hand:
+Or by hand: download the `.dmg` from the
+[latest release](https://github.com/featherview/featherview/releases/latest), drag Featherview to
+Applications and open it. On a standard account, macOS asks for an administrator's password when you
+drag it there.
 
-1. Download the `.dmg` from the [latest release](https://github.com/featherview/featherview/releases/latest)
-   and drag Featherview to Applications.
-2. Open Terminal and run this once:
-
-   ```sh
-   xattr -dr com.apple.quarantine /Applications/Featherview.app
-   ```
-
-3. Open Featherview.
-
-Step 2 is needed because Featherview isn't notarized by Apple yet: that costs $99 a year. George Saadé
-sponsors the first year, so notarized releases are on the way.
-[Sponsoring](https://github.com/sponsors/mynetx) helps cover the years after it. A company that pays the year in one
-go gets, after we agree by mail, its logo and link in the About window, on the website and in every
-release's notes for a year (logo and link only: no code, SDK or tracking goes into the app).
-I may decline a company and refund the payment.
-
-<details>
-<summary>More about the first launch</summary>
-
-- The line removes the "downloaded from the internet" mark from Featherview only. The disk image's
-  **Read Me First** file has it too, ready to copy.
-- On a standard account, macOS asks for an administrator's password when you drag Featherview to
-  Applications.
-- Administrators can skip Terminal: double-click Featherview, click **Done**, then **Open Anyway** in
-  **System Settings → Privacy & Security**. On a standard account this can fail on macOS 26.4 and
-  later, so use the Terminal line there.
-
-</details>
+Releases are signed and notarized by Apple, which costs $99 a year. George Saadé sponsors the first
+year, thank you! [Sponsoring](https://github.com/sponsors/mynetx) helps cover the years after it.
+A company that pays a year in one go gets, after we agree by mail, its logo and link in the About
+window, on the website and in every release's notes for a year (logo and link only: no code, SDK or
+tracking goes into the app). I may decline a company and refund the payment.
 
 ## What it does
 
