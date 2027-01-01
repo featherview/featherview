@@ -5,7 +5,7 @@
 	<key>CFBundleExecutable</key>
 	<string>FeatherviewPreview</string>
 	<key>CFBundleIdentifier</key>
-	<string>net.mynetx.featherview.preview</string>
+	<string>net.mynetx.featherview.previews</string>
 	<key>CFBundleName</key>
 	<string>FeatherviewPreview</string>
 	<key>CFBundlePackageType</key>

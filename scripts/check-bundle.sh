@@ -9,7 +9,7 @@ PLIST="$APP/Contents/Info.plist"
 
 [ "$(plutil -extract CFBundleIdentifier raw "$PLIST")" = "$ID" ] || fail "$1" "bundle ID isn't $ID"
 VERSION="$(plutil -extract CFBundleShortVersionString raw "$PLIST")"
-for name in thumbnail preview; do
+for name in thumbnails previews; do
   found=
   for ext in "$APP"/Contents/PlugIns/*.appex; do
     [ "$(plutil -extract CFBundleIdentifier raw "$ext/Contents/Info.plist")" = "$ID.$name" ] || continue

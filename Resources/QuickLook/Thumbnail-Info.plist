@@ -5,7 +5,7 @@
 	<key>CFBundleExecutable</key>
 	<string>FeatherviewThumbnail</string>
 	<key>CFBundleIdentifier</key>
-	<string>net.mynetx.featherview.thumbnail</string>
+	<string>net.mynetx.featherview.thumbnails</string>
 	<key>CFBundleName</key>
 	<string>FeatherviewThumbnail</string>
 	<key>CFBundlePackageType</key>

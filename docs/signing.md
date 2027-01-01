@@ -22,6 +22,8 @@ Then, in the repo:
      the app opens without the Terminal line
    - update from the last unsigned version; the settings are kept, macOS asks for Photos once more and never again
    - Photos library, Finder thumbnails, Quick Look, Trash, batch into another folder
+     (after an update from an unsigned version no "differs from previously used versions" question; a debug build is
+     ad-hoc signed and does get it once a signed version's extensions have run on the same Mac)
    - launch time and next/previous against the budgets in AGENTS.md
 5. Change every text that says the app isn't notarized: README (Install), ROADMAP, docs/spec.md (About, Distribution),
    `Resources/DiskImage/Read Me First.txt` and the help text in the disk image (`DiskImageText.swift`, `scripts/dmg.sh`),
@@ -32,7 +34,7 @@ The signed release stays below 1.0 (`make release VERSION=0.x.0`).
 
 ## The App Store edition
 
-1. developer.apple.com › Identifiers: `net.mynetx.featherview-store`, and one each for its `.thumbnail` and `.preview`.
+1. developer.apple.com › Identifiers: `net.mynetx.featherview-store`, and one each for its `.thumbnails` and `.previews`.
 2. Xcode › Manage Certificates…: **Apple Distribution** and **Mac Installer Distribution**.
 3. `Resources/Editions/store.conf`: `SIGN="Apple Distribution"`, then `scripts/store.sh`: it leaves a `.pkg` in
    `build/store`, to send with Apple's Transporter app. A build number (`CFBundleVersion`) can be uploaded only once.

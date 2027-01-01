@@ -92,8 +92,10 @@ bundle() {
   xcrun xcstringstool compile Resources/InfoPlist.xcstrings --output-directory "$APP/Contents/Resources" \
     --serialization-format binary
   mkdir -p "$APP/Contents/Resources/en.lproj"
-  appex FeatherviewThumbnail Resources/QuickLook/Thumbnail-Info.plist thumbnail
-  appex FeatherviewPreview Resources/QuickLook/Preview-Info.plist preview
+  # Never `.thumbnail` / `.preview`: unsigned releases used those IDs, and macOS asks before a signed extension may
+  # open their sandbox folders ("differs from previously used versions"); thumbnails stay away until answered.
+  appex FeatherviewThumbnail Resources/QuickLook/Thumbnail-Info.plist thumbnails
+  appex FeatherviewPreview Resources/QuickLook/Preview-Info.plist previews
   # A release missing an architecture in any binary would not launch on that Mac.
   if [ "$CONFIG" = release ]; then
     find "$APP" -type f -perm -u+x | while read -r bin; do
