@@ -84,7 +84,7 @@ struct AboutView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                     link("Help Pay the Fee") { openURL(AboutInfo.sponsor) }
-                    Text("The first year of the Apple fee is sponsored by George Saadé. Thank you!")
+                    Text("The first year of the Apple fee is sponsored by George\u{00A0}Saadé. Thank you!")
                         .foregroundStyle(Theme.aboutCaption)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
