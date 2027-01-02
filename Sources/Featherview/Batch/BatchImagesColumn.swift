@@ -68,6 +68,7 @@ struct BatchImagesColumn: View {
 
     private var header: some View {
         HStack(spacing: 6) {
+            BatchStepNumber(number: 1)
             Text("Images").font(.headline)
             Spacer()
             if model.scans > 0 { ProgressView().controlSize(.small) }

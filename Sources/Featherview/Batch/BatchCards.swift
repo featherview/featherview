@@ -41,6 +41,21 @@ struct BatchCards: View {
     }
 }
 
+/// The circled number of a step: 1 on the images column, 2 to 4 on the cards that are always there.
+struct BatchStepNumber: View {
+    let number: Int
+
+    var body: some View {
+        Text(verbatim: "\(number)")
+            .font(Theme.badge)
+            .monospacedDigit()
+            .foregroundStyle(Theme.accent)
+            .frame(width: Theme.batchCardNumber, height: Theme.batchCardNumber)
+            .overlay(Circle().strokeBorder(Theme.accent))
+            .accessibilityHidden(true)
+    }
+}
+
 /// A card's header row and, when open, its settings rows.
 private struct BatchCardRows: View {
     let card: BatchCard
@@ -54,13 +69,7 @@ private struct BatchCardRows: View {
             Button(action: toggle) {
                 HStack(spacing: Theme.rowGap) {
                     if let number = card.number {
-                        Text(verbatim: "\(number)")
-                            .font(Theme.badge)
-                            .monospacedDigit()
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: Theme.batchCardNumber, height: Theme.batchCardNumber)
-                            .overlay(Circle().strokeBorder(Theme.accent))
-                            .accessibilityHidden(true)
+                        BatchStepNumber(number: number)
                     }
                     Image(systemName: "chevron.forward")
                         .font(Theme.hint.weight(.semibold))
