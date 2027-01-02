@@ -40,5 +40,5 @@ The signed release stays below 1.0 (`make release VERSION=0.x.0`).
 5. App Store Connect: agreements, tax and bank, trader details, price, texts, screenshots, privacy
    (<https://featherview.mynetx.net/privacy.html>, "Data Not Collected").
 
-`xcrun altool --validate-app <pkg> -t macos -u <Apple ID> -p @env:ASC_PW` has Apple check a package without using up
-its build number; `--upload-package` instead of `--validate-app` uploads it without Transporter.
+`scripts/upload.py <Apple ID>` sends the package without Transporter: it asks for an app-specific password and shows
+how far it is. With `--check` Apple only validates it, which doesn't use up the build number.
