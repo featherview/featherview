@@ -105,7 +105,20 @@ bundle() {
       case " $archs " in *" x86_64 "*) ;; *) echo "error: $bin lacks x86_64 ($archs)" >&2; exit 1;; esac
     done
   fi
-  sign --entitlements "$ENTITLEMENTS" "$APP"
+  entitlements="$ENTITLEMENTS"
+  # TestFlight takes only an app with its provisioning profile and the two IDs from it in the signature. Without a
+  # certificate macOS wouldn't launch an app that claims them.
+  profile="Resources/Editions/$1.provisionprofile"
+  if [ "$SIGN" != - ] && [ -f "$profile" ]; then
+    cat "$profile" > "$APP/Contents/embedded.provisionprofile"  # not cp: it would bring the download's quarantine flag
+    entitlements="build/$1.entitlements"
+    cp "$ENTITLEMENTS" "$entitlements"
+    security cms -D -i "$profile" -o build/profile.plist
+    for key in com.apple.application-identifier com.apple.developer.team-identifier; do
+      /usr/libexec/PlistBuddy -c "Add :$key string $(/usr/libexec/PlistBuddy -c "Print :Entitlements:$key" build/profile.plist)" "$entitlements"
+    done
+  fi
+  sign --entitlements "$entitlements" "$APP"
   scripts/check-bundle.sh "$1"
   echo "$APP"
 }

@@ -32,9 +32,13 @@ The signed release stays below 1.0 (`make release VERSION=0.x.0`).
 
 1. developer.apple.com › Identifiers: `net.mynetx.featherview-store`, and one each for its `.thumbnails` and `.previews`.
 2. Xcode › Manage Certificates…: **Apple Distribution** and **Mac Installer Distribution**.
-3. `Resources/Editions/store.conf`: `SIGN="Apple Distribution"`, then `scripts/store.sh`: it leaves a `.pkg` in
+3. developer.apple.com › Profiles: **Mac App Store Connect** for `net.mynetx.featherview-store` with the Apple
+   Distribution certificate, saved as `Resources/Editions/store.provisionprofile` (never committed; valid until the
+   certificate expires). The store doesn't need it, TestFlight does.
+4. `Resources/Editions/store.conf`: `SIGN="Apple Distribution"`, then `scripts/store.sh`: it leaves a `.pkg` in
    `build/store`, to send with Apple's Transporter app. A build number (`CFBundleVersion`) can be uploaded only once.
-4. App Store Connect: agreements, tax and bank, trader details, price, texts, screenshots, privacy
+5. App Store Connect: agreements, tax and bank, trader details, price, texts, screenshots, privacy
    (<https://featherview.mynetx.net/privacy.html>, "Data Not Collected").
 
-No provisioning profile: a Mac app without special entitlements doesn't need one, only TestFlight does.
+`xcrun altool --validate-app <pkg> -t macos -u <Apple ID> -p @env:ASC_PW` has Apple check a package without using up
+its build number; `--upload-package` instead of `--validate-app` uploads it without Transporter.
