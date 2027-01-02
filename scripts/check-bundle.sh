@@ -16,6 +16,8 @@ for name in thumbnails previews; do
     found=1
     [ "$(plutil -extract CFBundleShortVersionString raw "$ext/Contents/Info.plist")" = "$VERSION" ] ||
       fail "$1" "$name extension has another version"
+    plutil -extract CFBundleDisplayName raw "$ext/Contents/Info.plist" >/dev/null ||
+      fail "$1" "$name extension has no display name, which the App Store requires"
   done
   [ -n "$found" ] || fail "$1" "extension $ID.$name missing"
 done
