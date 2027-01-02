@@ -4,14 +4,20 @@ import FeatherviewCore
 /// The sandboxed edition shows a picture without a question; the first action that needs its folder asks for it. The
 /// direct one asks only for a folder macOS refused, where the list holds nothing but the opened file.
 extension ViewerModel {
+    /// True when the current picture's folder has to be allowed before it can be listed: until then the list holds only
+    /// the opened file, whose position in the folder isn't known.
+    var isFolderClosed: Bool {
+        guard let folder = list.current?.deletingLastPathComponent(), !isLibrary else { return false }
+        return FolderAccess.isNeeded(for: folder) || list.urls.count == 1 && !isOpening && wasFolderClosed
+    }
+
     /// True when the current picture's folder has to be allowed first: allowed, the folder is listed and `action`
     /// runs; cancelled, nothing changes and the next such action asks again.
     func asksForFolder(then action: @escaping @MainActor () -> Void) -> Bool {
-        guard let url = list.current, !isLibrary else { return false }
+        guard let url = list.current, isFolderClosed else { return false }
+        // The batch window or another viewer may have got the permission since: then listing it again is enough.
         let folder = url.deletingLastPathComponent()
-        guard FolderAccess.isNeeded(for: folder) || list.urls.count == 1 && !isOpening && FolderAccess.isRefused(folder)
-        else { return false }
-        guard Self.allowsFolder(folder) else { return true }
+        if FolderAccess.isNeeded(for: folder) || FolderAccess.isRefused(folder), !Self.allowsFolder(folder) { return true }
         open(url, remember: false)
         Task {
             await openTask?.value

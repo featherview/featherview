@@ -12,6 +12,8 @@ public final class ChooserSession {
     public private(set) var isOpen = false
     /// Called after each listing, e.g. to count the listed folders' images.
     @ObservationIgnored public var onListed: @MainActor () -> Void = {}
+    /// Asked before a folder is entered or gone up to: in the sandbox the user may have to allow it. False: stay.
+    @ObservationIgnored public var allows: @MainActor (URL) -> Bool = { _ in true }
     /// Bumped by `close()`, so queued keys and a listing still running are dropped.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var task: Task<Void, Never>?
@@ -26,8 +28,8 @@ public final class ChooserSession {
 
     /// ↑ ↓ select, → / Space enter, ← up, Return opens.
     public func move(_ delta: Int) { enqueue { $0.chooser?.moveSelection(by: delta) } }
-    public func enter() { list { $0?.enter() } }
-    public func up() { list { $0?.up() } }
+    public func enter() { list(into: { $0.enterTarget }) { $0?.enter() } }
+    public func up() { list(into: { FolderTree.parent(of: $0.folder) }) { $0?.up() } }
     public func open(_ action: @escaping @MainActor (URL) -> Void) {
         enqueue { if let url = $0.chooser?.selected.url { action(url) } }
     }
@@ -41,8 +43,10 @@ public final class ChooserSession {
     /// Waits until every queued key has applied.
     public func settled() async { await task?.value }
 
-    private func list(_ change: @escaping @Sendable (inout FolderChooser?) -> Void) {
+    private func list(into target: @escaping @MainActor (FolderChooser) -> URL? = { _ in nil },
+                      _ change: @escaping @Sendable (inout FolderChooser?) -> Void) {
         enqueue { session in
+            if let folder = session.chooser.flatMap(target), !session.allows(folder) { return }
             let generation = session.generation
             let current = session.chooser
             let updated = await Task.detached(priority: .userInitiated) {

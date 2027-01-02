@@ -755,7 +755,7 @@ dark tile) carries the identity.
 
 Two columns and a bottom bar, titled "Batch Convert":
 
-- Images (leading, step 1): the input list with a small thumbnail, name, pixel size, file size
+- Images (leading, numbered **1** like the cards): the input list with a small thumbnail, name, pixel size, file size
   and page count per file; files and folders can be dropped on it; add (menu: Add Files…, Add
   Folder…, Add Folder with Subfolders…, Use Viewer's Folder), remove, Sort and a menu with Move
   up/down, Save List… and Load List…. When empty it shows one prominent **Choose Folder…** button,
@@ -1190,8 +1190,9 @@ Finder hasn't stored the background in the image's `.DS_Store`.
 The app is built in editions from the same code and version: the free download, and a sandboxed one for
 the Mac App Store (not published yet) without Sparkle, the update settings and the sponsor link. In the
 sandbox a picture opened from Finder shows without a question; the first action that needs its folder
-(next picture, grid, slideshow, rename, move, Trash, a batch writing there) asks for it once in an open
-panel, and the permission stays. Cancel changes nothing; the next such action asks again. Pictures
+(next picture, grid, slideshow, rename, move, Trash, a batch writing there, going to another folder) asks for it once in an open
+panel, and the permission stays. Cancel changes nothing; the next such action asks again. Until then the title, the status bar
+and the full-screen text leave out the position in the folder. Pictures
 needs no question, Downloads only macOS's own Allow / Don't Allow. The download asks the same way only for a folder macOS was told to refuse
 (Desktop, Documents, Downloads, other disks).
 

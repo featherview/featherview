@@ -118,7 +118,8 @@ struct ViewerView: View {
         }
         .overlay(alignment: .topLeading) {
             if model.isFullScreen, showOverlay, !model.isGrid, let url = model.list.current {
-                Text(OverlayTemplate.render(overlayTemplate, values: overlayValues(url)))
+                Text(OverlayTemplate.render(model.isFolderClosed ? OverlayTemplate.withoutPosition(overlayTemplate) : overlayTemplate,
+                                            values: overlayValues(url)))
                     .font(.callout)
                     .foregroundStyle(Theme.overlayText)
                     .padding(Theme.overlayPadding)

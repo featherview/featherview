@@ -60,7 +60,7 @@ struct StatusBar: View {
         // The image still on screen until the next one is shown: dropping its fields would shift the bar each swap.
         let info = model.fileInfo
         return StatusLine.make(pixelSize: info?.pixelSize, zoomPercent: model.zoomPercent, fileBytes: info?.bytes,
-                               index: model.list.index, count: model.list.urls.count,
+                               index: model.isFolderClosed ? nil : model.list.index, count: model.list.urls.count,
                                page: model.page, pageCount: model.pageCount,
                                frame: model.player.pausedFrame, frameCount: model.player.frameCount,
                                modified: info?.modified,

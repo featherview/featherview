@@ -37,6 +37,11 @@ public struct FolderChooser: Equatable, Sendable {
         selection = min(max(selection + delta, 0), entries.count - 1)
     }
 
+    /// The folder `enter()` would list; nil on "again".
+    var enterTarget: URL? {
+        if case .again = selected { nil } else { selected.url }
+    }
+
     /// → / Space: lists the selected folder. On the parent this is `up()`; on "again" nothing happens.
     public mutating func enter() {
         switch selected {

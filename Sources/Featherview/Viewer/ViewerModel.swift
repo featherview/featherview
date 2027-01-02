@@ -271,6 +271,7 @@ final class ViewerModel {
         cache = ImageCache(capacity: 8, hdr: ImageDecoder.supportsHDR, colorSpace: Self.launchSpace, queue: decodes)
         fullSizeCache = ImageCache(capacity: 1, hdr: ImageDecoder.supportsHDR, colorSpace: Self.launchSpace, queue: decodes)
         chooserSession.onListed = { [weak self] in self?.countImages() }
+        chooserSession.allows = { !FolderAccess.isNeeded(for: $0) || Self.allowsFolder($0) }
         Self.all.add(self)
     }
 
@@ -296,8 +297,8 @@ final class ViewerModel {
     /// "— 1 / 4" (with the page for multi-page files), shown quieter after the name; nil without a position.
     var titleCounter: String? {
         if isGrid { return "— \(GridText.counter(list.urls.count))" }
-        // While the folder is listed the position isn't known yet; "1 / 1" would be wrong.
-        guard list.current != nil, !isOpening else { return nil }
+        // While the folder is listed, or can't be, the position isn't known; "1 / 1" would be wrong.
+        guard list.current != nil, !isOpening, !isFolderClosed else { return nil }
         if pageCount > 1 { return String(localized: "— page \(page + 1) / \(pageCount) — \(list.position)") }
         return "— \(list.position)"
     }
@@ -305,6 +306,8 @@ final class ViewerModel {
     /// The folder being browsed, also when it has no images. It's the path the folder was opened by:
     /// the scanner lists a symlinked folder under its target, and the chooser must go back the way the user came.
     var folder: URL? { openedFolder ?? list.current?.deletingLastPathComponent() ?? emptyFolder }
+    /// The opened file's folder couldn't be listed, so the list holds only the file.
+    private(set) var wasFolderClosed = false
     private var openedFolder: URL? { didSet { updateAvailability() } }
 
     private func isFolderPath(_ url: URL) -> Bool {
@@ -319,6 +322,11 @@ final class ViewerModel {
         pendingDrop?.cancel()
         if guardUnsaved(then: { [weak self] in self?.open(url, keepingCompare: keepingCompare, remember: remember) }) {
             return
+        }
+        // Gone to by name or from the folder chooser: no open panel has given access to it yet.
+        if isFolderPath(url) {
+            FolderAccess.restore()
+            if FolderAccess.isNeeded(for: url), !Self.allowsFolder(url) { return }
         }
         if remember { RecentFiles.shared.note(url) }
         endSlideshow()
@@ -410,6 +418,9 @@ final class ViewerModel {
                     }.value
                 }
                 guard !Task.isCancelled else { return }
+                let parent = url.deletingLastPathComponent()
+                wasFolderClosed = !isFolder && urls.count == 1
+                    && (FolderAccess.isNeeded(for: parent) || FolderAccess.isRefused(parent))
                 list = ImageList(urls: urls, current: url)
                 sortValues = values
                 sortValuesKey = listOrder.key
@@ -599,7 +610,7 @@ final class ViewerModel {
     private func countImages() {
         countTask?.cancel()
         guard let chooser else { return }
-        let folders = chooser.entries.map(\.url).filter { chooserCounts[$0] == nil }
+        let folders = chooser.entries.map(\.url).filter { chooserCounts[$0] == nil && !FolderAccess.isNeeded(for: $0) }
         let includeHidden = AppSettings.showHiddenFiles.value()
         countTask = Task {
             for folder in folders {

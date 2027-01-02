@@ -10,6 +10,12 @@ import Testing
         #expect(line.fields == ["\(4000.formatted()) × \(3000.formatted())", 0.46.formatted(.percent), "3 / 120"])
     }
 
+    @Test func noPositionInAFolderThatCannotBeListed() {
+        let line = StatusLine.make(pixelSize: nil, zoomPercent: 50, fileBytes: nil, index: nil, count: 1,
+                                   page: 0, pageCount: 1, modified: nil)
+        #expect(line.fields == [Double(0.5).formatted(.percent)])
+    }
+
     @Test func pageOnlyForMultiPageFiles() {
         let line = StatusLine.make(pixelSize: nil, zoomPercent: nil, fileBytes: nil, index: 0, count: 1,
                                    page: 1, pageCount: 3, modified: nil)

@@ -43,6 +43,35 @@ private func makeTree() throws -> URL {
         #expect(opened?.lastPathComponent == "a2")
     }
 
+    /// In the sandbox a folder may have to be allowed first; refused, the chooser stays where it is.
+    @Test func entersAndGoesUpOnlyIntoAllowedFolders() async throws {
+        let session = ChooserSession()
+        let root = try makeTree()
+        var asked: [String] = [], allowed = false
+        session.allows = { asked.append($0.lastPathComponent); return allowed }
+        session.start(folder: root.appendingPathComponent("a"), includeHidden: false)
+        session.up()
+        session.enter()  // a1
+        await session.settled()
+        #expect(asked == [root.lastPathComponent, "a1"])
+        #expect(session.chooser?.folder.lastPathComponent == "a")
+        allowed = true
+        session.up()
+        await session.settled()
+        #expect(session.chooser?.folder.lastPathComponent == root.lastPathComponent)
+    }
+
+    @Test func thisFolderAgainAsksNothing() async throws {
+        let session = ChooserSession()
+        var asked = 0
+        session.allows = { _ in asked += 1; return true }
+        session.start(folder: try makeTree().appendingPathComponent("b"), includeHidden: false)
+        session.move(-5)
+        session.enter()
+        await session.settled()
+        #expect(asked == 0)
+    }
+
     @Test func isOpenBeforeTheFirstListingAndCloseDropsIt() async throws {
         let session = ChooserSession()
         session.start(folder: try makeTree(), includeHidden: false)

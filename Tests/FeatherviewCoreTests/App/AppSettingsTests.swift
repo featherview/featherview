@@ -86,6 +86,11 @@ import Testing
         #expect(OverlayTemplate.render("{name} {date} {iso}", values: ["name": "a.jpg"]) == "a.jpg  {iso}")
     }
 
+    @Test func templateWithoutThePosition() {
+        #expect(OverlayTemplate.withoutPosition(AppSettings.overlayTemplate.defaultValue) == "{path}")
+        #expect(OverlayTemplate.withoutPosition("{name} in {folder}: {index}/{count}, {date}") == "{name} in {folder}, {date}")
+    }
+
     @Test func valuesThatLookLikePlaceholdersAreNotReplacedAgain() {
         let values = ["name": "{count} photos.jpg", "folder": "{date}", "index": "3", "count": "9",
                       "date": "16.10.2026"]

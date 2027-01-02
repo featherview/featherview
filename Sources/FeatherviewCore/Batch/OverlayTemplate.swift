@@ -22,6 +22,11 @@ public enum OverlayTemplate {
         return path.hasPrefix(prefix) ? "~/" + path.dropFirst(prefix.count) : path
     }
 
+    /// The template without "{index} / {count}" and the dash before it, for a folder that can't be listed.
+    public static func withoutPosition(_ template: String) -> String {
+        template.replacing(/\s*[—–:-]?\s*\{index\}\s*\/\s*\{count\}/, with: "")
+    }
+
     public static func render(_ template: String, values: [String: String]) -> String {
         // One pass over the template, so a value such as a file named "{date}.jpg" is never replaced again.
         template.replacing(/\{(\w+)\}/) { match in

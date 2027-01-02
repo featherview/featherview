@@ -5,14 +5,14 @@ import Foundation
 public struct StatusLine: Equatable, Sendable {
     public var fields: [String]
 
-    /// `index`, `page` and `frame` are 0-based; the page shows only for multi-page files, the frame field
+    /// `index`, `page` and `frame` are 0-based; `index` is nil while the folder can't be listed; the page shows only for multi-page files, the frame field
     /// only for animations: the frame count while playing (`frame` nil), the frame shown while paused.
     /// `note` (a library picture's iCloud sentence) is the last field.
-    public static func make(pixelSize: CGSize?, zoomPercent: Int?, fileBytes: Int?, index: Int, count: Int,
+    public static func make(pixelSize: CGSize?, zoomPercent: Int?, fileBytes: Int?, index: Int?, count: Int,
                             page: Int, pageCount: Int, frame: Int? = nil, frameCount: Int = 1,
                             modified: Date?, note: String? = nil) -> StatusLine {
         var fields = describe(pixelSize: pixelSize, zoomPercent: zoomPercent, fileBytes: fileBytes)
-        fields.append(String(localized: "\((index + 1).formatted()) / \(count.formatted())"))
+        if let index { fields.append(String(localized: "\((index + 1).formatted()) / \(count.formatted())")) }
         if pageCount > 1 {
             fields.append(String(localized: "page \((page + 1).formatted()) / \(pageCount.formatted())"))
         }
